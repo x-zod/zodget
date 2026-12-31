@@ -18,7 +18,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta name="robots" content="index,follow">
   <meta property="og:title" content="ZodGet · 航空货运实务">
-  <meta property="og:description" content="覆盖中国大陆 19 个出港口岸飞北美、欧陆、英国及墨西哥 NLU/GDL 四大远程主舱走廊，每周更新航司新开加密、控班减班与原厂鼻门机型变动。">
+  <meta property="og:description" content="覆盖中国大陆 19 个出港口岸飞北美、欧陆、英国及墨西哥 NLU/GDL 四大远程主舱走廊，每周更新航司新开加班、控班减班与原厂鼻门机型变动。">
   <meta property="og:image" content="og-cover.png">
   <meta property="og:type" content="website">
   <script type="application/ld+json">
@@ -30,7 +30,7 @@
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "All",
     "inLanguage": "zh-CN",
-    "description": "以 2026-W51 实飞总表为基准，每周滚动核对并展示中国大陆出港飞北美、欧陆、英国及墨西哥 Freighter 航线的新增、加密、减班、暂停与舱门属性变动。",
+    "description": "以 2026-W51 实飞总表为基准，每周滚动核对并展示中国大陆出港飞北美、欧陆、英国及墨西哥 Freighter 航线的新增、加班、减班、暂停与舱门属性变动。",
     "author": {"@type": "Organization", "name": "航空货运实务"}
   }
   </script>
@@ -1566,7 +1566,7 @@
           <span id="heroKickerText">FREIGHTER WEEKLY · 每周运力定时巡检</span>
         </div>
         <h1><span style="display:inline-block">货机运力动态｜</span><span style="display:inline-block">中国大陆出港四走廊</span><span style="display:inline-block">周班期与增减看板</span></h1>
-        <p class="hero-desc">统计中国大陆口岸出港直飞及同班号技术经停主舱干线（不含 <code>HKG</code> 始发及境外母港换班号中转），持续跟踪北美（美加）、欧陆、英国及墨西哥（<code>NLU</code> / <code>GDL</code>）四大走廊每周航司新开加密、在飞减班、临时暂停与 <code>B747F</code> 原厂鼻门变动。</p>
+        <p class="hero-desc">统计中国大陆口岸出港直飞及同班号技术经停主舱干线（不含 <code>HKG</code> 始发及境外母港换班号中转），持续跟踪北美（美加）、欧陆、英国及墨西哥（<code>NLU</code> / <code>GDL</code>）四大走廊每周航司新开加班、在飞减班、临时暂停与 <code>B747F</code> 原厂鼻门变动。</p>
       </div>
 
       <div class="week-ctrl-col">
@@ -1647,7 +1647,7 @@
       <div class="delta-head">
         <div>
           <h2 id="deltaBoardHeading">本周航司运力增减红绿榜</h2>
-          <p class="delta-head-sub" id="deltaBoardSub">无需翻查全表，首屏直接定位当周新开加密、控班减班、整周暂停及舱门混排航线；点击任一航司胶囊或航线卡片可联动过滤全表。</p>
+          <p class="delta-head-sub" id="deltaBoardSub">无需翻查全表，首屏直接定位当周新开加班、控班减班、整周暂停及舱门混排航线；点击任一航司胶囊或航线卡片可联动过滤全表。</p>
         </div>
         <button type="button" class="chip" id="btnResetCarrierMover" hidden>解除航司锁定 ×</button>
       </div>
@@ -1657,7 +1657,7 @@
       <div class="delta-board-grid">
         <div class="delta-col is-up-col">
           <div class="delta-col-head">
-            <span class="delta-col-title" id="upColTitle">新开与加密航线</span>
+            <span class="delta-col-title" id="upColTitle">新开与加班航线</span>
             <span class="delta-badge is-up" id="upColBadge">+0.0/W</span>
           </div>
           <div class="delta-list" id="upDeltaList"></div>
@@ -1711,7 +1711,7 @@
         <span class="filter-title">增减状态：</span>
         <button type="button" class="chip is-active" data-delta="ALL">全部在飞干线</button>
         <button type="button" class="chip" data-delta="CHANGED">仅看有变动 (含暂停)</button>
-        <button type="button" class="chip" data-delta="UP">新开与加密</button>
+        <button type="button" class="chip" data-delta="UP">新开与加班</button>
         <button type="button" class="chip" data-delta="DOWN">在飞减班</button>
         <button type="button" class="chip" data-delta="STOP">当周暂停转零</button>
         <button type="button" class="chip" data-delta="DOOR">舱门混排锁号</button>
@@ -1807,7 +1807,7 @@
           <select id="fwSortSelect" class="sort-select" aria-label="表格排序方式">
             <option value="CORR_FREQ">按走廊与当周班频排序</option>
             <option value="DELTA_ABS">按增减变动幅度优先排序</option>
-            <option value="DELTA_UP">按新增加密优先排序</option>
+            <option value="DELTA_UP">按新增加班优先排序</option>
             <option value="DELTA_CUT">按减班暂停优先排序</option>
             <option value="ORIGIN">按大陆始发口岸排序</option>
           </select>

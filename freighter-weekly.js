@@ -359,11 +359,11 @@
         '<span class="eq-chip">欧美三走廊 ' + fmtNum(eunaAct) + "/W</span>" +
         '<span class="eq-chip">墨西哥 NLU/GDL ' + fmtNum(mxS.act) + "/W</span>";
       $("#takeawayText").textContent =
-        "当前查看的 2026-W51（12/14–12/20）为本板块起始基准周。如需查看 2026-W51 当周对比 12 月航季常态排班的新增、加密与减班红绿榜，请点击右上「对比上期 / 12月常态基线」；自 2026-W52 更新起，本模式将自动对比 W51 基准周计算累计运力涨跌。";
+        "当前查看的 2026-W51（12/14–12/20）为本板块起始基准周。如需查看 2026-W51 当周对比 12 月航季常态排班的新增、加班与减班红绿榜，请点击右上「对比上期 / 12月常态基线」；自 2026-W52 更新起，本模式将自动对比 W51 基准周计算累计运力涨跌。";
     } else {
       eqBar.innerHTML =
         '<span class="eq-chip">对比基线 ' + fmtNum(scBase) + "/W</span>" +
-        '<span class="eq-chip is-up">新开/加密 +' + fmtNum(scUp) + "/W (" + upCnt + "条)</span>" +
+        '<span class="eq-chip is-up">新开/加班 +' + fmtNum(scUp) + "/W (" + upCnt + "条)</span>" +
         '<span class="eq-chip is-cut">在飞减班 ' + fmtNum(scDown) + "/W (" + downCnt + "条)</span>" +
         '<span class="eq-chip is-stop">当周暂停 ' + fmtNum(scStop) + "/W (" + stopCnt + "条)</span>" +
         '<span class="eq-chip is-total">= 当周实飞 ' + fmtNum(scAct) + "/W (净 " + fmtSigned(scAct - scBase) + "/W)</span>";
@@ -446,7 +446,7 @@
     });
 
     var upSum = upRows.reduce(function (acc, r) { return acc + r.eval_delta; }, 0);
-    $("#upColTitle").textContent = "新开与加密航线（" + upRows.length + " 条）";
+    $("#upColTitle").textContent = "新开与加班航线（" + upRows.length + " 条）";
     $("#upColBadge").textContent = "+" + fmtNum(upSum) + "/W";
 
     var cutSum = allCutRows.reduce(function (acc, r) { return acc + (r.eval_delta < 0 ? r.eval_delta : 0); }, 0);
@@ -461,7 +461,7 @@
       if (r.eval_status === "NEW") {
         typeBadge = '<span class="delta-badge is-up">新飞 +' + fmtNum(r.eval_delta) + "/W</span>";
       } else if (r.eval_status === "UP") {
-        typeBadge = '<span class="delta-badge is-up">' + (r.recent_launch ? "新线加密 " : "加密 ") + "+" + fmtNum(r.eval_delta) + "/W</span>";
+        typeBadge = '<span class="delta-badge is-up">' + (r.recent_launch ? "新线加班 " : "加班 ") + "+" + fmtNum(r.eval_delta) + "/W</span>";
       } else if (r.eval_status === "STOP") {
         cardCls += " is-stop";
         typeBadge = '<span class="delta-badge is-stop">暂停 ' + fmtNum(r.eval_delta) + "/W</span>";
@@ -503,11 +503,11 @@
     var visUp = state.showAllUp ? upRows : upRows.slice(0, LIMIT);
     $("#upDeltaList").innerHTML = visUp.length
       ? visUp.map(buildDeltaCard).join("")
-      : '<div class="delta-empty">当前筛选条件下无新开或加密航线</div>';
+      : '<div class="delta-empty">当前筛选条件下无新开或加班航线</div>';
     var btnUpMore = $("#btnToggleUpMore");
     if (upRows.length > LIMIT) {
       btnUpMore.hidden = false;
-      btnUpMore.textContent = state.showAllUp ? "收起至前 " + LIMIT + " 条 ↑" : "展开全部 " + upRows.length + " 条新增与加密航线 ↓";
+      btnUpMore.textContent = state.showAllUp ? "收起至前 " + LIMIT + " 条 ↑" : "展开全部 " + upRows.length + " 条新增与加班航线 ↓";
     } else {
       btnUpMore.hidden = true;
     }
@@ -555,7 +555,7 @@
     var legendEl = $("#mapLegendBar");
     if (state.mapColorMode === "DELTA") {
       legendEl.innerHTML =
-        '<span class="legend-item"><span class="legend-swatch" style="background:var(--up)"></span>新开/加密</span>' +
+        '<span class="legend-item"><span class="legend-swatch" style="background:var(--up)"></span>新开/加班</span>' +
         '<span class="legend-item"><span class="legend-swatch" style="background:var(--cut)"></span>在飞减班</span>' +
         '<span class="legend-item"><span class="legend-swatch is-dashed"></span>当周暂停</span>' +
         '<span class="legend-item"><span class="legend-swatch" style="background:var(--map-steady)"></span>班频持平</span>';
