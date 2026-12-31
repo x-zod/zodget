@@ -1,6 +1,9 @@
-# ZodGet · 航空货运实务参考（本地离线副本）
+# ZodGet · 航空货运实务参考
 
 个人自用的国际航空货运实务参考站。基于公开站点镜像并脱敏，数据为静态快照。
+
+**线上地址**：<https://x-zod.github.io/zodget/>
+**仓库**：<https://github.com/x-zod/zodget>
 
 ## 部署
 
@@ -8,6 +11,18 @@
 站点使用全相对路径，可直接部署在仓库根目录或子路径（如 `username.github.io/repo/`）下。
 
 **本地打开**：直接双击 `index.html` 即可（`file://` 协议下功能完整）。
+
+### 推送更新
+
+```powershell
+powershell -ExecutionPolicy Bypass -File ".\tools\push_github.ps1"
+```
+
+脚本会自动：定位 git.exe（PATH 里没有时找 WorkBuddy 自带 PortableGit）→ 清掉失效的全局代理 → 提交 → 推送到 `origin main`。
+
+> **Windows 注意**：`.ps1` 文件必须保持纯 ASCII。Windows PowerShell 5.1 在没有 BOM 时按 GBK 读脚本，中文和 `→` 会变成乱码并直接导致语法错误。
+>
+> **代理注意**：全局 git 配了 `http://127.0.0.1:7890`，该端口不通时 git 连不上 GitHub（但 curl 仍正常）。脚本在仓库级把 proxy 置空来覆盖全局设置，不影响你其他项目。
 
 ## 目录结构
 
@@ -22,6 +37,8 @@ data/daily-news/    每日新闻月度归档 JSON
 media/              图片资源
 style.css           全局样式（部分页面有各自内联样式）
 tools/update_data.py 数据更新脚本
+tools/push_github.ps1  PowerShell 提交推送脚本（Windows）
+tools/push_github.sh   同上，Bash 版
 ```
 
 ## 数据快照
