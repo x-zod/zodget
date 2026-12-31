@@ -1,0 +1,21 @@
+# 文本统一用 LF，避免跨平台 diff 噪音与仓库膨胀
+* text=auto eol=lf
+
+*.html text eol=lf
+*.js   text eol=lf
+*.css  text eol=lf
+*.json text eol=lf
+*.md   text eol=lf
+*.txt  text eol=lf
+*.py   text eol=lf
+*.sh   text eol=lf
+
+# 二进制资源不参与换行转换
+*.webp binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.woff binary
+*.woff2 binary

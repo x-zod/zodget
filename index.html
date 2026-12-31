@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZodGet · 航空货运实务</title>
+  <meta name="description" content="ZodGet 航空货运实务：航线与运力检索、ULD 配载、口岸实操与合规工具。">
+  <meta name="google-site-verification" content="57x6zQO3ju52dWBPM4M5QUCH7kzMkn6P5f5mj-TvhgM">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=20261220-2">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="ZodGet · 航空货运实务">
+  <meta property="og:description" content="十年国际空运一线实务沉淀：收录航线运力与口岸实操笔记，内置46家航司航线库、分泡靠级计算器、ULD 3D 舱门审单台、四季高空风场看板、航班动态与带电自检、AWB 词典及机场地面实操档案。">
+  <meta property="og:image" content="og-cover.png">
+  <meta property="og:type" content="website">
+  <style>
+    body.is-home {
+      --bg: #F7F9FC;
+      --ink: #0B1526;
+      --muted: #425468;
+      --accent: #0047B3;
+      --accent-hover: #00358A;
+      background-color: var(--bg);
+      background-image: radial-gradient(1100px 420px at 18% 0%, #E6EFFB 0%, rgba(230, 239, 251, 0) 72%);
+      background-repeat: no-repeat;
+    }
+    body.is-home .header-inner,
+    body.is-home .page-shell,
+    body.is-home .footer-inner {
+      max-width: 1160px;
+    }
+    body.is-home .site-header {
+      background-color: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-bottom-color: transparent;
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+    }
+    body.is-home .site-header.is-scrolled {
+      background-color: rgba(247, 249, 252, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom-color: var(--line);
+      box-shadow: 0 1px 3px rgba(11, 21, 38, 0.04);
+    }
+    body.is-home .header-inner {
+      min-height: 66px;
+    }
+    body.is-home .home-learning-shell {
+      padding-top: 18px;
+      gap: 48px;
+    }
+    .visually-hidden {
+      position: absolute;
+      clip-path: inset(50%);
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      border: 0;
+      white-space: nowrap;
+    }
+
+    /* 首屏重构：建筑感题头 + 一体化签派检索台 + 深海夜航全球航图舞台 */
+    .home-opening {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .hero-masthead {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .hero-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 18px;
+    }
+    .hero-title-row h1 {
+      margin: 0;
+      font-size: clamp(2.625rem, 4.6vw, 3.875rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .hero-affiliation {
+      margin: 0;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 10px;
+      font-size: var(--text-heading);
+      line-height: 1.3;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .hero-affil-brand {
+      color: var(--accent);
+      border-bottom: 1.5px solid rgba(0, 71, 179, 0.36);
+      padding-bottom: 1px;
+      transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+    .hero-affil-brand:hover {
+      color: var(--accent-hover);
+      border-bottom-color: var(--accent-hover);
+    }
+    .hero-sep {
+      color: var(--line-strong);
+      font-weight: 400;
+    }
+    .hero-brochure-link {
+      margin-left: 4px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: rgba(0, 71, 179, 0.35);
+      text-underline-offset: 4px;
+      transition: color 160ms var(--ease-out), text-decoration-color 160ms var(--ease-out);
+    }
+    .hero-brochure-link:hover {
+      color: var(--accent-hover);
+      text-decoration-color: var(--accent-hover);
+    }
+    .hero-lead {
+      margin: 0;
+      max-width: 68ch;
+      font-size: var(--text-body);
+      line-height: 1.6;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+
+    .hero-search-zone {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-width: 820px;
+    }
+    .hero-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 5px 5px 14px;
+      background-color: var(--surface);
+      border: 1.5px solid var(--line-strong);
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(11, 21, 38, 0.05);
+      transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+    }
+    .hero-search-bar:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 71, 179, 0.14), 0 6px 18px rgba(11, 21, 38, 0.07);
+    }
+    .hero-search-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .hero-search-bar input {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 42px;
+      border: 0;
+      background: transparent;
+      padding: 6px 4px;
+      font-family: inherit;
+      font-size: var(--text-body);
+      color: var(--ink);
+    }
+    .hero-search-bar input::placeholder {
+      color: #607286;
+    }
+    .hero-search-bar input:focus,
+    .hero-search-bar input:focus-visible {
+      outline: none;
+    }
+    .hero-search-bar input:placeholder-shown::-webkit-search-cancel-button,
+    .hero-search-bar input::-webkit-search-decoration {
+      display: none;
+    }
+    .hero-search-btn {
+      flex-shrink: 0;
+      min-height: 42px;
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-size: var(--text-body);
+      white-space: nowrap;
+    }
+    .hero-quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+      font-size: var(--text-sm);
+      line-height: 1.45;
+    }
+    .quick-links-lead {
+      color: var(--muted);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+    .quick-links-div {
+      color: var(--line-strong);
+      flex-shrink: 0;
+    }
+    .hero-quick-links .hot-chip {
+      padding: 2px 0;
+      border: 0;
+      border-bottom: 1.5px solid transparent;
+      border-radius: 0;
+      background: transparent;
+      font-size: var(--text-sm);
+      font-weight: 650;
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+    }
+    .hero-quick-links .hot-chip.is-feature {
+      color: var(--accent);
+    }
+    .hero-quick-links .hot-chip:hover {
+      background: transparent;
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .hero-map-stage {
+      margin-top: 4px;
+      border-radius: 16px;
+      background-color: #0A1628;
+      border: 1px solid #1B2F4D;
+      box-shadow: 0 18px 40px -16px rgba(11, 21, 38, 0.28);
+      overflow: hidden;
+      transition: border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+    }
+    .hero-map-stage:hover {
+      border-color: #2D4E7E;
+      box-shadow: 0 22px 46px -16px rgba(11, 21, 38, 0.34);
+    }
+    .hero-map-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 12px 20px 11px;
+      border-bottom: 1px solid rgba(148, 173, 201, 0.14);
+    }
+    .hero-map-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 14px;
+      min-width: 0;
+    }
+    .hero-map-heading h2 {
+      margin: 0;
+      font-size: var(--text-heading);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+    .hero-map-meta {
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 8px;
+      font-size: var(--text-sm);
+      color: #9AB2CE;
+    }
+    .hero-map-meta .meta-chunk {
+      white-space: nowrap;
+    }
+    .hero-map-meta .meta-sep {
+      color: rgba(154, 178, 206, 0.55);
+    }
+    .hero-map-bar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+    }
+    .map-corridor-seg {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 8px;
+      background-color: rgba(15, 31, 56, 0.92);
+      border: 1px solid rgba(148, 173, 201, 0.2);
+      gap: 2px;
+    }
+    .map-corridor-seg label {
+      position: relative;
+      cursor: pointer;
+      margin: 0;
+    }
+    .map-corridor-seg input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .map-corridor-seg span {
+      display: block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: var(--text-sm);
+      line-height: 1.4;
+      font-weight: 550;
+      color: #9AB2CE;
+      white-space: nowrap;
+      user-select: none;
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+    .map-corridor-seg label:hover span {
+      color: #E2E8F0;
+    }
+    .map-corridor-seg input[type="radio"]:checked + span {
+      background-color: #1D3B68;
+      color: #FFFFFF;
+      font-weight: 650;
+    }
+    .map-corridor-seg input[type="radio"]:focus-visible + span {
+      outline: 2px solid #58C4FF;
+      outline-offset: 2px;
+    }
+    .hero-map-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: var(--text-sm);
+      font-weight: 650;
+      color: #58C4FF;
+      white-space: nowrap;
+      transition: color 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+    .hero-map-stage:hover .hero-map-action,
+    .hero-map-action:hover {
+      color: #93DCFF;
+      transform: translateX(2px);
+    }
+    .hero-map-canvas {
+      position: relative;
+      display: block;
+      background-color: #0A1628;
+    }
+    .hero-map-canvas img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3600 / 1360;
+    }
+    .hero-network-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+    .hero-map-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 18px;
+      min-height: 42px;
+      padding: 8px 20px 9px;
+      border-top: 1px solid rgba(148, 173, 201, 0.14);
+      background-color: #081221;
+      font-size: var(--text-sm);
+      color: #9AB2CE;
+    }
+    .hero-map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 18px;
+    }
+    .hero-map-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .hero-map-probe {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 10px;
+      color: #DBEAFE;
+    }
+    .hero-map-probe strong {
+      color: #FFFFFF;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .hero-map-probe em {
+      font-style: normal;
+      font-weight: 650;
+      color: #58C4FF;
+      white-space: nowrap;
+    }
+    .dot-origin {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #F8FAFC;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.32);
+    }
+    .dot-dest {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #93DCFF;
+      box-shadow: 0 0 0 2.5px rgba(56, 189, 248, 0.24);
+    }
+    .dot-tech {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #0A1628;
+      border: 1.8px solid #FCD34D;
+    }
+    .line-arc {
+      display: inline-block;
+      width: 18px;
+      height: 2.5px;
+      border-radius: 2px;
+      background-image: linear-gradient(90deg, rgba(56, 189, 248, 0.15) 0%, #38BDF8 72%, #F8FAFC 100%);
+    }
+    .hero-speed-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #9AB2CE;
+      font-size: var(--text-sm);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .hero-speed-ctrl input[type="range"] {
+      width: 76px;
+      height: 4px;
+      margin: 0;
+      accent-color: #38BDF8;
+      cursor: pointer;
+    }
+    .hero-speed-ctrl output {
+      display: inline-block;
+      min-width: 3.3em;
+      text-align: right;
+      font-weight: 650;
+      color: #E2E8F0;
+    }
+
+    .home-dn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .home-dn-card { position: relative; display: flex; flex-direction: column; justify-content: flex-start; gap: 10px; padding: 15px 16px 14px 20px; border: 1px solid var(--line); border-radius: 12px; background-color: var(--surface); transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
+    .home-dn-card:hover { border-color: var(--line-strong); box-shadow: 0 4px 12px rgba(15, 28, 46, 0.05); color: var(--ink); }
+    .home-dn-card::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; border-radius: 0 3px 3px 0; background-color: var(--accent); }
+    .home-dn-card[data-alert="1"]::before { background-color: #D97706; }
+    .home-dn-card[data-social-lead="1"] { border-style: dashed; border-color: #A5B4FC; background-color: #FCFDFF; }
+    .home-dn-card[data-social-lead="1"]::before { background-color: #6366F1; }
+    .home-dn-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.75rem; color: var(--muted); }
+    .home-dn-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .home-dn-tag { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 5px; background-color: var(--surface-tint); color: var(--accent); font-weight: 650; }
+    .home-dn-status { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 5px; background-color: var(--status-ok-bg); color: var(--status-ok); font-weight: 650; }
+    .home-dn-status.is-warn { background-color: var(--status-warn-bg); color: var(--status-warn); }
+    .home-dn-status.is-plan { background-color: #F1F5F9; color: #475569; }
+    .home-dn-status.is-data { background-color: #EEF2FF; color: #3730A3; }
+    .home-dn-status.is-social { background-color: #EEF2FF; border: 1px solid #C7D2FE; color: #4338CA; }
+    .home-dn-card h3 { margin: 0; font-size: 0.98rem; line-height: 1.45; font-weight: 700; color: var(--ink); }
+    .home-dn-card p { margin: 0; font-size: 0.85rem; line-height: 1.6; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .home-dn-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.75rem; color: var(--muted); padding-top: 8px; border-top: 1px dashed var(--line); }
+    .home-dn-cta { color: var(--accent); font-weight: 600; white-space: nowrap; }
+    .bento-tool-card code { white-space: nowrap; }
+    .home-tools-sub { max-width: 58rem; text-wrap: pretty; }
+    .home-fw-board { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; }
+    .home-fw-summary { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 15px 16px 15px 20px; border: 1px solid var(--line); border-radius: 12px; background-color: var(--surface); }
+    .home-fw-summary::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; border-radius: 0 3px 3px 0; background-color: var(--accent); }
+    .home-fw-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .home-fw-badge { display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px; border-radius: 6px; background-color: var(--surface-tint); border: 1px solid #BDD2F2; color: var(--accent); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.03em; }
+    .home-patrol-dot { width: 7px; height: 7px; border-radius: 50%; background-color: var(--status-ok); box-shadow: 0 0 0 3px rgba(4, 108, 78, 0.16); flex-shrink: 0; }
+    .home-fw-net { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; background-color: var(--status-warn-bg); color: var(--status-warn); font-size: 0.75rem; font-weight: 750; }
+    .home-fw-net.is-up { background-color: var(--status-ok-bg); color: var(--status-ok); }
+    .home-fw-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; }
+    .home-fw-total strong { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.15; }
+    .home-fw-total span { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .home-fw-corrs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .home-fw-corr { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background-color: var(--bg); transition: border-color 150ms var(--ease-out); }
+    .home-fw-corr:hover { border-color: var(--accent); }
+    .home-fw-corr-lbl { font-size: 0.73rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .home-fw-corr-val { font-size: 1rem; font-weight: 800; color: var(--ink); white-space: nowrap; }
+    .home-fw-corr-d { font-size: 0.72rem; font-weight: 700; color: var(--status-warn); white-space: nowrap; }
+    .home-fw-corr-d.is-up { color: var(--status-ok); }
+    .home-fw-movers { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .home-fw-mcard { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 12px 18px; border: 1px solid var(--line); border-radius: 12px; background-color: var(--surface); transition: border-color 150ms var(--ease-out); }
+    .home-fw-mcard:hover { border-color: var(--line-strong); }
+    .home-fw-mcard::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 4px; border-radius: 0 3px 3px 0; background-color: var(--status-ok); }
+    .home-fw-mcard.is-cut::before { background-color: var(--status-warn); }
+    .home-fw-mhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.82rem; font-weight: 750; color: var(--ink); }
+    .home-fw-mpill { padding: 1px 8px; border-radius: 999px; font-size: 0.73rem; font-weight: 750; background-color: var(--status-ok-bg); color: var(--status-ok); white-space: nowrap; }
+    .home-fw-mcard.is-cut .home-fw-mpill { background-color: var(--status-warn-bg); color: var(--status-warn); }
+    .home-fw-mlist { margin: 0; font-size: 0.82rem; line-height: 1.55; color: var(--muted); }
+    @media (max-width: 900px) {
+      .home-fw-board { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 720px) {
+      body.is-home .home-learning-shell { padding-top: 14px; gap: 36px; }
+      .home-opening { gap: 14px; }
+      .hero-affiliation { font-size: var(--text-body); }
+      .hero-search-zone { width: 100%; max-width: 100%; min-width: 0; }
+      .hero-quick-links {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 12px;
+        padding-bottom: 2px;
+        padding-right: 16px;
+        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 26px), transparent 100%);
+        mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 26px), transparent 100%);
+      }
+      .hero-quick-links.is-at-end {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      .hero-quick-links::-webkit-scrollbar { display: none; }
+      .hero-map-bar { padding: 11px 14px 10px; gap: 8px 12px; }
+      .hero-map-bar-right { width: 100%; justify-content: space-between; gap: 8px; }
+      .map-corridor-seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+      .map-corridor-seg::-webkit-scrollbar { display: none; }
+      .map-corridor-seg span { padding: 3px 8px; }
+      .hero-map-heading h2 { font-size: 1.125rem; }
+      .hero-map-foot { padding: 8px 14px 9px; gap: 6px 12px; }
+      .desktop-hover-tip { display: none; }
+      .home-dn-grid { grid-template-columns: minmax(0, 1fr); }
+      .home-fw-corrs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .hero-search-bar {
+        padding: 4px 4px 4px 11px;
+        gap: 6px;
+      }
+      .hero-search-icon {
+        width: 16px;
+        height: 16px;
+      }
+      .hero-search-bar input {
+        font-size: var(--text-body);
+        padding: 6px 2px;
+      }
+      .hero-search-btn {
+        padding: 8px 12px;
+      }
+    }
+  </style>
+</head>
+<body class="is-home">
+  <a class="skip" href="#main">跳至正文</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">ZodGet</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html" aria-current="page">首页</a>
+        <a href="daily-news.html">每日新闻动态</a>
+        <a href="routes.html">航线库</a>
+          <a href="bsa.html">BSA</a>
+        <a href="tools.html">学习工具</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell home-learning-shell">
+    <!-- 1. 首屏：建筑感题头 + 一体化签派检索工作台 + 中国出港直飞全球航图舞台 -->
+    <section class="home-opening" aria-label="个人简介与全球航线检索舞台">
+      <div class="hero-masthead">
+        <div class="hero-title-row">
+                            </div>
+              </div>
+
+      <search class="hero-search-zone" aria-label="全球航线与运力检索">
+        <form id="home-route-form" class="hero-search-bar" action="routes.html" method="get">
+          <label class="visually-hidden" for="home-route-q">输入目的港三字码、起讫对或航司查询航线</label>
+          <svg class="hero-search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="8.75" cy="8.75" r="5.75" stroke="currentColor" stroke-width="1.75"/>
+            <path d="M13 13l4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          </svg>
+          <input id="home-route-q" name="q" type="search" maxlength="36" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="搜三字码 / O-D / 航司">
+          <button type="submit" class="primary-btn hero-search-btn">检索航线 →</button>
+        </form>
+        <nav class="hero-quick-links" aria-label="高频航线与舱门直达">
+          <span class="quick-links-lead">高频直达：</span>
+          <a class="hot-chip" href="routes.html#q=FRA">FRA</a>
+          <a class="hot-chip" href="routes.html#q=AMS">AMS</a>
+          <a class="hot-chip" href="routes.html#q=ORD">ORD</a>
+          <a class="hot-chip" href="routes.html#q=LAX">LAX</a>
+          <a class="hot-chip" href="routes.html#q=GRU">GRU</a>
+          <span class="quick-links-div" aria-hidden="true">/</span>
+          <a class="hot-chip is-feature" href="routes.html#cargo=NOSE_DOOR">B747F 鼻门航线</a>
+          <a class="hot-chip is-feature" href="routes.html#cargo=MAIN_DECK">Freighter 主舱</a>
+          <a class="hot-chip is-feature" href="freighter-weekly.html">货机运力动态</a>
+          <a class="hot-chip is-feature" href="dual-use.html">两用物项自查</a>
+        </nav>
+      </search>
+
+      <div class="hero-map-stage">
+        <div class="hero-map-bar">
+          <div class="hero-map-heading">
+            <h2 id="home-network-heading">中国出港直飞航线网络</h2>
+            <p id="hero-map-corridor-stat" class="hero-map-meta"><span class="meta-chunk">46 家航司</span><span class="meta-sep" aria-hidden="true"> · </span><span class="meta-chunk">56 出港口岸直飞 191 站（含中转全网 524 站）</span></p>
+          </div>
+          <div class="hero-map-bar-right">
+            <div class="map-corridor-seg" role="radiogroup" aria-label="出港航线走廊聚光">
+              <label><input type="radio" name="hero-corridor" value="ALL" checked><span>全部</span></label>
+              <label><input type="radio" name="hero-corridor" value="AMER"><span>美洲</span></label>
+              <label><input type="radio" name="hero-corridor" value="EUR"><span>欧洲</span></label>
+              <label><input type="radio" name="hero-corridor" value="MEA"><span>中东非</span></label>
+              <label><input type="radio" name="hero-corridor" value="APAC"><span>亚太</span></label>
+            </div>
+            <a class="hero-map-action" href="routes.html">打开航线库 →</a>
+          </div>
+        </div>
+        <a id="hero-map-canvas-link" class="hero-map-canvas" href="routes.html" aria-label="打开全球航线库，支持悬停全部 230 座直飞网络机场速览并按口岸、航司与机型筛选">
+          <img src="media/home-network-map.svg?v=20261230-1" width="3600" height="1360" fetchpriority="high" decoding="async" alt="中国出港直飞货运航线网络全图：56 座出港口岸直飞全球 191 座目的站，含冰岛 KEF、南美 GRU/EZE 及标准南海九段线">
+          <canvas id="hero-network-canvas" class="hero-network-canvas" aria-hidden="true"></canvas>
+        </a>
+        <div class="hero-map-foot">
+          <div id="hero-map-legend-default" class="hero-map-legend">
+            <span><i class="dot-origin" aria-hidden="true"></i>出港口岸 (55)</span>
+            <span><i class="dot-dest" aria-hidden="true"></i>直飞目的站 (190)</span>
+            <span><i class="dot-tech" aria-hidden="true"></i>技术经停</span>
+            <span><i class="line-arc" aria-hidden="true"></i>直飞动态航迹<em class="desktop-hover-tip" style="font-style:normal;">（悬停任意航点速览）</em></span>
+          </div>
+          <div id="hero-map-probe" class="hero-map-probe" hidden></div>
+          <label class="hero-speed-ctrl" for="hero-map-speed">
+            <span>航迹速度</span>
+            <input id="hero-map-speed" type="range" min="0" max="2" step="0.25" value="1">
+            <output id="hero-map-speed-val" for="hero-map-speed">1.0×</output>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.6 货机运力动态 · 中国大陆出港四走廊周班期基准与增减脉搏 -->
+    <section class="home-section" aria-labelledby="home-fw-heading">
+      <div class="home-section-head">
+        <div>
+          <h2 id="home-fw-heading">货机运力动态</h2>
+          <p>以 2026-W51 实飞总表为基准，每周滚动追踪中国大陆出港飞北美、欧陆、英国及墨西哥 Freighter 新开加密、在飞减班与停飞转零。</p>
+        </div>
+        <div class="home-topic-links" aria-label="货机运力动态直达">
+          <a class="topic-pill" href="freighter-weekly.html#delta=UP">新开与加密榜</a>
+          <a class="topic-pill" href="freighter-weekly.html#delta=DOWN">在飞减班榜</a>
+          <a class="topic-pill" href="freighter-weekly.html#delta=STOP">当周暂停转零</a>
+          <a class="topic-pill" href="freighter-weekly.html#corr=MX">墨西哥 NLU/GDL</a>
+          <a class="inline-link" href="freighter-weekly.html">进入货机运力动态 →</a>
+        </div>
+      </div>
+
+      <div class="home-fw-board" id="home-fw-pulse">
+        <div class="home-fw-summary">
+          <div class="home-fw-top">
+            <span class="home-fw-badge"><span class="home-patrol-dot" aria-hidden="true"></span><span id="hfw-week-badge">FREIGHTER WEEKLY · 2026-W52 定时巡检</span></span>
+            <span class="home-fw-net" id="hfw-net-pill">对比上期 2026-W51 -219.0/W</span>
+          </div>
+          <div class="home-fw-total">
+            <strong id="hfw-total-val">407.0 班/周</strong>
+            <span id="hfw-total-sub">欧美三走廊 383.0/W ＋ 墨西哥 NLU/GDL 24.0/W（18 个大陆口岸 · 135 条在飞干线）</span>
+          </div>
+          <div class="home-fw-corrs">
+            <a class="home-fw-corr" href="freighter-weekly.html#corr=NA">
+              <span class="home-fw-corr-lbl">北美 NA</span>
+              <span class="home-fw-corr-val" id="hfw-na-val">243.0/W</span>
+              <span class="home-fw-corr-d" id="hfw-na-d">73 条 ｜ -84.0/W</span>
+            </a>
+            <a class="home-fw-corr" href="freighter-weekly.html#corr=EU">
+              <span class="home-fw-corr-lbl">欧陆 EU</span>
+              <span class="home-fw-corr-val" id="hfw-eu-val">122.0/W</span>
+              <span class="home-fw-corr-d" id="hfw-eu-d">46 条 ｜ -117.0/W</span>
+            </a>
+            <a class="home-fw-corr" href="freighter-weekly.html#corr=UK">
+              <span class="home-fw-corr-lbl">英国 UK</span>
+              <span class="home-fw-corr-val" id="hfw-uk-val">18.0/W</span>
+              <span class="home-fw-corr-d" id="hfw-uk-d">8 条 ｜ -11.0/W</span>
+            </a>
+            <a class="home-fw-corr" href="freighter-weekly.html#corr=MX">
+              <span class="home-fw-corr-lbl">墨西哥 MX</span>
+              <span class="home-fw-corr-val" id="hfw-mx-val">24.0/W</span>
+              <span class="home-fw-corr-d" id="hfw-mx-d">8 条 ｜ -7.0/W</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="home-fw-movers">
+          <a class="home-fw-mcard" href="freighter-weekly.html#delta=UP">
+            <div class="home-fw-mhead">
+              <span>当周新开与加密航线</span>
+              <span class="home-fw-mpill" id="hfw-up-pill">+29.0/W · 21 条</span>
+            </div>
+            <p class="home-fw-mlist" id="hfw-up-desc">恢复与加密：CA PVG→ORD (+6/W)、CA PVG→LAX (+2/W)、Y8 JNH→ORD (新飞 +2/W)、A7 EHU→NLU (新飞 +2/W)、O3 EHU→JFK (+1/W)、O3 EHU→ORD (+1/W) 等。</p>
+          </a>
+          <a class="home-fw-mcard is-cut" href="freighter-weekly.html#delta=CHANGED">
+            <div class="home-fw-mhead">
+              <span>当周在飞减班与暂停转零</span>
+              <span class="home-fw-mpill" id="hfw-cut-pill">-248.0/W · 120 条</span>
+            </div>
+            <p class="home-fw-mlist" id="hfw-cut-desc">圣诞假期调减：CK PVG→ORD (暂停 -15/W)、CK PVG→LAX (-10/W)、5Y PVG→ORD (-10/W)、D0 PVG→LEJ (-10/W)、CZ CAN→LAX (-5/W)、CA CGO→ORD (暂停 -5/W) 等。</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.8 空运每日动态 · 全球实时巡检精选 -->
+    <section class="home-section" aria-labelledby="home-daily-news-heading">
+      <div class="home-section-head">
+        <div>
+          <h2 id="home-daily-news-heading">空运每日动态</h2>
+          <p>云端每日定时汇总全球航线运力、航司机队、机场口岸、GHA 货站与海关合规新闻，多源自动去重归并。</p>
+        </div>
+        <div class="home-topic-links" aria-label="每日动态板块直达">
+          <a class="topic-pill" href="daily-news.html#cat=%E7%AA%81%E5%8F%91%E4%B8%8E%E5%BC%82%E5%B8%B8">突发与异常</a>
+          <a class="topic-pill" href="daily-news.html#cat=%E8%88%AA%E7%BA%BF%E4%B8%8E%E8%BF%90%E5%8A%9B">航线与运力</a>
+          <a class="topic-pill" href="daily-news.html#cat=%E8%88%AA%E5%8F%B8%E4%B8%8E%E6%9C%BA%E9%98%9F">航司与机队</a>
+          <a class="topic-pill" href="daily-news.html#cat=GHA+%E4%B8%8E%E8%B4%A7%E7%AB%99">GHA 与货站</a>
+          <a class="topic-pill" href="bot-intel.html"> Bot 增量快讯</a>
+          <a class="inline-link" href="daily-news.html">全部每日动态 →</a>
+          <a class="inline-link" href="bot-intel.html">只看增量 →</a>
+        </div>
+      </div>
+
+      <div id="home-daily-news-grid" class="home-dn-grid">
+        <a class="home-dn-card" href="daily-news.html">
+          <div class="home-dn-meta">
+            <span class="home-dn-badges"><span class="home-dn-tag">航司与机队</span><span class="home-dn-status">机队/基建</span></span>
+            <time datetime="2026-12-18">2026-12-18</time>
+          </div>
+          <h3>UPS 首次订购波音 B777F 与 B777-8F 共 20 架宽体机队</h3>
+          <p>包含 8 架现款 B777F 与 12 架新一代 B777-8F，并附 8 架增购选择权，强化远程洲际主舱运力。</p>
+          <div class="home-dn-foot">
+            <span>北美 · 航司 5X</span>
+            <span class="home-dn-cta">查看详情与出处 →</span>
+          </div>
+        </a>
+        <a class="home-dn-card" href="daily-news.html">
+          <div class="home-dn-meta">
+            <span class="home-dn-badges"><span class="home-dn-tag">GHA 与货站</span><span class="home-dn-status">机队/基建</span></span>
+            <time datetime="2026-12-17">2026-12-17</time>
+          </div>
+          <h3>PVG 主力货站 PACTL 与 PACTL WEST 获中国大陆首批 IATA SeMS 安保认证</h3>
+          <p>成为中国大陆首批通过国际航协安保管理体系认证的航空货站运营商。</p>
+          <div class="home-dn-foot">
+            <span>中国与亚太 · 口岸 PVG · GHA PACTL</span>
+            <span class="home-dn-cta">查看详情与出处 →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. 十大交互学习与实务工具箱 -->
+    <section class="home-section" aria-labelledby="home-tools-heading">
+      <div class="home-section-head">
+        <div>
+          <h2 id="home-tools-heading">十大交互学习与实务工具箱</h2>
+          <p class="home-tools-sub">覆盖我司签约产品、分泡靠级测算、ULD 过门审单、航线排舱比选、气象载损原理、航班动态核查、带电合规自检、AWB 词典、机场地面档案与两用物项出口管制合规自查。</p>
+        </div>
+        <a class="inline-link" href="tools.html">进入学习工具总台 →</a>
+      </div>
+
+      <div class="home-tools-bento">
+        <a class="bento-tool-card" href="bsa.html">
+          <div class="bento-tool-top">
+            <span class="bento-tool-num">TOOL 01 · BSA · 我司签约产品</span>
+            <span class="bento-tool-spec">HNL 出发 · AA / DL</span>
+          </div>
+          <h3><span style="color:var(--accent);font-weight:900;">1、</span>BSA · 我司签约航线产品</h3>
+          <p>我司签约产品：<code>AA</code> / <code>DL</code> 自檀香山（HNL）出发经美西 / 美东 / 美中门户接续，含卡班组合、INTERLINE 接续点与各门户接续站航班号；另有 <code>AA</code> 经东京羽田（HND）中转的 <code>SHA→HND→HNL→DFW</code> 一单到底产品线。</p>
+          <div class="bento-tool-foot">
+            <span>签约口径独立于公开班期</span>
+            <span class="bento-tool-cta">打开 BSA →</span>
+          </div>
+        </a>
+        <a class="bento-tool-card" href="calculator.html">
+          <div class="bento-tool-top">
+            <span class="bento-tool-num">TOOL 02 · 计费与比价演练</span>
+            <span class="bento-tool-spec">1:167 / ÷6000</span>
+          </div>
+          <h3><span style="color:var(--accent);font-weight:900;">2、</span>空运分泡、阶梯靠级与双渠道比价计算器</h3>
+          <p>支持微信与 Excel 多规箱单秒贴解析、市场 <code>1:167</code> 与 IATA 主单 <code>÷6000</code>（<code>0.5kg</code> 进位）切换、分 8 成至全泡总运费推演、<code>+45～+1000kg</code> 自动靠级及重货配泡诊断。</p>
+          <div class="bento-tool-foot">
+            <span>输入即算 · 支持一键带参核舱门</span>
+            <span class="bento-tool-cta">打开分泡计算器 →</span>
+          </div>
+        </a>
+        <a class="bento-tool-card" href="uld.html">
+          <div class="bento-tool-top">
+            <span class="bento-tool-num">TOOL 03 · 集装器与过门审单</span>
+            <span class="bento-tool-spec">8 板型 × 15 机型</span>
+          </div>
+          <h3><span style="color:var(--accent);font-weight:900;">3、</span>空运 ULD 板型 3D 与客/货机舱门限重看板</h3>
+          <p>内置 <code>PMC / PAG / PLA / PGA</code> 等 8 种集装板 360° 模型与实拍图鉴、15 款客货机 <code>1:1</code> 舱门净空模拟、三级地板承重扩压垫木（Shoring）核算及 20 题随堂速测。</p>
+          <div class="bento-tool-foot">
+            <span>含不可叠放整票占板位数核算</span>
+            <span class="bento-tool-cta">进入 ULD 3D 看板 →</span>
+          </div>
+        </a>
+        <a class="bento-tool-card" href="routes.html">
+          <div class="bento-tool-top">
+            <span class="bento-tool-num">TOOL 04 · 航线网络检索</span>
+            <span class="bento-tool-spec">46 航司 × 524 目的站</span>
+          </div>
+          <h3><span style="color:var(--accent);font-weight:900;">4、</span>全球航司运力与航点检索引擎</h3>
+          <p>融合 46 家主力航司集团时刻表与实飞轨迹，同屏比选中国直飞通道与第六航权枢纽中转方案，支持出港货带锁定、<code>B747F</code> 鼻门 / <code>main-deck</code> 反向筛线与排舱对比复制。</p>
+          <div class="bento-tool-foot">
+            <span>支持三字码 / 主单号 / O-D 反查</span>
+            <span class="bento-tool-cta">打开全球航线库 →</span>
+          </div>
+        </a>
+        <a class="bento-tool-card" href="winds.html">
+          <div class="bento-tool-top">
+            <span class="bento-tool-num">TOOL 05 · 航空气象与签派原理</span>
+            <span class="bento-tool-spec">四季风场 × 载损模拟</span>
+          </div>
+          <h3><span style="color:var(--accent);font-weight:900;">5、</span>中国出港四季高空风向与 MTOW 载量看板</h3>
+          <p>基于真实全球矢量底图动态演示五大洲际货运走廊西风急流季节规律，直观量化欧线冬季顶风增油挤占商业可用 <code>payload</code> 与北美去程顺风、返程顶风晚点的底层逻辑。</p>
+          <div class="bento-tool-foot">
+            <span>含欧线顶风增油与载损推演器</span>
+            <span class="bento-tool-cta">打开高空风向看板 →</span>
+          </div>
+        </a>
+        <a class="bento-tool-card" href="flight-check.html">
+          <div class="bento-tool-top">
+            <span class="bento-tool-num">TOOL 06 · 出港盯单核查</span>
+            <span class="bento-tool-spec">STD / ETD / ATD · ATA</span>
+          </div>
+          <h3><span style="color:var(--accent);font-weight:900;">6、</span>当日航班起降动态与延误批量核查台</h3>
+          <p>面向出港交接复核：粘贴一批航班号一键核查当天飞没飞、延误时长及实际起降时刻（<code>ATD / ATA</code>），支持多经停航段展开与跨夜红眼航班自动回溯。</p>
+          <div class="bento-tool-foot">
+            <span>支持整列秒贴与一键生成交接简报</span>
+            <span class="bento-tool-cta">进入航班动态核查 →</span>
+          </div>
+        </a>
+        <a class="bento-tool-card" href="battery-check.html">
+          <div class="bento-tool-top">
+            <span class="bento-tool-num">TOOL 07 · 特货危险品审单</span>
+            <span class="bento-tool-spec">PI965–970 / 976–978</span>
+          </div>
+          <h3><span style="color:var(--accent);font-weight:900;">7、</span>带电空运 PAX / CAO 合规自检台</h3>
+          <p>覆盖锂离子、锂金属与钠离子电池 9 大包装说明，自动判定客机腹舱（<code>PAX</code>）或仅限全货机（<code>CAO</code>）、SHC 代码与 2026 最新荷电状态（<code>SoC ≤ 30%</code>）红线。</p>
+          <div class="bento-tool-foot">
+            <span>含超限拆箱反算与客户评估话术</span>
+            <span class="bento-tool-cta">进入带电合规自检 →</span>
+          </div>
+        </a>
+        <a class="bento-tool-card" href="awb.html">
+          <div class="bento-tool-top">
+            <span class="bento-tool-num">TOOL 08 · 制单代码速查</span>
+            <span class="bento-tool-spec">146 前缀 × Mod 7 × SHC</span>
+          </div>
+          <h3><span style="color:var(--accent);font-weight:900;">8、</span>空运主单（AWB）反查校验与 SHC / 实务术语词典</h3>
+          <p>输入 3 位前缀秒查全球 145 家航司并直达站内专馆，输入 11 位主单号自动核验 <code>Mod 7</code> 校验位防录错，配套 54 个高频 SHC 特货代码与 79 条空运实务术语。</p>
+          <div class="bento-tool-foot">
+            <span>三合一速查 · 支持生成分享直达链接</span>
+            <span class="bento-tool-cta">打开 AWB 与词典 →</span>
+          </div>
+        </a>
+        <a class="bento-tool-card" href="airports.html">
+          <div class="bento-tool-top">
+            <span class="bento-tool-num">TOOL 09 · 机场地面与货站实操</span>
+            <span class="bento-tool-spec">12 口岸 × 6 维骨架</span>
+          </div>
+          <h3><span style="color:var(--accent);font-weight:900;">9、</span>全球货运机场地面实操档案与滞仓试算台</h3>
+          <p>按统一 6 维骨架拆解欧美及亚太中东 12 座核心口岸的口岸格局、<code>GHA</code> 拆板、<code>RFS</code> 卡转、旺季拉货与清关红线，内置滞仓费试算与多口岸对比。</p>
+          <div class="bento-tool-foot">
+            <span>含滞仓试算与核验进度 · 联动全球航线库</span>
+            <span class="bento-tool-cta">进入机场地面档案 →</span>
+          </div>
+        </a>
+        <a class="bento-tool-card" href="dual-use.html">
+          <div class="bento-tool-top">
+            <span class="bento-tool-num">TOOL 10 · 出口管制与海关合规</span>
+            <span class="bento-tool-spec">208 编码 × 753 税号</span>
+          </div>
+          <h3><span style="color:var(--accent);font-weight:900;">10、</span>两用物项与出口管制合规自查台</h3>
+          <p>同步商务部现行两用物项清单（含 <code>2026-12-29</code> 第 63 号腿式机器人新规）、核出口与易制毒目录及 170 家境外管控/关注实体，内置 15 张大白话核参卡与报关单备注栏防质疑话术生成。</p>
+          <div class="bento-tool-foot">
+            <span>支持空运俗称 / HS 税号 / 收货人联查</span>
+            <span class="bento-tool-cta">进入两用物项自查 →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. 46 家主力航司货运网络图鉴速查 -->
+    <section class="home-section" aria-labelledby="home-carriers-heading">
+      <div class="home-section-head">
+        <div>
+          <h2 id="home-carriers-heading">46 家主力航司货运网络图鉴</h2>
+          <p>按航司集团独立整理的机队结构、主单代码、中国出港口岸与全球干线排班深度画报。</p>
+        </div>
+        <a class="inline-link" href="routes.html#galleryHeading">在航线库总台横向比对 →</a>
+      </div>
+
+      <div class="home-carrier-directory">
+        <div class="carrier-cluster-row">
+          <span class="carrier-cluster-title">中资宽体与货运枢纽</span>
+          <div class="carrier-pill-list">
+            <a class="home-carrier-pill" href="carriers/ca.html"><strong>CA</strong><span>999</span></a>
+            <a class="home-carrier-pill" href="carriers/mu-ck.html"><strong>MU/CK</strong><span>781/112</span></a>
+            <a class="home-carrier-pill" href="carriers/cz.html"><strong>CZ</strong><span>784</span></a>
+            <a class="home-carrier-pill" href="carriers/o3.html"><strong>O3</strong><span>921</span></a>
+            <a class="home-carrier-pill" href="carriers/hu-y8.html"><strong>HU/Y8</strong><span>880/871</span></a>
+            <a class="home-carrier-pill" href="carriers/3u.html"><strong>3U</strong><span>876</span></a>
+            <a class="home-carrier-pill" href="carriers/mf.html"><strong>MF</strong><span>731</span></a>
+            <a class="home-carrier-pill" href="carriers/jg.html"><strong>JG</strong><span>619</span></a>
+            <a class="home-carrier-pill" href="carriers/yg.html"><strong>YG</strong><span>860</span></a>
+            <a class="home-carrier-pill" href="carriers/cf.html"><strong>CF</strong><span>804</span></a>
+          </div>
+        </div>
+
+        <div class="carrier-cluster-row">
+          <span class="carrier-cluster-title">港澳台与亚太枢纽</span>
+          <div class="carrier-pill-list">
+            <a class="home-carrier-pill" href="carriers/cx.html"><strong>CX</strong><span>160</span></a>
+            <a class="home-carrier-pill" href="carriers/ci.html"><strong>CI</strong><span>297</span></a>
+            <a class="home-carrier-pill" href="carriers/br.html"><strong>BR</strong><span>695</span></a>
+            <a class="home-carrier-pill" href="carriers/sq.html"><strong>SQ</strong><span>618</span></a>
+            <a class="home-carrier-pill" href="carriers/mh.html"><strong>MH</strong><span>232</span></a>
+            <a class="home-carrier-pill" href="carriers/qf.html"><strong>QF</strong><span>081</span></a>
+            <a class="home-carrier-pill" href="carriers/ke.html"><strong>KE</strong><span>180</span></a>
+            <a class="home-carrier-pill" href="carriers/kj.html"><strong>KJ</strong><span>994</span></a>
+            <a class="home-carrier-pill" href="carriers/nh-kz.html"><strong>NH/KZ</strong><span>205/933</span></a>
+            <a class="home-carrier-pill" href="carriers/jl.html"><strong>JL</strong><span>131</span></a>
+          </div>
+        </div>
+
+        <div class="carrier-cluster-row">
+          <span class="carrier-cluster-title">欧美中东非与全球货机</span>
+          <div class="carrier-pill-list">
+            <a class="home-carrier-pill" href="carriers/cv.html"><strong>CV</strong><span>172</span></a>
+            <a class="home-carrier-pill" href="carriers/7l.html"><strong>7L</strong><span>501</span></a>
+            <a class="home-carrier-pill" href="carriers/lh.html"><strong>LH</strong><span>020</span></a>
+            <a class="home-carrier-pill" href="carriers/afklmp.html"><strong>AF/KL/MP</strong><span>057/074</span></a>
+            <a class="home-carrier-pill" href="carriers/iag.html"><strong>IAG (BA/IB/EI)</strong><span>125/075/053</span></a>
+            <a class="home-carrier-pill" href="carriers/ux.html"><strong>UX</strong><span>996</span></a>
+            <a class="home-carrier-pill" href="carriers/aa.html"><strong>AA</strong><span>001</span></a>
+            <a class="home-carrier-pill" href="carriers/dl.html"><strong>DL</strong><span>006</span></a>
+            <a class="home-carrier-pill" href="carriers/tk.html"><strong>TK</strong><span>235</span></a>
+            <a class="home-carrier-pill" href="carriers/qr.html"><strong>QR</strong><span>157</span></a>
+            <a class="home-carrier-pill" href="carriers/ek.html"><strong>EK</strong><span>176</span></a>
+            <a class="home-carrier-pill" href="carriers/ey.html"><strong>EY</strong><span>607</span></a>
+            <a class="home-carrier-pill" href="carriers/sv.html"><strong>SV</strong><span>065</span></a>
+            <a class="home-carrier-pill" href="carriers/ku.html"><strong>KU</strong><span>229</span></a>
+            <a class="home-carrier-pill" href="carriers/et.html"><strong>ET</strong><span>071</span></a>
+            <a class="home-carrier-pill" href="carriers/ms.html"><strong>MS</strong><span>077</span></a>
+            <a class="home-carrier-pill" href="carriers/5y.html"><strong>5Y</strong><span>369</span></a>
+            <a class="home-carrier-pill" href="carriers/k4.html"><strong>K4</strong><span>272</span></a>
+            <a class="home-carrier-pill" href="carriers/5x.html"><strong>5X</strong><span>406</span></a>
+            <a class="home-carrier-pill" href="carriers/d0.html"><strong>D0</strong><span>936</span></a>
+            <a class="home-carrier-pill" href="carriers/a7.html"><strong>A7</strong><span>480</span></a>
+            <a class="home-carrier-pill" href="carriers/2c.html"><strong>2C</strong><span>003</span></a>
+            <a class="home-carrier-pill" href="carriers/cb.html"><strong>CB</strong><span>550</span></a>
+            <a class="home-carrier-pill" href="carriers/c6.html"><strong>C6</strong><span>488</span></a>
+            <a class="home-carrier-pill" href="carriers/m7.html"><strong>M7</strong><span>865</span></a>
+            <a class="home-carrier-pill" href="carriers/uc.html"><strong>UC (LATAM)</strong><span>145/045</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>本地参考副本</span>
+      <div class="footer-links">
+        <a href="daily-news.html">空运每日动态</a>
+        <a href="bot-intel.html"> Bot 增量快讯</a>
+        <a href="routes.html">全球航线库</a>
+        <a href="freighter-weekly.html">货机运力动态</a>
+        <a href="calculator.html">分泡计算器</a>
+        <a href="uld.html">ULD 舱门看板</a>
+        <a href="winds.html">高空风场看板</a>
+        <a href="flight-check.html">航班动态核查</a>
+        <a href="battery-check.html">带电 PAX/CAO 自检</a>
+        <a href="awb.html">AWB 反查与词典</a>
+        <a href="airports.html">机场地面档案</a>
+        <a href="dual-use.html">两用物项自查</a>
+        <a href="track.html">主单起飞通知</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="home-network-anim.js?v=20261230-1" defer></script>
+  <script src="daily-news-data.js?v=20261231-0752" defer></script>
+  <script src="freighter-weekly-data.js?v=20261229-1" defer></script>
+  <script>
+    (function () {
+      function statusClassForHome(statusTag, isSocial) {
+        if (isSocial || statusTag === "社媒线索/待核") return " is-social";
+        if (statusTag === "运行预警") return " is-warn";
+        if (statusTag === "意向/规划") return " is-plan";
+        if (statusTag === "数据/财报") return " is-data";
+        return "";
+      }
+
+      function eventFingerprint(it) {
+        var aps = Array.isArray(it.airports) ? it.airports.slice().sort().join("-") : "";
+        var crs = Array.isArray(it.carriers) ? it.carriers.slice().sort().join("-") : "";
+        if (aps && aps.indexOf("-") !== -1) return "ap:" + aps + "|cr:" + crs;
+        return "id:" + (it.id || it.title || "");
+      }
+
+      function hydrateDailyNews() {
+        var payload = window.DAILY_CARGO_NEWS || {};
+        var items = Array.isArray(payload.items) ? payload.items.slice() : [];
+        var grid = document.getElementById("home-daily-news-grid");
+        if (!grid || !items.length) return;
+        // 首页精选：优先挑选最近 36 小时内多源印证、突发运行预警或航线/GHA/机队代表性动态（单源社媒待核线索降权，且强防同口岸对撞车）
+        var maxTs = items.reduce(function (m, x) { return Math.max(m, x.pubTs || 0); }, 0);
+        var recent = items.filter(function (x) { return (x.pubTs || 0) >= maxTs - 36 * 3600; });
+        var pool = recent.length >= 6 ? recent : items.slice(0, 12);
+        function scoreItem(x) {
+          var isSocial = Boolean(x.isSocialLead || x.statusTag === "社媒线索/待核");
+          return ((x.sourceCount || 1) >= 2 ? 4 : 0)
+            + (x.statusTag === "运行预警" || x.category === "突发与异常" ? 3 : 0)
+            + ((x.airports && x.airports.length) ? 2 : 0)
+            - (isSocial ? 6 : 0);
+        }
+        pool.sort(function (a, b) {
+          var diff = scoreItem(b) - scoreItem(a);
+          if (diff !== 0) return diff;
+          return (b.pubTs || 0) - (a.pubTs || 0);
+        });
+        var picked = [];
+        var catCount = {};
+        var seenFp = {};
+        pool.forEach(function (it) {
+          if (picked.length >= 4) return;
+          var fp = eventFingerprint(it);
+          if (seenFp[fp]) return;
+          var c = it.category || "";
+          if ((catCount[c] || 0) < 2) {
+            picked.push(it);
+            catCount[c] = (catCount[c] || 0) + 1;
+            seenFp[fp] = true;
+          }
+        });
+        if (picked.length < 4) {
+          pool.forEach(function (it) {
+            var fp = eventFingerprint(it);
+            if (picked.length < 4 && !seenFp[fp] && picked.indexOf(it) === -1) {
+              picked.push(it);
+              seenFp[fp] = true;
+            }
+          });
+        }
+        grid.textContent = "";
+        picked.forEach(function (it) {
+          var isSocial = Boolean(it.isSocialLead || it.statusTag === "社媒线索/待核");
+          var card = document.createElement("a");
+          card.className = "home-dn-card";
+          card.href = "daily-news.html#id=" + encodeURIComponent(it.id);
+          if (isSocial) {
+            card.dataset.socialLead = "1";
+          } else if (it.statusTag === "运行预警" || it.category === "突发与异常") {
+            card.dataset.alert = "1";
+          }
+
+          var meta = document.createElement("div");
+          meta.className = "home-dn-meta";
+          var badges = document.createElement("span");
+          badges.className = "home-dn-badges";
+
+          var cat = document.createElement("span");
+          cat.className = "home-dn-tag";
+          cat.textContent = it.category || "行业动态";
+          badges.appendChild(cat);
+
+          var st = document.createElement("span");
+          st.className = "home-dn-status" + statusClassForHome(it.statusTag, isSocial);
+          st.textContent = it.statusTag || "实飞";
+          badges.appendChild(st);
+
+          var tm = document.createElement("time");
+          tm.setAttribute("datetime", it.publishedDate || "");
+          tm.textContent = it.publishedDate || "";
+          meta.append(badges, tm);
+
+          var h3 = document.createElement("h3");
+          h3.textContent = it.title || "";
+
+          var p = document.createElement("p");
+          p.textContent = it.summary || "";
+
+          var foot = document.createElement("div");
+          foot.className = "home-dn-foot";
+          var scopeParts = [];
+          if (it.region) scopeParts.push(it.region);
+          if (Array.isArray(it.airports) && it.airports.length) scopeParts.push("口岸 " + it.airports.slice(0, 3).join(" · "));
+          else if (Array.isArray(it.carriers) && it.carriers.length) scopeParts.push("航司 " + it.carriers.slice(0, 2).join(" · "));
+          else if (Array.isArray(it.ghas) && it.ghas.length) scopeParts.push("GHA " + it.ghas.join(" · "));
+
+          var left = document.createElement("span");
+          left.textContent = scopeParts.join(" · ") || "全球空运动态";
+          var right = document.createElement("span");
+          right.className = "home-dn-cta";
+          right.textContent = "查看原文出处 →";
+          foot.append(left, right);
+
+          card.append(meta, h3, p, foot);
+          grid.appendChild(card);
+        });
+      }
+      var siteHeader = document.querySelector(".site-header");
+      if (siteHeader) {
+        var syncHeaderScroll = function () {
+          siteHeader.classList.toggle("is-scrolled", window.scrollY > 8);
+        };
+        window.addEventListener("scroll", syncHeaderScroll, { passive: true });
+        syncHeaderScroll();
+      }
+      var quickLinks = document.querySelector(".hero-quick-links");
+      if (quickLinks) {
+        var syncQuickMask = function () {
+          var atEnd = quickLinks.scrollWidth <= quickLinks.clientWidth + 3 || (quickLinks.scrollLeft + quickLinks.clientWidth >= quickLinks.scrollWidth - 4);
+          quickLinks.classList.toggle("is-at-end", atEnd);
+        };
+        quickLinks.addEventListener("scroll", syncQuickMask, { passive: true });
+        window.addEventListener("resize", syncQuickMask);
+        syncQuickMask();
+      }
+      var routeForm = document.getElementById("home-route-form");
+      var routeInput = document.getElementById("home-route-q");
+      if (routeForm && routeInput) {
+        routeForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var q = routeInput.value.trim();
+          window.location.href = q ? ("routes.html#q=" + encodeURIComponent(q)) : "routes.html";
+        });
+      }
+
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function () {
+          hydrateDailyNews();
+          hydrateFreighterPulse();
+        });
+      } else {
+        hydrateDailyNews();
+        hydrateFreighterPulse();
+      }
+
+      function hydrateFreighterPulse() {
+        var fw = window.FREIGHTER_WEEKLY_DATA;
+        if (!fw || !Array.isArray(fw.weeks) || !fw.weeks.length) return;
+        var wk = fw.weeks[fw.weeks.length - 1];
+        var s = wk.summary;
+        if (!s) return;
+        var setTxt = function (id, t) { var el = document.getElementById(id); if (el) el.textContent = t; };
+        setTxt("hfw-week-badge", "FREIGHTER WEEKLY · " + wk.week_id + " 定时巡检");
+        var netEl = document.getElementById("hfw-net-pill");
+        if (netEl) {
+          var nd = Math.round(Number(s.net_delta_flights || 0) * 10) / 10;
+          netEl.textContent = (wk.compare_prev_label || "对比上期") + " " + (nd > 0 ? "+" : "") + nd.toFixed(1) + "/W";
+          netEl.classList.toggle("is-up", nd > 0);
+        }
+        setTxt("hfw-total-val", s.total_flights.toFixed(1) + " 班/周");
+        setTxt("hfw-total-sub", "欧美三走廊 " + s.euna_flights.toFixed(1) + "/W ＋ 墨西哥 NLU/GDL " + s.mx_flights.toFixed(1) + "/W（" + s.cn_ports + " 个大陆口岸 · " + s.active_routes + " 条在飞干线）");
+        ["NA", "EU", "UK", "MX"].forEach(function (ck) {
+          var bc = s.by_corridor && s.by_corridor[ck];
+          if (!bc) return;
+          var lid = ck.toLowerCase();
+          setTxt("hfw-" + lid + "-val", bc.flights.toFixed(1) + "/W");
+          var dEl = document.getElementById("hfw-" + lid + "-d");
+          if (dEl) {
+            var d = Math.round(Number(bc.delta_flights || 0) * 10) / 10;
+            dEl.textContent = bc.routes + " 条 ｜ " + (d > 0 ? "+" : "") + d.toFixed(1) + "/W";
+            dEl.classList.toggle("is-up", d > 0);
+          }
+        });
+        setTxt("hfw-up-pill", "+" + s.added_flights.toFixed(1) + "/W · " + s.added_routes + " 条");
+        var cutTot = Math.round((Number(s.cut_flights || 0) + Number(s.stopped_flights || 0)) * 10) / 10;
+        var cutCnt = Number(s.cut_routes || 0) + Number(s.stopped_routes || 0);
+        setTxt("hfw-cut-pill", cutTot.toFixed(1) + "/W · " + cutCnt + " 条");
+        if (wk.up_summary) setTxt("hfw-up-desc", wk.up_summary);
+        if (wk.cut_summary) setTxt("hfw-cut-desc", wk.cut_summary);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>ZodGet · 航空货运实务</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index,follow">
+<meta name="description" content="达美航空货运（DL · 主单 006）自檀香山 HNL 出发的我司签约产品：美西（LAX / SLC / SEA）、美东（ATL / JFK / DTW / MSP）门户接续，含二程直飞、宽窄体班期、接续站航班号与不去清单。">
+<style>
+:root {
+  --paper:#F4F6F8;--surface:#FFFFFF;--line:#D6DCE5;--ink:#13283D;--muted:#4D6273;
+  --blue:#C8102E;--ice:#A4DDEB;--green:#0C7A62;--gold:#D97706;
+  --body:15px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  --h1:clamp(24px,3.2vw,38px);--h2:clamp(18px,2.1vw,24px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--body)}
+a{color:var(--blue);text-decoration:none}
+.wrap{max-width:1340px;padding:0 36px;margin:auto}
+.nav{position:sticky;top:0;z-index:10;background:rgba(7,21,39,.96);backdrop-filter:blur(16px);color:#E3EDF5;border-bottom:1px solid rgba(148,163,184,.2)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.brand{color:#F2F6FB;font-weight:700;font-size:16px}
+.links{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap}
+.links a{color:#B7C7D6;font-size:13.5px}
+.links a:hover,.links a.active{color:#fff}
+main{padding:12px 0 40px}
+section{margin-top:34px;scroll-margin-top:70px}
+.head h2{margin:0 0 4px;font-size:var(--h2)}
+.head p{margin:0;color:var(--muted);font-size:13.5px;max-width:1080px;line-height:1.7}
+.hero{background:linear-gradient(180deg,#071527 0%,#0C223F 62%,#102A4C 100%);color:#F2F6FB;padding:34px 0 24px}
+.hero .kicker{font-size:12px;letter-spacing:.14em;color:#8FB4D8;margin-bottom:10px}
+.hero h1{margin:0 0 10px;font-size:var(--h1);line-height:1.28}
+.hero .heroSub{margin:0;color:#B9CBDB;font-size:14px;max-width:1000px;line-height:1.75}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.metric{border:1px solid #365069;background:rgba(225,238,250,.06);border-radius:10px;padding:12px 14px}
+.metric strong{display:block;font-size:15px;color:#F2F6FB;margin-bottom:3px}
+.metric small{display:block;font-size:12.5px;color:#9FB6CC;line-height:1.6}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:14px}
+.panel>.tools{border-bottom:1px solid var(--line);background:#FAFBFC;padding:11px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.tscroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:820px;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:9px 11px;border-bottom:1px solid #E2E7EC;font-size:13px;vertical-align:top}
+th{background:#F4F7FA;font-size:12px;color:#4D6273;position:sticky;top:0}
+tbody tr:hover{background:#F8FBFD}
+.tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:4px;border:1px solid var(--line);background:#F6F8FA;color:#2C3E55;white-space:nowrap}
+.tagBlue{background:#E0F2FE;border-color:#38BDF8;color:#0369A1}
+.tagAmber{background:#FFFBEB;border-color:#FCD34D;color:#92400E}
+.tagRed{background:#FEF2F2;border-color:#FCA5A5;color:#B42318}
+.tagGreen{background:#ECFDF5;border-color:#6EE7B7;color:#047857}
+.tagNavy{background:#EEF2F6;border-color:#94A3B8;color:#2C3E55}
+@media(max-width:900px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:0 18px}}
+@media(max-width:600px){.wrap{padding:0 12px}.four{grid-template-columns:1fr}}
+
+/* ==================== 我司签约产品区块 ==================== */
+.opb-section{
+  margin:34px 0 0;padding:22px 20px 24px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(122,46,142,.06),rgba(122,46,142,0) 180px);
+  border:1px solid rgba(122,46,142,.28);
+}
+.opb-head h2{margin:0 0 6px;font-size:20px}
+.opb-head p{margin:0 0 16px;font-size:13.5px;color:var(--muted);line-height:1.7;max-width:1080px}
+.opb-hub{background:#fff;border:1px solid rgba(20,40,70,.13);border-radius:11px;padding:14px 16px;margin-bottom:12px;display:flex;flex-direction:column;gap:6px}
+.opb-hub-title{margin:0 0 3px;font-size:16px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.opb-od{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.3px}
+.opb-period{font-size:12.5px;color:#7a2e8e;font-weight:600}
+.opb-leg{font-size:13px;display:flex;gap:7px;align-items:baseline;flex-wrap:wrap}
+.opb-leg-tag{font-size:11px;padding:1px 7px;border-radius:4px;font-weight:700;background:rgba(122,46,142,.1);color:#7a2e8e;border:1px solid rgba(122,46,142,.28)}
+.opb-leg-od{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600}
+.opb-meta{color:var(--muted);font-size:12.5px}
+.opb-tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:4px;border:1px solid rgba(20,40,70,.18);color:#2c3e55;background:#f6f8fa;white-space:nowrap}
+.opb-tag.is-wb{background:#E0F2FE;border-color:#38BDF8;color:#0369A1}
+.opb-tag.is-nb{background:#FEF6E7;border-color:#D97706;color:#7C4A03}
+.opb-tag.is-card{background:#F5EAF9;border-color:#7A2E8E;color:#7A2E8E}
+.opb-tag.is-il{background:#EEF2F6;border-color:#94a3b8;color:#5a6b7d}
+.opb-tag.is-alert{background:#FFFBEB;border-color:#FCD34D;color:#92400E}
+.opb-il{font-size:12.5px;color:var(--muted)}
+.opb-il code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:#EEF2F6;padding:0 4px;border-radius:3px;color:#2c3e55}
+.opb-xf{border-top:1px dashed rgba(20,40,70,.16);padding-top:7px;margin-top:2px}
+.opb-xf-title{font-size:12.5px;color:var(--muted);margin-bottom:3px}
+.opb-xf-sub{font-size:11.5px;color:#7a8794;margin:5px 0 2px}
+.opb-xf-items{display:flex;flex-wrap:wrap;gap:4px 7px}
+.opb-xf-item{font-size:11.5px;padding:2px 6px;border-radius:4px;border:1px solid rgba(20,40,70,.15);background:#f8fafc;color:#2c3e55;font-family:ui-monospace,Menlo,Consolas,monospace}
+.opb-xf-item.is-la{background:#F5EAF9;border-color:#7A2E8E;color:#7A2E8E}
+.opb-excl{font-size:12.5px;color:#92400E;font-weight:600}
+.opb-empty{padding:22px;text-align:center;color:#7a8794;background:#fff;border-radius:10px;border:1px solid rgba(20,40,70,.12)}
+
+
+  .frz-site-top {
+    position: relative;
+    z-index: 60;
+    background: #091829;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: #E2E8F0;
+  }
+  .frz-site-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .frz-site-brand {
+    font-size: 16px;
+    font-weight: 700;
+    color: #F8FAFC;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .frz-site-brand:hover { color: #38BDF8; }
+  .frz-site-nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .frz-site-nav a {
+    flex-shrink: 0;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #94A3B8;
+    text-decoration: none;
+    padding: 4px 0;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+  }
+  .frz-site-nav a:hover { color: #F8FAFC; }
+  .frz-site-nav a[aria-current="page"] {
+    color: #F8FAFC;
+    border-bottom-color: #38BDF8;
+  }
+  .frz-carrier-bar {
+    background: #0C2036;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  .frz-carrier-bar-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .frz-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    color: #7DD3FC;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .frz-back-btn:hover {
+    background: rgba(56, 189, 248, 0.24);
+    color: #F0F9FF;
+  }
+  .frz-carrier-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .frz-carrier-pills span.frz-pill-label {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 13px;
+    color: #94A3B8;
+    margin-right: 2px;
+  }
+  .frz-carrier-pill {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #CBD5E1;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .frz-carrier-pill:hover {
+    border-color: #38BDF8;
+    color: #F8FAFC;
+  }
+  .frz-carrier-pill.is-active {
+    background: #0284C7;
+    border-color: #38BDF8;
+    color: #FFFFFF;
+  }
+  .frz-carrier-cta {
+    background: linear-gradient(90deg, #0A2540 0%, #0F345B 100%);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: #F1F5F9;
+  }
+  .frz-carrier-cta-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 9px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .frz-cta-lead {
+    font-size: 13.5px;
+    color: #E2E8F0;
+  }
+  .frz-cta-lead strong {
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+  .frz-cta-lead code {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: rgba(15, 23, 42, 0.55);
+    color: #7DD3FC;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+  }
+  .frz-cta-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .frz-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px 13px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .frz-cta-btn.is-primary {
+    background: #0284C7;
+    border: 1px solid #38BDF8;
+    color: #FFFFFF;
+  }
+  .frz-cta-btn.is-primary:hover {
+    background: #0369A1;
+  }
+  .frz-cta-btn.is-secondary {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    color: #E2E8F0;
+  }
+  .frz-cta-btn.is-secondary:hover {
+    border-color: #38BDF8;
+    color: #FFFFFF;
+  }
+  .frz-site-footer {
+    background: #071220;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    padding: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: #94A3B8;
+    font-size: 13px;
+  }
+  .frz-site-footer-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .frz-site-footer-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .frz-site-footer-links a,
+  .frz-site-footer-links .frz-footer-fb-btn {
+    color: #CBD5E1;
+    text-decoration: none;
+    font-size: 13px;
+  }
+  .frz-site-footer-links a:hover { color: #38BDF8; }
+  @media (max-width: 720px) {
+    /* P1-9(3) 收敛专馆移动端常驻吸顶至单行 <=52px，内部 .nav 及次级胶囊条随页面自然滚走 */
+    .frz-site-top {
+      position: sticky;
+      top: 0;
+      z-index: 75;
+    }
+    body .nav {
+      position: static !important;
+      top: auto !important;
+    }
+    .frz-site-inner {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      padding: 6px 14px 5px;
+      gap: 2px;
+      min-height: auto;
+    }
+    .frz-site-brand {
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .frz-site-nav {
+      width: 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 10px !important;
+      padding-right: 0;
+      -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    }
+    .frz-site-nav a {
+      font-size: 12.5px;
+      padding: 3px 0;
+    }
+    .frz-site-nav.is-at-end {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .frz-site-nav::-webkit-scrollbar { display: none; }
+    .frz-carrier-bar-inner { padding: 8px 12px; gap: 8px; }
+    .frz-carrier-pills {
+      width: 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-right: 22px;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 88%, transparent 100%);
+    }
+    .frz-carrier-pills.is-at-start {
+      -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+    }
+    .frz-carrier-pills.is-at-end {
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 100%);
+    }
+    .frz-carrier-pills.is-at-start.is-at-end {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    body .nav .links {
+      -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+    }
+    body .nav .links.is-at-end {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .frz-carrier-pills::-webkit-scrollbar { display: none; }
+    .frz-carrier-cta-inner {
+      padding: 8px 12px;
+      gap: 8px;
+    }
+    .frz-cta-actions {
+      width: 100%;
+    }
+    .frz-cta-btn {
+      flex: 1 1 calc(50% - 6px);
+      padding: 7px 10px;
+      font-size: 12.5px;
+    }
+    /* P1-9(2) 专馆地图默认释放单指纵向滚屏 */
+    .mapscroll,
+    .mapscroll svg,
+    .mapbox svg,
+    .svg-scroll {
+      touch-action: pan-y;
+    }
+    /* P1-9(4) 窄屏宽表首列冻结，不透明底色 + 右侧微阴影防看串行 */
+    .tscroll table th:first-child,
+    .tscroll table td:first-child,
+    .tbl-wrap table th:first-child,
+    .tbl-wrap table td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background-color: var(--surface, var(--panel, var(--card, var(--paper, var(--bg, #FFFFFF)))));
+      box-shadow: 2px 0 6px rgba(15, 23, 42, 0.10);
+    }
+    .tscroll table thead th:first-child,
+    .tbl-wrap table thead th:first-child {
+      z-index: 4;
+      background-color: var(--panel-2, var(--surface, var(--panel, var(--card, #F1F5F9))));
+    }
+    .tscroll table td[colspan]:first-child,
+    .tbl-wrap table td[colspan]:first-child {
+      position: static;
+      box-shadow: none;
+    }
+  }
+  /* P0-3 移动端宽表与矩阵横向滚动保护：消除 .panel/.card { overflow: hidden } 同权重后序覆盖 */
+  .panel.tscroll,
+  .card.tscroll,
+  .action.tscroll,
+  .info.tscroll,
+  .tscroll,
+  .tbl-wrap,
+  .svg-scroll {
+    overflow-x: auto !important;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="frz-site-top" role="banner">
+  <div class="frz-site-inner">
+    <a class="frz-site-brand" href="../index.html">ZodGet</a>
+    <nav class="frz-site-nav" aria-label="站点主导航" style="gap:20px;">
+      <a href="../index.html">首页</a>
+      <a href="../daily-news.html">每日新闻动态</a>
+      <a href="../routes.html" aria-current="page">航线库</a>
+      <a href="../bsa.html">BSA</a>
+      <a href="../tools.html">学习工具</a>
+    </nav>
+  </div>
+</div>
+
+<div class="frz-carrier-bar" aria-label="航司专馆切换栏">
+  <div class="frz-carrier-bar-inner">
+    <a class="frz-back-btn" href="../routes.html">← 返回全球航线库总台（跨航司检索）</a>
+    <div class="frz-carrier-pills">
+      <span class="frz-pill-label">专馆快切：</span>
+      <a class="frz-carrier-pill" href="aa.html">AA · 001</a><a class="frz-carrier-pill" href="2c.html">2C · 003</a><a class="frz-carrier-pill is-active" href="dl.html">DL · 006</a><a class="frz-carrier-pill" href="lh.html">LH · 020</a><a class="frz-carrier-pill" href="uc.html">UC · 145/985/549/045</a><a class="frz-carrier-pill" href="iag.html">IAG · 125/075/053</a><a class="frz-carrier-pill" href="afklmp.html">AFKLMP · 057/074</a><a class="frz-carrier-pill" href="sv.html">SV · 065</a><a class="frz-carrier-pill" href="et.html">ET · 071</a><a class="frz-carrier-pill" href="ms.html">MS · 077</a><a class="frz-carrier-pill" href="qf.html">QF · 081</a><a class="frz-carrier-pill" href="mu-ck.html">MU/CK · 781/112</a><a class="frz-carrier-pill" href="jl.html">JL · 131</a><a class="frz-carrier-pill" href="qr.html">QR · 157</a><a class="frz-carrier-pill" href="cx.html">CX · 160</a><a class="frz-carrier-pill" href="cv.html">CV · 172</a><a class="frz-carrier-pill" href="ek.html">EK · 176</a><a class="frz-carrier-pill" href="ke.html">KE · 180</a><a class="frz-carrier-pill" href="nh-kz.html">NH/KZ · 205/933</a><a class="frz-carrier-pill" href="ku.html">KU · 229</a><a class="frz-carrier-pill" href="mh.html">MH · 232</a><a class="frz-carrier-pill" href="tk.html">TK · 235</a><a class="frz-carrier-pill" href="k4.html">K4 · 272</a><a class="frz-carrier-pill" href="ci.html">CI · 297</a><a class="frz-carrier-pill" href="5y.html">5Y · 369</a><a class="frz-carrier-pill" href="5x.html">5X · 406</a><a class="frz-carrier-pill" href="a7.html">A7 · 480</a><a class="frz-carrier-pill" href="c6.html">C6 · 488</a><a class="frz-carrier-pill" href="7l.html">7L · 501</a><a class="frz-carrier-pill" href="cb.html">CB · 550</a><a class="frz-carrier-pill" href="ey.html">EY · 607</a><a class="frz-carrier-pill" href="sq.html">SQ · 618</a><a class="frz-carrier-pill" href="jg.html">JG · 619</a><a class="frz-carrier-pill" href="br.html">BR · 695</a><a class="frz-carrier-pill" href="mf.html">MF · 731</a><a class="frz-carrier-pill" href="cz.html">CZ · 784</a><a class="frz-carrier-pill" href="cf.html">CF · 804</a><a class="frz-carrier-pill" href="yg.html">YG · 860</a><a class="frz-carrier-pill" href="m7.html">M7 · 865</a><a class="frz-carrier-pill" href="hu-y8.html">HU/Y8 · 880/871</a><a class="frz-carrier-pill" href="3u.html">3U · 876</a><a class="frz-carrier-pill" href="o3.html">O3 · 921</a><a class="frz-carrier-pill" href="d0.html">D0 · 936</a><a class="frz-carrier-pill" href="kj.html">KJ · 994</a><a class="frz-carrier-pill" href="ux.html">UX · 996</a><a class="frz-carrier-pill" href="ca.html">CA · 999</a>
+    </div>
+  </div>
+</div>
+
+<div class="frz-carrier-cta" role="region" aria-label="本航司跨工具实务联动">
+  <div class="frz-carrier-cta-inner">
+    <span class="frz-cta-lead"><strong>DL · 达美航空货运</strong>（主单 <code>006</code>）跨工具实务联动：</span>
+    <div class="frz-cta-actions">
+      <a class="frz-cta-btn is-primary" href="../routes.html#carriers=DL">在航线库总台横向比对 →</a>
+      <a class="frz-cta-btn" href="../bsa.html">BSA 签约总览 →</a>
+      <a class="frz-cta-btn" href="../awb.html#q=006">AWB 反查校验 →</a>
+      <a class="frz-cta-btn" href="../uld.html">ULD 舱门限重速查 →</a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="kicker">DELTA AIR LINES CARGO (DL · AWB 006) · HNL-ORIGIN SIGNED PRODUCTS · 7 HUBS · 86 LINKS</div>
+      <h1>达美航空货运（DL · 006）2027 年 1 月 HNL 出发签约产品画报</h1>
+      <p class="heroSub">
+        我司与 DL（主单 006）签约的檀香山出发产品计划：以 HNL 为起运门户，经美东（ATL / JFK / DTW / MSP）、
+        美西（LAX / SLC / SEA）门户接续至北美内陆与中南美。页面按门户逐条列出头程班期、二程直飞航段与宽窄体、
+        周班期、接续站及具体航班号，并标注节日停飞与「不去」清单。
+      </p>
+      <div class="four">
+        <div class="metric"><strong>7 个接续门户</strong><small>ATL / DTW / JFK / LAX / MSP / SLC / SEA，均自 HNL 始发。</small></div>
+        <div class="metric"><strong>72 条二程直飞航段</strong><small>覆盖北美内陆 21 站与中南美 24 站，宽窄体分列。</small></div>
+        <div class="metric"><strong>118 个接续站航班</strong><small>各门户卡转点均带具体航班号，便于直接询舱与排舱。</small></div>
+        <div class="metric"><strong>8 个站点不去</strong><small>ABQ / ANC / BGI / MTY / BZE / KIN / MOB / NAS（产品计划明列）。</small></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section id="own" class="opb-section">
+      <div class="opb-head">
+        <h2>我司签约产品 · DL 自 HNL 出发（2027-01）</h2>
+        <p>按我司与 DL（主单 006）签约的产品计划整理，含二程直飞航段、宽窄体班期、接续站航班号与「不去」清单。
+        <b>此为签约口径</b>，与公开时刻表口径独立——公开班期未列出的航线我司可能仍有签约运力。</p>
+      </div>
+      <div id="ownProductsBlock" data-own-carrier="DL"></div>
+    </section>
+  </div>
+</main>
+
+<script src="../my-products-data.js"></script>
+<script src="../own-routes-hnd-data.js"></script>
+<script src="../own-products-block.js"></script>
+<script id="frz-site-chrome-js">
+
+(function(){
+  function bindHorizontalCenterAndFade(scroller, activeSel) {
+    if (!scroller) return;
+    function updateEndState() {
+      var atStart = scroller.scrollLeft <= 4;
+      var atEnd = scroller.scrollWidth - scroller.clientWidth - scroller.scrollLeft <= 6;
+      scroller.classList.toggle('is-at-start', atStart);
+      scroller.classList.toggle('is-at-end', atEnd);
+    }
+    var active = scroller.querySelector(activeSel);
+    if (active && scroller.scrollWidth > scroller.clientWidth) {
+      var target = active.offsetLeft - (scroller.clientWidth - active.offsetWidth) / 2;
+      scroller.scrollLeft = Math.max(0, target);
+    }
+    updateEndState();
+    scroller.addEventListener('scroll', updateEndState, { passive: true });
+    window.addEventListener('resize', updateEndState);
+  }
+  function initChromeEnhancements() {
+    bindHorizontalCenterAndFade(document.querySelector('.frz-site-nav'), '[aria-current="page"]');
+    bindHorizontalCenterAndFade(document.querySelector('.frz-carrier-pills'), '.frz-carrier-pill.is-active');
+    bindHorizontalCenterAndFade(document.querySelector('.nav .links'), '.active');
+    /* 专馆地图双指 Pointer 捏合缩放 + 1.0x 单指纵向滚屏释放 */
+    document.querySelectorAll('.mapscroll').forEach(function(wrap) {
+      var svg = wrap.querySelector('svg');
+      if (!svg) return;
+      var pts = new Map();
+      var pinch0 = null;
+      var scale = 1;
+      svg.style.touchAction = 'pan-y';
+      svg.addEventListener('pointerdown', function(e) {
+        if (e.pointerType !== 'touch') return;
+        pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pts.size === 2) {
+          var arr = Array.from(pts.values());
+          pinch0 = { d: Math.hypot(arr[1].x - arr[0].x, arr[1].y - arr[0].y) || 1, s: scale };
+          svg.style.touchAction = 'none';
+        }
+      });
+      svg.addEventListener('pointermove', function(e) {
+        if (!pts.has(e.pointerId)) return;
+        pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pts.size === 2 && pinch0) {
+          var arr = Array.from(pts.values());
+          var d = Math.hypot(arr[1].x - arr[0].x, arr[1].y - arr[0].y) || 1;
+          scale = Math.max(1, Math.min(3.5, pinch0.s * (d / pinch0.d)));
+          svg.style.width = (scale * 100).toFixed(1) + '%';
+          wrap.style.overflow = scale > 1.02 ? 'auto' : '';
+          svg.style.touchAction = scale > 1.02 ? 'pan-x pan-y' : 'pan-y';
+        }
+      });
+      function clearPt(e) {
+        pts.delete(e.pointerId);
+        if (pts.size < 2) pinch0 = null;
+        if (scale <= 1.02) svg.style.touchAction = 'pan-y';
+      }
+      svg.addEventListener('pointerup', clearPt);
+      svg.addEventListener('pointercancel', clearPt);
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initChromeEnhancements);
+  } else {
+    initChromeEnhancements();
+  }
+})();
+
+</script>
+</body>
+</html>

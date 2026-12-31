@@ -1,0 +1,3701 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZodGet · 航空货运实务</title>
+  <meta name="description" content="ZodGet 航空货运实务：航线与运力检索、ULD 配载、口岸实操与合规工具。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="ZodGet · 航空货运实务">
+  <meta property="og:description" content="在线核对货物与斜托工装外廓、集装板含装具总重、B747F 鼻门与 B777F 侧门参考尺寸、隐性危险品线索及香港 TD 290 派车与安检边界。">
+  <meta property="og:image" content="og-cover.png">
+  <meta property="og:type" content="article">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "国际空运超大货与航材特种货 3D 装载与交运初筛",
+        "url": "oversize-aog-3d.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "zh-CN",
+        "description": "核对超大货与航材工装外廓、集装板总重、747F 鼻门/777F 侧门参考包络、隐性危险品线索及香港 TD 290 陆运与货站交接条件的三维交互初筛工具。",
+        "author": {"@type": "Organization", "name": "航空货运实务"}
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "为什么大直径曲壳航材（如机头雷达罩）在空运时常采用定制斜托工装？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "平放时底径超过标准航空集装板宽度（244 cm）或香港常规车货宽度阈值（2.50 m），竖立时又易触及舱门高度限制；倾斜可能缩小水平投影，同时增加高度。应核实部件允许倾斜方向、重心、支点和含板外廓。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "内地口岸与 HKG 对物理无法通过安检机的超大超重货物在安检处置上有何差异？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "依据中国民航局《民用航空安全检查规则》第 49 条，单体超大、超重等无法通过航空货物安检设备检查的适用航空货物，装机前应隔离停放至少 24 小时并实施爆炸物探测检查；依据香港民航处（CAD）RACSF 问答 13–14，香港以 X 光检查为主，无法再拆小过机的超规件一般可按获批场所程序考虑爆炸物痕量探测（ETD），无法完成有效检查时不得放行。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+<style>
+  :root {
+    --bg-page: #f1f5f9;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f8fafc;
+    --bg-muted: #e2e8f0;
+    --bg-stage: #0b1424;
+    --bg-stage-grad: #13223b;
+    --border-color: #cbd5e1;
+    --border-light: #e2e8f0;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --accent: #0369a1;
+    --accent-hover: #0284c7;
+    --accent-soft: #e0f2fe;
+    --accent-border: #7dd3fc;
+    --green-bg: #dcfce7;
+    --green-text: #166534;
+    --green-border: #86efac;
+    --amber-bg: #fef3c7;
+    --amber-text: #92400e;
+    --amber-border: #fcd34d;
+    --red-bg: #fee2e2;
+    --red-text: #991b1b;
+    --red-border: #fca5a5;
+    --purple-bg: #f3e8ff;
+    --purple-text: #6b21a8;
+    --purple-border: #d8b4fe;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.07);
+    --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+    --radius-lg: 14px;
+    --radius-md: 10px;
+    --radius-sm: 7px;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg-page);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .page-shell {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 14px 18px 36px;
+  }
+
+  /* Header Bar */
+  .topbar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 14px 18px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 12px;
+  }
+
+  .brand-block h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+
+  .brand-sub {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .evidence-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .ev-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 640px) {
+    .ev-pill {
+      white-space: normal;
+    }
+  }
+
+  .ev-pill.verified {
+    background: var(--green-bg);
+    color: var(--green-text);
+    border-color: var(--green-border);
+  }
+
+  .ev-pill.caution {
+    background: var(--amber-bg);
+    color: var(--amber-text);
+    border-color: var(--amber-border);
+  }
+
+  /* Preset Strip */
+  .preset-bar {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .preset-label {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-right: 2px;
+  }
+
+  .preset-btn {
+    appearance: none;
+    border: 1px solid var(--border-color);
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  }
+
+  .preset-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .preset-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+
+  /* 4-Manual Live Verdict Cards */
+  .verdict-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .v-card {
+    background: var(--bg-surface);
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 11px 13px;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .v-card:hover {
+    border-color: var(--accent);
+  }
+
+  .v-card.active-manual {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(3, 105, 161, 0.18);
+  }
+
+  .v-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .v-carrier {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+
+  .status-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .status-pass {
+    background: var(--green-bg);
+    color: var(--green-text);
+    border: 1px solid var(--green-border);
+  }
+
+  .status-warn {
+    background: var(--amber-bg);
+    color: var(--amber-text);
+    border: 1px solid var(--amber-border);
+  }
+
+  .status-fail {
+    background: var(--red-bg);
+    color: var(--red-text);
+    border: 1px solid var(--red-border);
+  }
+
+  .v-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+
+  .v-metric {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.42;
+  }
+
+  /* Main Workbench: 3D Viewport + Engineering Parameter Console */
+  .workbench {
+    display: grid;
+    grid-template-columns: minmax(0, 1.62fr) minmax(320px, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+    align-items: stretch;
+  }
+
+  .stage-card {
+    background: var(--bg-stage);
+    border: 1px solid #1e293b;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-md);
+  }
+
+  .stage-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 13px;
+    background: rgba(15, 23, 42, 0.92);
+    border-bottom: 1px solid #1e293b;
+    flex-wrap: wrap;
+  }
+
+  .stage-mode-group {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .stage-btn {
+    appearance: none;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .stage-btn:hover {
+    border-color: #38bdf8;
+    color: #ffffff;
+  }
+
+  .stage-btn.active {
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #ffffff;
+  }
+
+  .cam-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .cam-btn {
+    appearance: none;
+    border: 1px solid #334155;
+    background: #0f172a;
+    color: #cbd5e1;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .cam-btn:hover {
+    border-color: #7dd3fc;
+    color: #ffffff;
+  }
+
+  .speed-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #94a3b8;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .speed-box input[type="range"] {
+    width: 68px;
+    accent-color: #38bdf8;
+    cursor: pointer;
+  }
+
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 445px;
+    background: radial-gradient(circle at 50% 38%, var(--bg-stage-grad), var(--bg-stage));
+    touch-action: pan-y pinch-zoom;
+  }
+  .canvas-wrap.is-live3d {
+    touch-action: none;
+  }
+
+  #scene3d {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+  }
+
+  #scene3d:active {
+    cursor: grabbing;
+  }
+
+  .stage-hud-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 13px;
+    background: rgba(15, 23, 42, 0.94);
+    border-top: 1px solid #1e293b;
+    color: #cbd5e1;
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+
+  .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .lg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    color: #cbd5e1;
+  }
+
+  .lg-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  /* Right Parameter Console */
+  .console-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .console-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid var(--border-light);
+    padding-bottom: 8px;
+  }
+
+  .console-head h2 {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .unit-toggle {
+    display: inline-flex;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .unit-btn {
+    appearance: none;
+    border: 0;
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    cursor: pointer;
+  }
+
+  .unit-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .ctrl-group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .ctrl-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+
+  .ctrl-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .ctrl-group input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+    margin: 2px 0;
+  }
+
+  .ctrl-select {
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .eff-box {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 9px 11px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 10px;
+  }
+
+  .eff-item {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .eff-item strong {
+    color: var(--text-primary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .audit-callout {
+    border-radius: var(--radius-sm);
+    padding: 9px 11px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    border: 1px solid var(--accent-border);
+    background: var(--accent-soft);
+    color: #0c4a6e;
+  }
+
+  /* Modern Web Guidance Single-Row Accessible Tablist */
+  .manuals-section {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .tablist-scroller {
+    display: flex;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-subtle);
+    scrollbar-width: thin;
+  }
+
+  .tab-btn {
+    appearance: none;
+    flex: none;
+    position: relative;
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 12px 16px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .tab-btn:hover {
+    color: var(--accent);
+  }
+
+  .tab-btn[aria-selected="true"] {
+    color: var(--accent);
+  }
+
+  .tab-btn[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    border-block-end: 3px solid var(--accent);
+  }
+
+  .panel-inner {
+    padding: 16px 18px 20px;
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .panel-header h3 {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .panel-header p {
+    margin: 3px 0 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .two-col-panels {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+  }
+
+  .sub-box {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    background: var(--bg-subtle);
+  }
+
+  .sub-box h4 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  /* Responsive Semantic Data Tables (Desktop fits without horizontal scroll!) */
+  .table-wrapper {
+    overflow-x: auto;
+    max-inline-size: 100%;
+    container-type: inline-size;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+  }
+
+  table.data-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+
+  table.data-tbl caption {
+    text-align: left;
+    padding: 8px 10px;
+    font-weight: 800;
+    font-size: 13px;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+  }
+
+  table.data-tbl th,
+  table.data-tbl td {
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--border-light);
+    text-align: center;
+  }
+
+  table.data-tbl thead th {
+    background: #f1f5f9;
+    color: var(--text-primary);
+    font-weight: 800;
+    position: sticky;
+    inset-block-start: 0;
+  }
+
+  table.data-tbl tbody th {
+    background: #f8fafc;
+    font-weight: 800;
+    color: var(--text-primary);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  table.data-tbl.text-left-tbl th,
+  table.data-tbl.text-left-tbl td {
+    text-align: left;
+    vertical-align: top;
+  }
+
+  td.cell-active {
+    background: #bae6fd;
+    color: #0c4a6e;
+    font-weight: 800;
+    outline: 2px solid #0284c7;
+    outline-offset: -2px;
+  }
+
+  td.cell-active.cell-tight {
+    background: #fef3c7;
+    color: #92400e;
+    outline-color: #d97706;
+  }
+
+  td.cell-ok {
+    color: var(--green-text);
+    font-weight: 700;
+  }
+
+  td.cell-no {
+    color: #94a3b8;
+    background: #f8fafc;
+  }
+
+  .step-list {
+    display: grid;
+    gap: 8px;
+  }
+
+  .step-row {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-light);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 8px 11px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+
+  .step-row strong {
+    color: var(--text-primary);
+  }
+
+  .fee-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .fee-num {width:74px;text-align:right;font-weight:700;border:1px solid #cbd5e1;border-radius:4px;padding:2px 4px}
+  .fee-chk {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px 8px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-light);
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .footer-note {
+    margin-top: 14px;
+    padding: 11px 15px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  /* Responsive Breakpoints */
+  @media (max-width: 1120px) {
+    .verdict-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .workbench {
+      grid-template-columns: 1fr;
+    }
+    .two-col-panels {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .page-shell {
+      padding: 10px 10px 28px;
+    }
+    .verdict-grid {
+      grid-template-columns: 1fr;
+    }
+    .canvas-wrap {
+      height: 335px;
+    }
+    .form-row-2,
+    .eff-box,
+    .fee-grid {
+      grid-template-columns: 1fr;
+    }
+    .panel-inner {
+      padding: 12px;
+    }
+    table.data-tbl {
+      font-size: 11.5px;
+    }
+    table.data-tbl th,
+    table.data-tbl td {
+      padding: 5px 5px;
+    }
+  }
+
+  .engine-switch {
+    display: inline-flex;
+    border: 1px solid #38bdf8;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #0f172a;
+  }
+  .eng-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .eng-btn:hover {
+    color: #f8fafc;
+  }
+  .eng-btn.active {
+    background: #0284c7;
+    color: #ffffff;
+  }
+  .cam-btn.active {
+    background: #1e3a5f;
+    border-color: #38bdf8;
+    color: #ffffff;
+  }
+  .blender-stage-layer {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #08111f;
+    overflow: hidden;
+  }
+  .blender-stage-layer[hidden] {
+    display: none;
+  }
+  #blenderImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .blender-hud-top {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: none;
+    flex-wrap: wrap;
+  }
+  .b-chip {
+    background: rgba(11, 20, 36, 0.84);
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    color: #f1f5f9;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    backdrop-filter: blur(6px);
+  }
+  .b-chip.amber {
+    border-color: rgba(251, 191, 36, 0.75);
+    color: #fef3c7;
+  }
+  .b-chip.green {
+    border-color: rgba(74, 222, 128, 0.75);
+    color: #dcfce7;
+  }
+  .b-chip.red {
+    border-color: rgba(248, 113, 113, 0.8);
+    color: #fee2e2;
+  }
+  .blender-hud-bottom {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: none;
+    flex-wrap: wrap;
+  }
+  .b-callout-strip {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .b-tag {
+    background: rgba(15, 23, 42, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    color: #e2e8f0;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 5px;
+  }
+  .back-to-blender-pill {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    z-index: 4;
+    appearance: none;
+    background: rgba(2, 132, 199, 0.92);
+    border: 1px solid #7dd3fc;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+  .back-to-blender-pill[hidden],
+  .speed-box[hidden] {
+    display: none;
+  }
+.ctrl-group,.stage-card,.console-card,.two-col-panels>*,.form-row-2>*{min-width:0}
+#sliders{margin:10px 0}.measure{display:grid;grid-template-columns:minmax(90px,1fr) minmax(65px,1.35fr) 94px 24px;gap:8px;align-items:center;margin:7px 0}
+.measure .ctrl-val,.extra input{width:100%;min-width:0;font:600 13px ui-monospace,monospace;padding:6px;border:1px solid #bdcedc;border-radius:6px;background:#fff;color:#075985;text-align:right}
+.measure .ctrl-label{font-size:12px}.measure span{font:600 12px ui-monospace,monospace;color:#475569}
+.measure input[type=range]{min-width:0}.measure output{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.extra{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}.extra label{font-size:12px;color:#334155;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:4px}.extra input:disabled{background:#e2e8f0;color:#64748b}
+.settings{border-top:1px solid #e0e7ef;padding:7px 0 3px;font-size:13px}.settings summary{cursor:pointer;font-weight:700;color:#075985}.settings summary span{float:right;font-size:12px;color:#475569}
+.reading{margin:7px 0 10px;font-size:12.5px;line-height:1.65;color:#475569}
+a{color:#0369a1;text-underline-offset:2px}.v-head{flex-wrap:wrap}.v-metric,.audit-callout,.step-row{line-height:1.6;overflow-wrap:anywhere}.v-metric{font-size:12.5px}
+.model-note{font-size:13px;background:#edf6ff;padding:9px 12px;margin:8px 0;border-radius:7px;line-height:1.65}
+#panel-cv .two-col-panels,#panel-lh .two-col-panels{grid-template-columns:minmax(0,1fr)}
+.data-tbl td.cell-over{background:#fee2e2;color:#991b1b;outline:2px solid #b91c1c;outline-offset:-2px;font-weight:bold}
+.data-tbl td.cell-missing{background:#fef3c7;color:#92400e;outline:2px dashed #b45309;outline-offset:-2px}
+.data-tbl.text-left-tbl tbody th{white-space:normal;min-width:80px}
+#tblCvSide th:first-child,#tblLhSide th:first-child{position:sticky;left:0;z-index:1}
+#tblCvSide td,#tblLhSide td{white-space:nowrap}
+#liveInsightBox[data-alert="fail"],#inputWarning{border:1px solid #fca5a5;background:#fff1f2;color:#991b1b;border-radius:7px;padding:9px;font-size:13px}
+#liveInsightBox[data-alert="warn"]{border-color:#f5ca7b;background:#fffbeb;color:#854d0e}
+input:invalid{outline:2px solid #dc2626} .stage-card{align-self:start}.canvas-wrap{height:clamp(390px,35vw,540px)}#blenderImg{object-fit:contain}
+#stageHintText{line-height:1.5}.b-chip{white-space:normal}.table-wrapper{scrollbar-width:thin}
+[hidden]{display:none!important}.ctrl-select{min-width:0}.fee-chk{min-width:0}
+@media(max-width:640px){.measure{grid-template-columns:1fr 95px 23px;gap:4px}.measure input[type=range]{grid-column:1/-1;grid-row:2}.canvas-wrap{height:325px}.v-card{padding:11px}.console-head{flex-wrap:wrap}.console-card{padding:12px}.stage-toolbar{gap:7px}.stage-btn,.cam-btn{padding:6px}.extra{grid-template-columns:repeat(2,minmax(0,1fr))}.settings summary span{float:none;display:block;margin-left:15px}.text-left-tbl{min-width:510px}.blender-hud-top{align-items:flex-start}.b-tag{font-size:10px}.b-chip{font-size:10px}.eng-btn{font-size:12px}}
+
+.v-card{justify-content:flex-start}
+.console-card{justify-content:flex-start;gap:14px}
+#liveInsightBox{line-height:1.65}
+@media(min-width:1121px){.measure{margin:10px 0}.ctrl-label,.settings summary,.eff-item{font-size:13px}.eff-box{padding:11px}.audit-callout{margin-top:auto}}
+
+  /* ===== 站点统一导航与页脚外壳（1400px 对齐看板容器） ===== */
+  .site-skip { position: absolute; left: 12px; top: -52px; z-index: 100; padding: 8px 14px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; font-size: 13px; }
+  .site-skip:focus { top: 12px; }
+  .site-top-header { background-color: rgba(241, 245, 249, 0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); }
+  .site-top-inner, .site-bottom-inner { width: 100%; max-width: 1400px; margin: 0 auto; padding-left: 18px; padding-right: 18px; }
+  .site-top-inner { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .site-brand { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.03em; color: var(--text-primary); text-decoration: none; white-space: nowrap; }
+  .site-brand:hover { color: var(--accent); }
+  .site-nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.875rem; font-weight: 500; color: var(--text-muted); }
+  .site-nav-links a { position: relative; padding: 8px 0; color: inherit; text-decoration: none; white-space: nowrap; flex: 0 0 auto; }
+  .site-nav-links a:hover, .site-nav-links a[aria-current="page"] { color: var(--text-primary); }
+  .site-nav-links a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background-color: var(--accent); }
+
+  .tool-breadcrumb-bar {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    gap: 8px 14px; padding: 12px 18px 0; max-width: 1400px; margin: 0 auto;
+    font-size: 13px; color: var(--text-muted);
+  }
+  .tool-breadcrumb-trail { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .tool-breadcrumb-trail a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .tool-breadcrumb-trail a:hover { text-decoration: underline; }
+  .tool-quick-jumps { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tool-switch-link {
+    display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px;
+    background: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-primary);
+    font-size: 12px; font-weight: 600; text-decoration: none; box-shadow: var(--shadow-sm);
+  }
+  .tool-switch-link:hover { border-color: var(--accent); color: var(--accent); }
+
+  .next-actions-bar {
+    margin-top: 14px; background: var(--bg-surface); border: 1px solid var(--border-color);
+    border-radius: var(--radius-md); padding: 14px 18px; display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 12px 16px; box-shadow: var(--shadow-sm);
+  }
+  .next-actions-text strong { display: block; font-size: 14px; color: var(--text-primary); margin-bottom: 2px; }
+  .next-actions-text span { font-size: 12.5px; color: var(--text-muted); }
+  .next-actions-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-primary-link, .btn-secondary-link {
+    display: inline-flex; align-items: center; gap: 5px; padding: 7px 14px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 700; text-decoration: none;
+  }
+  .btn-primary-link { background: var(--accent); color: #ffffff; border: 1px solid var(--accent); }
+  .btn-primary-link:hover { background: var(--accent-hover); color: #ffffff; }
+  .btn-secondary-link { background: var(--bg-subtle); color: var(--text-primary); border: 1px solid var(--border-color); }
+  .btn-secondary-link:hover { border-color: var(--accent); color: var(--accent); }
+
+  .site-bottom-footer { border-top: 1px solid var(--border-color); background-color: var(--bg-page); margin-top: 8px; }
+  .site-bottom-inner { min-height: 74px; padding-top: 18px; padding-bottom: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 22px; font-size: 0.875rem; color: var(--text-muted); }
+  .site-bottom-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .site-bottom-links a { color: inherit; text-decoration: none; }
+  .site-bottom-links a:hover { color: var(--accent); }
+
+  @media (max-width: 720px) {
+    .site-top-inner, .site-bottom-inner, .tool-breadcrumb-bar { padding-left: 12px; padding-right: 12px; }
+    .site-top-inner { min-height: auto; flex-direction: column; align-items: flex-start; padding-top: 10px; padding-bottom: 8px; gap: 4px; }
+    .site-brand { font-size: 1.1875rem; }
+    .site-nav-links { width: 100%; max-width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 10px; font-size: 0.8125rem; padding-bottom: 2px; }
+    .site-nav-links::-webkit-scrollbar { display: none; }
+    .site-nav-links a { padding: 5px 0; }
+    .site-bottom-links { gap: 10px 16px; font-size: 0.8125rem; }
+  }
+
+  @media (max-width:720px) {
+    .preset-bar,.evidence-pills,.tool-quick-jumps,.verdict-grid { display:flex; flex-wrap:nowrap; overflow-x:auto; min-width:0; max-width:100%; scrollbar-width:thin; scroll-snap-type:x proximity; }
+    .preset-label,.tool-breadcrumb-trail { display:none }
+    .preset-bar>* , .evidence-pills>* , .tool-quick-jumps>* { flex:0 0 auto; white-space:nowrap; scroll-snap-align:start }
+    .verdict-grid { padding:3px 2px 6px; gap:9px; }
+    .verdict-grid .v-card { flex:0 0 82%; scroll-snap-align:start; }
+    .brand-block h1 { text-wrap:balance; line-height:1.4; }
+    .brand-sub { font-size:12px; }
+    .evidence-pills { width:100% }
+    .tool-breadcrumb-bar { padding-top:8px }
+    .tool-quick-jumps { width:100%; }
+    .stage-mode-group { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100% }
+    .stage-mode-group .stage-btn { font-size:clamp(10px,3vw,12px); padding:7px 1px }
+    .brand-block h1 { gap:2px 8px }
+    .brand-badge { display:none }
+    .evidence-pills .caution { order:-1 }
+    .evidence-pills { flex-wrap:wrap; gap:4px; }
+    .evidence-pills .ev-pill { font-size:10.5px; padding:3px 6px; white-space:normal; }
+    .tool-quick-jumps { justify-content:space-between; gap:4px; }
+    .tool-quick-jumps .tool-switch-link { padding:5px 8px; font-size:11.5px }
+    .tool-quick-jumps .tool-switch-link:first-child { background:#0369a1;color:white }
+    .cam-controls { width:100%;justify-content:center; gap:6px; }
+    .engine-switch {display:flex; width:100%}
+    .engine-switch button {flex:1}
+    .cam-btn {flex:1;white-space:nowrap;font-size:11.5px;padding:5px 3px}
+    .verdict-grid { gap:10px; }
+    .ev-pill.verified { display:none; }
+    .brand-block { min-width:0 }
+    .topbar { gap:7px; padding:11px 12px; }
+    .title-line { font-size:clamp(17px,4.6vw,20px); }
+    .cam-controls .speed-box { width:100%;justify-content:center; }
+
+    .stage-btn { white-space:nowrap; flex:0 0 auto }
+    .site-nav-links { justify-content:space-between; }
+    .site-nav-links a { font-size:clamp(11px,3.33vw,13px); }
+  }
+@media(min-width:721px){.title-line+.title-line::before{content:"｜";color:#8397aa;margin-right:5px}}
+
+  #blenderImg {
+    object-fit: contain;
+    cursor: zoom-in;
+    transition: opacity 0.16s ease;
+  }
+  .eng-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+  .studio-status-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #0b1424;
+    color: #e2e8f0;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 3;
+    padding: 16px;
+    text-align: center;
+  }
+  .studio-status-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .studio-act-btn, .zoom-pill-btn {
+    pointer-events: auto;
+    appearance: none;
+    background: rgba(2, 132, 199, 0.9);
+    border: 1px solid rgba(125, 211, 252, 0.75);
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .studio-act-btn.secondary {
+    background: rgba(30, 41, 59, 0.92);
+    border-color: #64748b;
+  }
+  .cv-route-select {
+    appearance: none;
+    border: 1px solid #38bdf8;
+    background: #0f172a;
+    color: #e0f2fe;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .jump-docs-link {
+    color: #7dd3fc;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .jump-docs-link:hover {
+    text-decoration: underline;
+  }
+  .reset-all-btn {
+    appearance: none;
+    border: 1px solid var(--border-color);
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .reset-all-btn:hover {
+    border-color: #dc2626;
+    color: #dc2626;
+  }
+  input.is-stale-input {
+    border-color: #d97706 !important;
+    background: #fffbeb !important;
+    color: #92400e !important;
+  }
+  .stale-road-banner {
+    margin: 6px 0;
+    padding: 7px 9px;
+    border-radius: 6px;
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .stale-clear-btn, #inputWarning .fix-invalid-btn {
+    margin-left: 6px;
+    appearance: none;
+    border: 1px solid #d97706;
+    background: #ffffff;
+    color: #92400e;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  #inputWarning .fix-invalid-btn {
+    border-color: #dc2626;
+    color: #991b1b;
+  }
+  .metric-lock-tip {
+    margin: 6px 0 2px;
+    padding: 5px 8px;
+    border-radius: 5px;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  dialog.studio-lightbox {
+    border: 1px solid #334155;
+    border-radius: 12px;
+    background: #0b1424;
+    color: #f8fafc;
+    padding: 14px;
+    max-width: min(1240px, 95vw);
+    width: 100%;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.68);
+  }
+  dialog.studio-lightbox::backdrop {
+    background: rgba(2, 6, 23, 0.78);
+    backdrop-filter: blur(4px);
+  }
+  .lb-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .lb-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .lb-tab {
+    appearance: none;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #cbd5e1;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .lb-tab.active {
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #ffffff;
+  }
+  .lb-close-btn {
+    appearance: none;
+    border: 1px solid #475569;
+    background: #1e293b;
+    color: #f8fafc;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .lb-img {
+    display: block;
+    width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #0e1720;
+  }
+  @media (max-width: 600px) {
+    .topbar { padding: 10px 12px; margin-bottom: 8px; gap: 6px; }
+    .brand-sub { font-size: 12px; line-height: 1.4; }
+    .preset-bar { padding: 7px 10px; margin-bottom: 8px; }
+    .verdict-grid { margin-bottom: 8px; }
+    .stage-toolbar { padding: 7px 9px; gap: 6px; }
+    #bLiveVerdict { display: none; }
+  }
+
+#pipeLab{margin:0 0 16px;padding:16px;border:1px solid #b8d5e8;border-radius:14px;background:#f5faff;color:#183550;font-size:13px;line-height:1.6}
+#pipeLab h2{font-size:17px;margin:0}
+#pipeLab p,#pipeGuide p{margin:6px 0}
+#pipeChoices,#pipeFees{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#pipeChoices button,#pipeFees fieldset{min-width:0;padding:10px 12px;margin:0;text-align:left;border:1px solid #cbdbe8;border-radius:10px;background:white;color:inherit;font:inherit}
+#pipeChoices button{cursor:pointer}
+#pipeChoices button:hover,#pipeChoices [aria-pressed=true]{border-color:#0874aa;box-shadow:inset 0 0 0 1px #0874aa;background:#e4f5ff}
+#pipeChoices strong,#pipeLab summary,#pipeFees legend,#pipeFees output{font-weight:700;color:#045d8b}
+#pipeChoices span{display:block;font-variant-numeric:tabular-nums}
+#pipeLab summary{cursor:pointer}
+#pipeFees label{display:flex;justify-content:space-between;align-items:center;margin:4px 0}
+#pipeFees input{width:56%;min-width:0;padding:5px;border:1px solid #bbcdda;border-radius:5px;text-align:right}
+#pipeGuide{padding:9px 12px;border-left:3px solid #1284ba;background:#eef7fc;font-size:13px;color:#27425d;line-height:1.55}
+@media(max-width:850px){#pipeChoices,#pipeFees{grid-template-columns:1fr;gap:6px}#pipeLab{padding:10px;font-size:12px}#pipeChoices button{padding:6px 8px}#pipeChoices span:first-of-type{display:inline;margin-left:7px}}
+#drillControls{border-top:1px solid #d1e2ed;padding-top:10px;margin:10px 0}
+.drill-line,#drillModes{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.drill-line label,#drillAdvice strong{font-weight:700;color:#075985}
+#drillWidth{flex:1;min-width:90px;accent-color:#0276ad}
+#drillModes button{font:inherit;font-weight:600;border:1px solid #abc9de;border-radius:7px;padding:6px 12px;color:#075985;background:white;cursor:pointer}
+#drillModes button[aria-pressed=true]{background:#03699d;color:white;border-color:#03699d}
+#doorBars{display:grid;gap:7px;margin:10px 0;font-variant-numeric:tabular-nums}
+.door-line{display:grid;grid-template-columns:100px 1fr minmax(255px,auto);align-items:center;gap:10px}
+.door-track{border-radius:4px;background:#d8e5ef;height:10px;position:relative}
+.door-track i{display:block;height:100%;background:#087ba3;border-radius:4px}
+.door-track i.short{background:#bb4b29}
+.door-track b{position:absolute;top:-3px;height:16px;border-left:2px solid #142f46}
+.drill-caution{color:#814415;background:#fff4df;border-radius:6px;padding:7px 10px}
+#drillPair{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#drillPair div{background:white;border:1px solid #d1e2ed;padding:6px 9px;border-radius:6px}
+#drillPair span{display:block;font-variant-numeric:tabular-nums}
+#drillAdvice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 14px;margin-top:10px}
+#drillAdvice p{grid-column:1/-1;margin:0}
+#pipeLab details+details{border-top:1px solid #d6e4ee;margin-top:7px;padding-top:7px}
+#carrierCosts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#carrierCosts fieldset{min-width:0;margin:0;background:white;border:1px solid #cbdbe8;border-radius:10px;padding:12px}
+#carrierCosts legend,#carrierCosts output{font-weight:700;color:#045d8b}
+#carrierCosts label{display:flex;align-items:center;justify-content:space-between;margin:5px 0}
+#carrierCosts input{width:53%;min-width:0;padding:5px;border:1px solid #bbcdda;border-radius:5px;text-align:right}
+#carrierCosts output{display:block}
+#lhDrill{color:#952d1a;background:#fff0ed;border-left:3px solid #b83924;padding:10px;font-size:13px}
+@media(max-width:850px){
+  #drillAdvice,#carrierCosts{grid-template-columns:1fr}
+  .door-line{grid-template-columns:auto 1fr;gap:5px}
+  .door-line span{text-align:right}
+  .door-track{grid-column:1/-1;grid-row:2}
+  #drillModes{flex:1 0 100%;gap:4px}
+  #drillModes button{flex:1;padding:6px 2px}
+}
+</style>
+</head>
+<body>
+<a class="site-skip" href="#main">跳至正文</a>
+
+<header class="site-top-header">
+  <div class="site-top-inner">
+    <a class="site-brand" href="index.html">ZodGet</a>
+    <nav class="site-nav-links" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="daily-news.html">每日新闻动态</a>
+      <a href="routes.html">航线库</a>
+      <a href="tools.html">学习工具</a>
+    </nav>
+  </div>
+</header>
+
+<div class="tool-breadcrumb-bar">
+  <div class="tool-breadcrumb-trail">
+    <span aria-hidden="true">/</span>
+    <span aria-hidden="true">/</span>
+    <span>超大货与航材特种货 3D 装载与交运初筛</span>
+  </div>
+  <div class="tool-quick-jumps">
+    <a class="tool-switch-link" href="uld.html">ULD 舱门 →</a>
+    <a class="tool-switch-link" href="szx-iccs-ct.html">SZX 过机 →</a>
+  </div>
+</div>
+
+<main id="main" class="page-shell" data-clarity-mask="true">
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="brand-block">
+      <h1>
+        <span class="title-line">国际空运超大货与航材特种货</span><span class="title-line">3D 装载与交运初筛</span>
+        <span class="brand-badge">4 个场景 · 5 个案例</span>
+      </h1>
+      <p class="brand-sub">点击案例载入对应货物与专属示意图（本页按案例分别暂存费用，刷新后清除）；切换手册保持当前货物，无同名示意图时自动显示实时三维模型。</p>
+    </div>
+    <div class="evidence-pills">
+      <span class="ev-pill verified">资料核对日期 2026-12-24</span>
+      <span class="ev-pill verified">Atlas 尺寸表仅作教学对照</span>
+      <span class="ev-pill caution">初筛不能代替航司批复、危险品鉴定或许可</span>
+    </div>
+  </header>
+
+  <!-- 5 examples -->
+  <section class="preset-bar" aria-label="教学案例一键加载">
+    <span class="preset-label">加载教学案例</span>
+    <button type="button" class="preset-btn active" data-preset="pdf_radome">1. 斜托雷达罩 · HKG–DWC–AMD 假设</button>
+    <button type="button" class="preset-btn" data-preset="cv_nose_pipe">2. 石油钻杆 · 8.2 m 拆束对比</button>
+    <button type="button" class="preset-btn" data-preset="lh_tall_q7">3. 超高设备 · 模型含板高 282 cm</button>
+    <button type="button" class="preset-btn" data-preset="wide_engine">4. 带架发动机 · 宽 258 cm</button>
+    <button type="button" class="preset-btn" data-preset="hk_overheight">5. 香港派车 · 估计总高 4.70 m</button>
+  </section>
+
+  <section id="pipeLab" hidden aria-labelledby="pipeTitle">
+    <h2 id="pipeTitle">8.2 m 石油钻杆 · 包装优化与航司选型</h2>
+    <p>教学假设 · 36 根 × 200 kg，含护帽全长 820 cm。每束 6 层，净高 210 cm，鞍座再加 10 cm。点选方案重载尺寸与装板设置，报价按方案分别暂存。A 默认模拟跨板，B、C 默认散交。</p>
+    <div id="pipeChoices" role="group" aria-label="对比包装方案"></div>
+    <p id="pipeBasis" aria-live="polite"></p>
+    <div id="drillControls">
+      <div class="drill-line">
+        <label for="drillWidth">单束原宽 <output id="drillWidthText"></output></label>
+        <input id="drillWidth" type="range" min="1" max="390" step="0.1" aria-label="单束原宽，厘米">
+        <div id="drillModes" role="group" aria-label="比较进门方式">
+          <button type="button" data-board="loose">单束进门</button>
+          <button type="button" data-board="pga">连板进门</button>
+          <button type="button" data-board="multi">跨板专项</button>
+        </div>
+      </div>
+      <p id="drillBasis"></p>
+      <div id="doorBars" aria-label="当前进门外廓的 Atlas 侧门参考限长与余量"></div>
+      <div id="drillPair">
+        <div><strong>777F · 单束不带板</strong><span id="doorLoose"></span></div>
+        <div><strong>777F · 20 尺板示例</strong><span id="doorPga"></span></div>
+      </div>
+      <p class="drill-caution">Atlas 777F 表采用 146.5 in 门宽，<a href="https://www.skycargo.com/media/2021/eksc-fleet-sheet.pdf#page=10" target="_blank" rel="noopener noreferrer">EK</a> 和 <a href="https://www.lufthansa-cargo.com/en/fleet-ulds/fleet/b777f" target="_blank" rel="noopener noreferrer">LH</a> 公布的 777F 门宽均为 142 in。图中只比较参考档，实际转弯及净空须由执飞方复核。散交也须确认单束如何进门、在哪里组板。</p>
+      <div id="drillAdvice" aria-live="polite"></div>
+    </div>
+
+    <details>
+      <summary>比较三套包装的整票成本 · HKD</summary>
+      <p>按上方固定教学参数独立询价。每项填整票金额，已含或不收填 0，未报价留空。这里单独比较方案，不叠加下方报价。重置本案例会清空三套费用。</p>
+      <div id="pipeFees"></div>
+      <p id="pipeDelta" aria-live="polite"></p>
+    </details>
+    <details id="drillQuotes">
+      <summary>比较 CV、LH、EK 整票报价 · HKD</summary>
+      <p>固定比较 CV 整束与 LH、EK 各拆三束。按同一起讫点、服务范围及币种填报整票金额，已含或免收填 0，未知留空。每公斤成本均按原货净重 7,200 kg 折算，不影响计费重。</p>
+      <div id="carrierCosts"></div>
+      <p id="carrierDelta" aria-live="polite"></p>
+      <p>这组询价独立于上方自定义参数、包装费用表及下方单票试算。未确认装载、舱位与逐段接受前，金额仅供比较。重置案例清空三家报价。</p>
+    </details>
+  </section>
+  <!-- 4 Simultaneous Live Verdict Cards -->
+  <section class="verdict-grid" aria-label="四项初筛">
+    <div class="v-card active-manual" data-jump-tab="cv" tabindex="0" role="button" aria-label="切换至 CV B747F 鼻门与侧门 3D 沙盘">
+      <div class="v-head">
+        <span class="v-carrier">手册 ① CV · B747-400F / -8F</span>
+        <span class="status-tag status-pass" id="vTagCv">计算中</span>
+      </div>
+      <div class="v-title" id="vTitleCv">B747F 鼻门与侧门</div>
+      <div class="v-metric" id="vDescCv">--</div>
+    </div>
+
+    <div class="v-card" data-jump-tab="lh" tabindex="0" role="button" aria-label="切换至 LH B777F 侧门与 td.Zoom 3D 沙盘">
+      <div class="v-head">
+        <span class="v-carrier">手册 ② LH · B777F &amp; td.Zoom</span>
+        <span class="status-tag status-pass" id="vTagLh">计算中</span>
+      </div>
+      <div class="v-title" id="vTitleLh">B777F 主舱与侧门</div>
+      <div class="v-metric" id="vDescLh">--</div>
+    </div>
+
+    <div class="v-card" data-jump-tab="ek" tabindex="0" role="button" aria-label="切换至 EK AOG 航材斜托与绑扎 3D 沙盘">
+      <div class="v-head">
+        <span class="v-carrier">手册 ③ EK · Emirates AOG</span>
+        <span class="status-tag status-pass" id="vTagEk">计算中</span>
+      </div>
+      <div class="v-title" id="vTitleEk">AOG 产品与航段条件</div>
+      <div class="v-metric" id="vDescEk">--</div>
+    </div>
+
+    <div class="v-card" data-jump-tab="hk" tabindex="0" role="button" aria-label="切换至香港 TD 290 与货站外场 3D 沙盘">
+      <div class="v-head">
+        <span class="v-carrier">手册 ④ 香港 TD 290 &amp; 货站</span>
+        <span class="status-tag status-pass" id="vTagHk">计算中</span>
+      </div>
+      <div class="v-title" id="vTitleHk">香港车货尺寸与许可条件</div>
+      <div class="v-metric" id="vDescHk">--</div>
+    </div>
+  </section>
+
+  <!-- Main 3D Stage + Right Console -->
+  <section class="workbench">
+    <div class="stage-card">
+      <div class="stage-toolbar">
+        <div class="stage-mode-group" role="group" aria-label="3D 场景切换">
+          <button type="button" class="stage-btn active" data-scene="cv">① CV B747F 鼻门/侧门</button>
+          <button type="button" class="stage-btn" data-scene="lh">② LH B777F 侧门拐弯</button>
+          <button type="button" class="stage-btn" data-scene="ek">③ EK 斜托工装与绑扎</button>
+          <button type="button" class="stage-btn" data-scene="hk">④ 香港 TD 290 卡车与货站</button>
+        </div>
+        <div class="cam-controls">
+          <div class="engine-switch" role="group" aria-label="三维渲染引擎模式">
+            <button type="button" class="eng-btn active" id="btnEngStudio" data-eng="blender">案例示意图</button>
+            <button type="button" class="eng-btn" id="btnEngLive" data-eng="live3d">实时 360° 模型</button>
+          </div>
+          <select id="cvRouteSelect" class="cv-route-select" aria-label="747F 进门演示路线" hidden>
+            <option value="auto" selected>路线：自动优选门型</option>
+            <option value="nose">路线：演示鼻门直进</option>
+            <option value="side">路线：演示侧门转弯</option>
+          </select>
+          <button type="button" class="cam-btn active" data-cam="iso">3D 等轴</button>
+          <button type="button" class="cam-btn" data-cam="front">正视断面</button>
+          <button type="button" class="cam-btn" data-cam="top">俯视轨迹</button>
+          <button type="button" class="cam-btn" data-cam="side">侧视剖面</button>
+          <button type="button" class="cam-btn" id="camFreeChip" data-cam="free" hidden>自由视角</button>
+          <button type="button" class="cam-btn" id="openGalleryBtn">场景图库 (7)</button>
+          <label class="speed-box" id="speedBoxWrap" for="animSpeed" hidden>
+            <span>速度</span>
+            <input type="range" id="animSpeed" min="0" max="1.5" step="0.25" value="0.5">
+            <span id="animSpeedVal">0.5x</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="scene3d" aria-label="特种空运三维示意"></canvas>
+        <button type="button" id="backToBlenderBtn" class="back-to-blender-pill" hidden>返回当前案例示意图</button>
+        <div class="blender-stage-layer" id="blenderLayer">
+          <img id="blenderImg" alt="特种空运案例3D 示意图">
+          <div class="studio-status-overlay" id="studioStatusBox" hidden>
+            <span id="studioStatusText">正在加载3D 视图…</span>
+            <div class="studio-status-actions" id="studioErrorActions" hidden>
+              <button type="button" class="studio-act-btn" id="btnRetryImg">重试加载</button>
+              <button type="button" class="studio-act-btn secondary" id="btnFallbackLive">切换实时 360° 模型</button>
+            </div>
+          </div>
+          <div class="blender-hud-top">
+            <span class="b-chip" id="bSceneTitle">案例3D 实景</span>
+            <span class="b-chip amber" id="bLiveVerdict">案例专属参考图</span>
+          </div>
+          <div class="blender-hud-bottom">
+            <div class="b-callout-strip" id="bCalloutStrip"></div>
+            <button type="button" class="zoom-pill-btn" id="openLightboxBtn">放大高清图</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-hud-bottom">
+        <div class="legend-row">
+<span class="lg-item"><span class="lg-dot" style="background:#38bdf8"></span>参考轮廓</span>
+<span class="lg-item"><span class="lg-dot" style="background:#22c55e"></span>该项初筛未见冲突</span>
+<span class="lg-item"><span class="lg-dot" style="background:#f59e0b"></span>待专项核查</span>
+<span class="lg-item"><span class="lg-dot" style="background:#ef4444"></span>触及限制</span>
+        </div>
+        <span id="stageHintText">案例专属示意图已与当前货物绑定；无同名图时自动切换实时模型。</span><a class="jump-docs-link" href="#manualsSection">↓ 查看下方资料表</a>
+      </div>
+    </div>
+
+    <!-- Engineering Console -->
+    <aside class="console-card" aria-label="货物三维尺寸与特种工装控制台">
+      <div>
+        <div class="console-head">
+          <h2>货物与工装实时调参台</h2>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <div class="unit-toggle" role="group" aria-label="尺寸单位切换">
+              <button type="button" class="unit-btn active" data-unit="cm">公制 cm / kg</button>
+              <button type="button" class="unit-btn" data-unit="in">英制 in / lb</button>
+            </div>
+            <button type="button" class="reset-all-btn" id="resetAllBtn" title="重置当前案例尺寸、附加设置与本案例费用">重置当前案例</button>
+          </div>
+        </div>
+
+        <div class="form-row-2" style="margin-top:8px;">
+          <div class="ctrl-group">
+            <label class="ctrl-label" for="cargoShape">货物形态分类</label>
+            <select id="cargoShape" class="ctrl-select">
+              <option value="radome" selected>曲壳航材 (雷达罩/短舱罩)</option>
+              <option value="engine">带架航空发动机 (OEM 托架)</option>
+              <option value="pipe">金属管棒 / 钻杆包装外廓</option>
+              <option value="box">矩形设备 / 包装箱</option>
+              <option value="redbag">AOG 航电箱（核对红袋）</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label class="ctrl-label" for="truckType">香港本地提送车型</label>
+            <select id="truckType" class="ctrl-select">
+              <option value="crane" selected>随车吊平板车 (车板高 125cm)</option>
+              <option value="normal">普通平板车 (车板高 135cm)</option>
+              <option value="lowbed">矮排特种平板车 (车板高 85cm)</option>
+            </select>
+          </div>
+        </div>
+
+<div id="sliders"></div>
+<div id="pipeGuide" hidden>
+<strong>单束进门 · 整票询价</strong>
+<p id="pipeLimits"></p>
+<p id="pipeLoad"></p>
+<details open><summary>三种承载方案</summary>
+<p><b>20 尺板外伸</b>　<span id="pipeExtension"></span></p>
+<p><b>跨板或桥接</b>　分板核支点反力、弯曲、联锁、同步移载和目的站卸货。虚线仅标示假设范围，板重与总长待定。</p>
+<p><b>散交专项评估</b>　先问能否单束移动、在哪里组板。按实测护帽外径、鞍座、重心、吊点和防滚固定图询价。超规货向 CV 当地办事处申请专项报价与装载评估。LH 普通 BUP500 禁止金属管棒自组板。</p>
+</details>
+<p>下方「空运装载方式」可对照三种情形。装架与支承图只作示意，逐段核可用门型与书面接受。</p>
+</div>
+<details class="settings" id="airSettings">
+<summary>装板、工装与限重 <span id="airSummary"></span></summary>
+<div class="metric-lock-tip" id="airMetricTip" hidden>提示：以下展开微调项固定按公制（cm / kg / m²）录入</div>
+<div class="extra">
+<label>空运装载方式<select id="boardMode" class="ctrl-select">
+<option value="auto">自动试算</option><option value="loose">散交 · 不预设板型</option><option value="pmc">PMC · 10 尺板</option><option value="pga">20 尺板 · PGA / PGE</option><option value="multi">跨板 · 专项方案</option></select></label>
+<label>自组板条件<select class="ctrl-select" id="bup"><option value="none">未指定 / 货站组板</option><option value="yes">分别对照 CV 与 LH 自组板要求</option></select></label>
+<label>板、网及未计入装具（kg）<input id="tare" type="number" min="0.01" step="any"></label>
+<label>当票已知较低总重限制（kg）<input id="mgw" type="number" min="0.01" step="any" placeholder="选填 · 按铭牌及舱位"></label>
+<label>额外工装增高（cm）<input id="jig" type="number" min="0" max="500" step="any"></label>
+<label>工装最外宽（cm）<input id="jigW" type="number" min="0" max="1000" step="any" placeholder="留空按货宽估算"></label>
+<label>板厚（cm）<input id="plateH" type="number" min="0.01" max="100" step="any"></label>
+<label>含工装最外长（cm）<input id="jigL" type="number" min="0" max="3000" step="any" placeholder="留空按货长估算"></label>
+<label style="grid-column:1/-1">实际有效支承面积（m²）<input id="contactArea" type="number" min="0.01" step="any" placeholder="按工装支承图填写，不能大于单板底面积"></label><span role="alert" id="areaError" style="color:#9f2217;grid-column:1/-1;font-size:13px" hidden></span>
+</div>
+<p class="reading">雷达罩模式仅适用理想半椭圆曲壳。法兰、偏心托架及附件按实测图复核，确认允许倾角。已包装矩形件请选包装箱，已含工装时增高填 0，重量仅加未计入部分。自动试算先看长度，再用货重加 PMC 示例附重 120 kg 对照 6,804 kg，超限改试 20 尺板。自组板限重分航司另列，AOG 箱默认散交。填入附重、板厚或总重限制后锁定当前板型。切换板型重置板重、板厚及当票限制，须重填。跨板承载不能按板数相加。</p><p class="reading">CV 自组板重货按单位可用支承面积承重核查。平均面载仅供筛查，机舱地板、局部支点、线载及垫材须按具体板位和工程方案确认。</p>
+</details>
+<details class="settings" id="roadSettings">
+<summary>香港派车与实测值 <span id="roadSummary"></span></summary>
+<div class="metric-lock-tip" id="roadMetricTip" hidden>提示：以下实车微调项固定按公制（cm）录入</div>
+<div class="stale-road-banner" id="staleRoadBanner" hidden>货物或装板尺寸已变更，标黄的旧实测值待重新确认（未重核前暂停绿灯结论）。<button type="button" class="stale-clear-btn" id="btnClearStaleRoad">清空过期实测值</button></div>
+<div class="extra">
+<label>陆运状态<select id="roadMode" class="ctrl-select"><option value="jig">含工装，不含航空板</option><option value="built">连航空板上车</option></select></label>
+<label>实车总长（cm）<input type="number" min="1" max="4000" step="any" id="vehicle"></label>
+<label>实测前伸（cm）<input type="number" min="0" step="any" id="front"></label>
+<label>实测后伸（cm）<input type="number" min="0" step="any" id="rear"></label>
+<label>实测车货总宽（cm）<input type="number" min="1" step="any" id="roadW"></label>
+<label>实测车货总高（cm）<input type="number" min="1" step="any" id="roadH"></label>
+</div>
+<p class="reading">派车前核实货床净宽、栏板与立柱、侧向支承、核载、轴荷、吊点及固定方案。固定高栏车须先验证能否装入。空白项按示例货床前端齐放估算。实测值按整车端点填写，图形仍为示例车。切换车型清空实测项，请核对路线、车种及装车图。</p>
+</details>
+<div id="inputWarning" role="alert" hidden></div>
+
+      </div>
+
+      <div class="eff-box" aria-live="polite">
+<div class="eff-item" style="grid-column:1/-1">空运组合外廓　<strong id="airEnvelope"></strong></div>
+<div class="eff-item">货件有效宽　<strong id="effWidOut"></strong></div>
+<div class="eff-item">空运总高　<strong id="effHgtOut"></strong></div>
+<div class="eff-item">试算方案　<strong id="recUldOut"></strong></div>
+<div class="eff-item"><span id="grossLabel">组合总重</span>　<strong id="grossOut"></strong></div>
+<div class="eff-item">参考限重　<strong id="limitOut"></strong></div>
+<div class="eff-item"><span id="billLabel">计费试算</span>　<strong id="pivotOut"></strong></div>
+      </div>
+<div id="caseMass" class="reading" aria-live="polite" style="white-space:pre-line;margin:0"></div>
+      <div class="audit-callout" id="liveInsightBox">
+        正在计算外廓...
+      </div>
+    </aside>
+  </section>
+
+  <!-- 4 reference panels Deep-Dive Tabs -->
+  <section class="manuals-section" id="manualsSection" aria-label="公开资料结构化速查表">
+    <div class="tablist-scroller" role="tablist" aria-label="公开资料深潜面板">
+      <button type="button" class="tab-btn" role="tab" id="tab-cv" aria-selected="true" data-tab="cv">① CV · B747F 门型与尺寸</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-lh" aria-selected="false" data-tab="lh">② LH · B777F 与 td.Zoom</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-ek" aria-selected="false" data-tab="ek">③ EK · AOG、危险品与费用</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-hk" aria-selected="false" data-tab="hk">④ 香港派车、安检与货站</button>
+    </div>
+
+    <!-- Panel 1: CV -->
+    <div role="tabpanel" id="panel-cv" aria-labelledby="tab-cv" tabindex="0">
+      <div class="panel-inner">
+        <div class="panel-header">
+          <div>
+            <h3>① Cargolux｜机型资料与外廓初筛</h3>
+            <p><a href="https://www.cargolux.com/fleet-equipment/aircraft/747-8f-specifications/" target="_blank" rel="noopener noreferrer">747-8F</a> / <a href="https://www.cargolux.com/fleet-equipment/aircraft/747-400f-specifications/" target="_blank" rel="noopener noreferrer">747-400F</a> 最大商业业载分别为 134 / 113 t，主舱容积 692.7 / 610.1 m³。核对当班机型和可用门型。<a href="https://www.cargolux.com/media/uqod4wnt/nose-cargo-door_747-8f.png" target="_blank" rel="noopener noreferrer">-8F 鼻门图</a>标有 98 in 开口与 96 in 装载示意。<a href="https://www.cargolux.com/media/sykhugan/main-deck-side-cargo-door_747-8f.png" target="_blank" rel="noopener noreferrer">-8F 侧门图</a>和<a href="https://www.cargolux.com/media/y3kfjaln/main-deck-side-cargo-door_747-400f.png" target="_blank" rel="noopener noreferrer">-400F 侧门图</a>的测量位置不同。自组板另查<a href="https://www.cargolux.com/media/zcjb5rgo/10699_carg_unitsguidelines_v5.pdf#page=12" target="_blank" rel="noopener noreferrer">CV 指南第 8、12–13 页</a>，PMC / PGA 主舱上限 6,800 / 11,340 kg，超板及特殊重货需联系当地办事处。</p>
+          </div>
+        </div>
+<div id="cvNote" class="model-note"></div><p class="reading"><a href="https://www.atlasair.com/wp-content/uploads/2018/04/747-8F_A4One-Sheet_2018.pdf" target="_blank" rel="noopener noreferrer">Atlas 747-8F 规格页 · 2018</a>　两表为同机型教学对照，不是 CV 批准表。倾斜三档独立列示，表内宽度不可解读为限长。以包装或整板外接长方体向上取档，不能替代实际曲面及转弯校核。</p>
+        <div class="two-col-panels">
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-cv-side">
+            <table class="data-tbl" id="tblCvSide">
+              <caption id="cap-cv-side">Atlas 747-8F 侧门 · 包件参考长度</caption>
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-cv-nose">
+            <table class="data-tbl" id="tblCvNose">
+              <caption id="cap-cv-nose">Atlas 747-8F 鼻门 · 包件高度与参考宽度</caption>
+              <thead>
+                <tr>
+                  <th>高度档</th>
+                  <th>参考宽度</th>
+                  <th>装载姿态</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 2: LH -->
+    <div role="tabpanel" id="panel-lh" aria-labelledby="tab-lh" hidden>
+      <div class="panel-inner">
+        <div class="panel-header">
+          <div>
+            <h3>② Lufthansa Cargo｜B777F 规格与快速运输</h3>
+            <p><a href="https://www.lufthansa-cargo.com/en-US/web/guest/fleet-ulds/fleet/b777f" target="_blank" rel="noopener noreferrer">LH B777F</a> 主舱 27 个板位，最大业载约 103 t，侧门高 × 宽 120 × 142 in（304.8 × 360.68 cm），主舱 118 in（299.72 cm），具体板位须核轮廓。下表取自<a href="https://www.atlasair.com/wp-content/uploads/2023/01/777-200F-One-Sheet_012418.pdf" target="_blank" rel="noopener noreferrer">Atlas 777F 规格页 · 2018 可见表</a>，其 146.5 in 门宽不同于 LH，表格仅供教学比较，不适用于推定发动机舱内可装性。</p>
+          </div>
+        </div>
+<div class="model-note" id="lhNote"></div>
+        <div class="two-col-panels">
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-lh-side">
+            <table class="data-tbl" id="tblLhSide">
+              <caption id="cap-lh-side">Atlas 777F 侧门 · 包件参考长度</caption>
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="sub-box">
+            <div id="lhDrill" hidden><strong>金属钻杆禁用普通 BUP500 自组板</strong>。拆束不会解除该限制。先询散交、货站组板或专项装载，经 FRA 中转时另核卸货、重组及二程装载。</div>
+            <h4>紧急运输及装板核查</h4>
+            <div class="step-list">
+<div class="step-row"><strong>时限　</strong><a href="https://www.lufthansa-cargo.com/en/web/guest/speed-zoom" target="_blank" rel="noopener noreferrer">td.Zoom</a> 的保障受航线、机型等条件限制。<a href="https://www.lufthansa-cargo.com/zh/l/104045454" target="_blank" rel="noopener noreferrer">Emergency</a> 自 2026 年 9 月 16 日起为附加服务，按可用运力预订至对应 LAT。另核实货、关务及文件交接时间。</div>
+<div class="step-row"><strong>中转　</strong>逐段确认机型、可用门型、转运时间、装卸能力及保障安排。FRA 机坪直驳须取得当票确认。</div>
+<div class="step-row"><strong>装板　</strong><a href="https://www.lufthansa-cargo.com/documents/d/guest/brochure_pallets_containers_and_fleet#page=6" target="_blank" rel="noopener noreferrer">器材册第 6–7 页</a>列 PMC / PGE 最大总重 6,804 / 11,340 kg。PMC 可用区 304 × 231 cm，标准重 101 kg 不含网。20 尺 PGE 可用区 593 × 231 cm，标准重 539 kg 含网。以实际铭牌与装具清单为准。</div>
+<div class="step-row"><strong>自组板　</strong><a href="https://www.lufthansa-cargo.com/documents/d/guest/bup-training-manual#page=32" target="_blank" rel="noopener noreferrer">BUP500 §4.3.2</a> 中 B777F 主舱 PMC / 20 尺板分别为 5,800 / 10,000 kg。按<a href="https://www.lufthansa-cargo.com/documents/d/guest/bup-training-manual#page=14" target="_blank" rel="noopener noreferrer">§2.2</a>，LH 普通 BUP500 禁止自组板装载金属管棒及超出板底的货物。金属钻杆先询散交、货站组板或专项方案，另取承运确认。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 3: EK -->
+    <div role="tabpanel" id="panel-ek" aria-labelledby="tab-ek" hidden>
+      <div class="panel-inner">
+        <div class="panel-header aog-only">
+          <div>
+            <h3>③ Emirates SkyCargo｜AOG 航材与费用试算</h3>
+            <p><a href="https://www.skycargo.com/products/specialty/aog/" target="_blank" rel="noopener noreferrer">EK AOG 产品</a>的红袋面向小于 32 kg 的紧急航材，重量只是一项条件。包装、危险品限制、延后交运窗口、机场、中转与腹舱或主舱逐段确认。<a href="https://www.skycargo.com/media-centre/emirates-skycargo-scales-global-freighter-network-backed-by-expanding-fleet/" target="_blank" rel="noopener noreferrer">2026 年 12 月机队公告</a>也列有 B777-300ERSF。HKG–DWC–AMD 仅为教学假设。</p><p class="reading"><a href="https://www.skycargo.com/fleet/" target="_blank" rel="noopener noreferrer">EK 777F 公开规格</a>列主舱门宽 × 高 142 × 120 in，兼容客机衔接的下舱集装器限高 62 in（约 158 cm）。其他机型、散件与改装货机另核，不能按一条高度线判定全程舱位。</p>
+          </div>
+        </div>
+<p class="reading aog-only">核查依据　<a href="https://www.caac.gov.cn/xxgk/fdzdgknr/tzgg/art/2026/art_912157065.html" target="_blank" rel="noopener noreferrer">民航局 2026 年目录</a> · <a href="https://www.caac.gov.cn/cms_files/filemanager/2113174473/caachistory/XXGK/XXGK/TZTG/202601/P020260525415091448144.pdf#page=109" target="_blank" rel="noopener noreferrer">车辆 p.109</a> · <a href="https://www.caac.gov.cn/cms_files/filemanager/2113174473/caachistory/XXGK/XXGK/TZTG/202601/P020260525415091448144.pdf#page=135" target="_blank" rel="noopener noreferrer">发动机 p.135</a> · <a href="https://www.iata.org/contentassets/05e6d8742b0047259bf3a700bc9d42b9/lithium-battery-guidance-document.pdf" target="_blank" rel="noopener noreferrer">IATA 2026 电池指南</a>。须结合当期 ICAO 技术细则、IATA DGR、国家及航司差异，不能仅凭部件名称定类。</p>
+        <div id="ekIndustrial" hidden>
+          <h3>③ Emirates SkyCargo｜B777F 超长工业货</h3>
+          <p class="reading"><a href="https://www.skycargo.com/media/2021/eksc-fleet-sheet.pdf#page=10" target="_blank" rel="noopener noreferrer">EK 777F 主舱侧门</a>宽 × 高 142 × 120 in。以下使用 Atlas 146.5 in 门宽表对比，必须向 EK 申请当票装载评估。其他机型另核。</p>
+          <p id="ekDrillResult" class="drill-caution"></p>
+        </div>
+        <div class="two-col-panels">
+          <div class="sub-box" id="ekIndustrialGuide" hidden>
+            <h4>向 EK 询价前逐项确认</h4>
+            <div class="step-list">
+              <div class="step-row"><strong>进门与组板　</strong>提交每束含护帽、鞍座的三视图、重心、吊点及防滚方案。确认单束移载设备、组板位置、连板转弯路径和实际板位。</div>
+              <div class="step-row"><strong>中转与二程　</strong>若经 DWC，确认卸机、临时存放、再吊装和重组能力，逐段核对执飞机型、主舱可用性与衔接时间。</div>
+              <div class="step-row"><strong>专项报价　</strong>分别询问占位损失、分压绑扎、特殊装卸、中转操作与改期费用。取得书面接受后再确认运输安排。</div>
+            </div>
+          </div>
+          <div class="table-wrapper aog-only" tabindex="0" role="region" aria-labelledby="cap-ek-dgr">
+            <table class="data-tbl text-left-tbl">
+              <caption id="cap-ek-dgr">隐性危险品核查清单 · 送交合资格人员判断</caption>
+              <thead>
+                <tr>
+                  <th>品名或部件</th>
+                  <th>条目线索</th>
+                  <th>需要核实的情况</th>
+                </tr>
+              </thead>
+              <tbody>
+<tr><th>航空发动机</th><td>核 UN 3528 / 3529 / 3530</td><td>按燃料、残留物、其他内含物及特殊规定判断。符合相应定义的易燃液体驱动内燃机属 UN 3528 第 3 类。UN 3166 为车辆条目。</td></tr>
+<tr><th>燃油泵 / 作动筒</th><td>单独核残液、压力和储能</td><td>索取构造、介质、排空及维护资料。排空证明本身不能确定为非危。</td></tr>
+<tr><th>减震支柱 / 灭火瓶 / 氧气瓶</th><td>核充装介质、压力与释放装置</td><td>压缩氧 UN 1072 属 2.2 项，次要危险性 5.1。另核火工装置、阀门防护及适用条件。</td></tr>
+<tr><th>救生滑梯 / 救生筏</th><td>自动膨胀式救生设备可涉及 UN 2990</td><td>逐项核气瓶、信号装置、电池和适用包装规定。</td></tr>
+<tr><th>记录仪 / 航空电瓶</th><td>分开核金属锂、锂离子、镍镉等</td><td>锂金属单独运输核 UN 3090，锂离子核 UN 3480。随设备包装或装在设备中分别核 UN 3091 / 3481。另核电池状态、试验摘要和运输限制。镍镉电池单独判定。</td></tr>
+<tr><th>雷达罩 / 航电箱</th><td>内含物待核</td><td>查电池、信标、磁性材料、维修附件等。同步核包装朝向、工装授权及防震留证。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="sub-box">
+            <p class="reading aog-only"><strong>维修与退运交接</strong>　按新件、维修件或退运件记录件号 P/N、序号 S/N、可用状态和交接照片。核对原厂运输托架、排油排压与维护记录、危险品判定、维修复运或退运申报资料，交接双方记录防震及防倾指示器状态。</p>
+            <p class="reading aog-only"><strong>AOG 时效</strong>　从维修现场最迟收件时间倒排提货、出口报关、安检、货站交接、航司收运、实际装机、中转、到港清关和末端配送。各站标明当地时间、负责人及错过衔接的备选方案，以现场签收记录确认交付。</p>
+            <h4>单票试算 · 币种 HKD，重量可切换</h4>
+            <div class="step-list" id="billingBreakdownBox">
+              <!-- Populated dynamically by JS -->
+            </div><div class="extra"><label>协议整票最低计费重（kg）<input type="number" min="0" step="any" id="pivotKg" placeholder="留空不套底重"></label><label>协议体积除数（cm³/kg）<input type="number" min="0.01" step="any" id="divisor" value="6000" required></label></div>
+<h4>航司专项报价 · HKD</h4>
+<label for="quoteMode" class="reading">运费口径</label>
+<select class="ctrl-select" id="quoteMode">
+  <option value="none">仅核计费重及附加费</option>
+  <option value="flat">整票包价</option>
+  <option value="base">单一基重运费 + 超基重费</option>
+</select>
+<div class="extra" id="quoteFields">
+  <label hidden>整票包价（HKD）<input id="flatPrice" type="number" min="0" step="0.01"></label>
+  <label hidden>协议基重（kg）<input id="baseKg" type="number" min="0.01" step="any"></label>
+  <label hidden>基重运费总额（HKD）<input id="basePrice" type="number" min="0" step="0.01"></label>
+  <label hidden>超基重单价（HKD/kg）<input id="overRate" type="number" min="0" step="any"></label>
+</div>
+<p class="reading">基重模式按上方取大计费重超出协议基重的部分计费，单位固定为 kg。整票最低计费重与板位基重分填，仅适用合同明确采用该算法的单一基重报价。超基重费试算至港分。多板、进位及最低作业费按书面报价复核。</p>
+<h4>另计费用 · 只勾选包价以外的项目</h4>
+<p class="reading">预填金额仅为示例。核对占位损失能否叠加、吊机或叉车最低作业费及中转拆装费用。报价按案例暂存，刷新清除，尺寸或装板变化后须重新询价。</p>
+            <div class="fee-grid" aria-label="地面与外场特种杂费勾选与自定义金额试算">
+              <label class="fee-chk"><span><input type="checkbox" class="fee-item" data-fee-input="fee1"> 外场随车吊/重型吊机</span><input type="number" id="fee1" class="fee-num" value="3800" min="0" step="0.01" aria-label="吊机费港币"></label>
+              <label class="fee-chk"><span><input type="checkbox" class="fee-item" data-fee-input="fee2"> 合规垫木与斜托</span><input type="number" id="fee2" class="fee-num" value="2600" min="0" step="0.01" aria-label="方木工装费港币"></label>
+              <label class="fee-chk"><span><input type="checkbox" class="fee-item" data-fee-input="fee3"> 20尺板特种打板与绑带</span><input type="number" id="fee3" class="fee-num" value="2200" min="0" step="0.01" aria-label="特种打板费港币"></label>
+              <label class="fee-chk"><span><input type="checkbox" class="fee-item" data-fee-input="fee4"> 矮排/气垫专车、TD 290 与护送车</span><input type="number" id="fee4" class="fee-num" value="3200" min="0" step="0.01" aria-label="专车与办证费港币"></label>
+              <label class="fee-chk"><span><input type="checkbox" class="fee-item" data-fee-input="fee5"> 相邻舱位损失</span><input type="number" id="fee5" class="fee-num" min="0" step="0.01" placeholder="待填" aria-label="相邻舱位损失港币"></label>
+              <label class="fee-chk"><span><input type="checkbox" class="fee-item" data-fee-input="fee6"> 中转拆板与重组</span><input type="number" id="fee6" class="fee-num" min="0" step="0.01" placeholder="待填" aria-label="中转拆板与重组港币"></label>
+              <label class="fee-chk"><span><input type="checkbox" class="fee-item" data-fee-input="fee7"> 仓租与特殊操作</span><input type="number" id="fee7" class="fee-num" min="0" step="0.01" placeholder="待填" aria-label="仓租与特殊操作港币"></label>
+              <label class="fee-chk"><span><input type="checkbox" class="fee-item" data-fee-input="fee8"> 叉车作业</span><input type="number" id="fee8" class="fee-num" min="0" step="0.01" placeholder="待填" aria-label="叉车作业港币"></label>
+            </div>
+            <div style="margin-top:8px;font-size:12px;font-weight:800;color:var(--accent);" id="feeSumOut" aria-live="polite">
+              地面项目合计 HK$0
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 4: HK TD 290 & 货站 -->
+    <div role="tabpanel" id="panel-hk" aria-labelledby="tab-hk" hidden>
+      <div class="panel-inner">
+        <div class="panel-header">
+          <div>
+            <h3>④ 香港陆运｜TD 290、安检与货站交接</h3>
+            <p><a href="https://www.td.gov.hk/filemanager/common/td290_chi.pdf#page=7" target="_blank" rel="noopener noreferrer">TD 290 签发及许可条件</a> · <a href="https://www.td.gov.hk/tc/road_safety/road_users_code/index/chapter_6_for_professional_drivers/loads_/" target="_blank" rel="noopener noreferrer">运输署道路守则</a> · <a href="https://www.td.gov.hk/filemanager/common/td341_2_2026.pdf#page=3" target="_blank" rel="noopener noreferrer">服务收费表</a>。申请费参考 HK$240（提交时复核）。按 TD 290 第 7 页，申请车辆须为中型或重型货车（可挂接拖车），一般车长至少 9.1 m。前伸超过 2 m 或后伸超过 3 m 且无法避免时，车长至少 10 m。按许可条件安排前后护送车、琥珀色闪灯及警示标志。进入受限区域或私家路前须取得相关管理方批准。</p>
+          </div>
+        </div>
+
+        <div class="two-col-panels">
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-hk-td290">
+            <table class="data-tbl text-left-tbl">
+              <caption id="cap-hk-td290">TD 290 · 以整车最前及最后端为悬伸基准</caption>
+              <thead>
+                <tr>
+                  <th>核查维度</th>
+                  <th>参考条件</th>
+                  <th>当前输入或估算</th>
+                  <th>应核事项</th>
+                </tr>
+              </thead>
+              <tbody id="tblHkRulesBody"></tbody>
+            </table>
+          </div>
+
+          <div class="sub-box">
+            <h4>货站及安检核对清单</h4>
+            <div class="step-list">
+<div class="step-row"><strong>过港与进仓　</strong>先确认当票指定地面代理。若由 Hactl 操作，按出口交货流程核对预约及交货文件，再书面确认交收位置、车辆入口、吊装时段、叉车在实际载荷中心的额定能力和截货时间。目的站及中转站另核卸货能力。参见 <a href="https://www.hactl.com/en/services/cargo-collection-delivery/delivery-procedure/" target="_blank" rel="noopener noreferrer">Hactl 出口交货流程</a> 和 <a href="https://www.hactl.com/en/contact-us/" target="_blank" rel="noopener noreferrer">货物操作查询</a>。核实实际车型、车厢和门框净空、路线、批文及交收楼层。需要吊装时，先向指定货站确认设备、作业位置与时间。不能从车货尺寸直接推断某条道路或楼层一律禁行。</div>
+<div class="step-row"><strong>香港安检　</strong><a href="https://www.cad.gov.hk/application/PCA/FAQs.pdf#page=6" target="_blank" rel="noopener noreferrer">香港民航处 RACSF 问答 13–14</a> 规定以 X 光为主。无法再拆小过机的超规件一般可考虑 ETD，须按获批场所程序处理。无法有效检查时不得放行。</div>
+<div class="step-row"><strong>内地安检　</strong>按<a href="https://xxgk.mot.gov.cn/2020/gz/202112/t20211227_3633450.html" target="_blank" rel="noopener noreferrer">《民用航空安全检查规则》第 49 条</a>，单体超大、超重等无法通过航空货物安检设备检查的适用航空货物，装机前应隔离停放至少 24 小时，并实施爆炸物探测检查。航空危险品另核适用要求。</div>
+<div class="step-row"><strong>地面交接　</strong>地面板车与航空 ULD 分开核定。以设备铭牌、实际总重、起降站装卸能力及承运人批准的作业方案为准。</div>
+<div class="step-row"><strong>吊装及分压　</strong>核实重心、底座支点、受力面积、垫材、地板与轨道限制。不得由平均面载推导安全支承面积。</div>
+<div class="step-row"><strong>绑扎　</strong>由装载专业人员按各方向载荷、网具、带角、锚点和限制件评估。图中连线仅为概念示意。<a href="https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-85B.pdf" target="_blank" rel="noopener noreferrer">参考 FAA AC 120-85B §2.8.3</a>。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-note">
+公开资料与模型假设已分开标示，示意数字以航司确认为准。资料核对日期为 2026 年 12 月 24 日。每个航段需核实执飞机型、可用舱位、包装后实测三视图、支点与重心、装载路径、中转保障和书面接受。
+  </footer>
+  <section class="next-actions-bar" aria-label="站内关联阅读与实务工具">
+    <div class="next-actions-text">
+      <strong>延伸核查 · ULD、货站安检与带电航材</strong>
+      <span>返回笔记查看算例，或继续核对集装板规格、SZX 过机尺寸和电池运输条件。</span>
+    </div>
+    <div class="next-actions-btns">
+      <a class="btn-secondary-link" href="szx-iccs-ct.html">SZX 大件过机自检 →</a>
+      <a class="btn-secondary-link" href="battery-check.html">带电航材 DGR 自检 →</a>
+      <a class="btn-primary-link" href="uld.html">打开 ULD 3D 舱门看板 →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-bottom-footer">
+  <div class="site-bottom-inner">
+    <span>本地参考副本</span>
+    <div class="site-bottom-links">
+      <a href="index.html">返回首页</a>
+      <a href="daily-news.html">空运每日动态</a>
+      <a href="routes.html">全球航线库</a>
+      <a href="tools.html">学习工具</a>
+      <button type="button" class="frz-footer-fb-btn" data-open-feedback="" data-fb-tab="board" data-fb-scope="超大货与航材 3D 装载初筛">校准看板 · 纠错反馈</button>
+    </div>
+  </div>
+</footer>
+
+<dialog class="studio-lightbox" id="studioLightbox" aria-labelledby="lbTitle">
+  <div class="lb-head">
+    <strong id="lbTitle">典型场景3D 参考图库（独立于当前录入参数）</strong>
+    <button type="button" class="lb-close-btn" id="closeLightboxBtn">关闭预览</button>
+  </div>
+  <div class="lb-tabs" id="lbTabs" role="tablist" aria-label="7 组典型特种货建模参考图"></div>
+  <img id="lbImg" class="lb-img" alt="特种货3D 高清参考图" hidden>
+</dialog>
+
+<script>
+(() => {
+  'use strict';
+
+  const STUDIO_CATALOG = {
+    radome_ek:     { src: 'media/oversize-aog/radome_ek.webp?v=20261224-3',     bg: '#0e1720', label: '案例 1 · 20尺板四垫木斜托雷达罩组板' },
+    radome_lh:     { src: 'media/oversize-aog/radome_lh.webp?v=20261224-3',     bg: '#080f19', label: '案例 1 · B777F 侧门 20尺板斜进转弯核查' },
+    radome_hk:     { src: 'media/oversize-aog/radome_hk.webp?v=20261224-3',     bg: '#0d1720', label: '案例 1 · 港式随车吊过限高架与货站板车' },
+    pipe_cv:       { src: 'media/oversize-aog/pipe_cv.webp?v=20261225-2',       bg: '#0e1720', label: '案例 2 · 8.2 m 钻杆整束 · 6 层 × 6 根' },
+    tall_q7_lh:    { src: 'media/oversize-aog/tall_q7_lh.webp?v=20261224-3',    bg: '#0a1117', label: '案例 3 · B777F 侧门高装车装载 282cm 超高箱' },
+    engine_cv:     { src: 'media/oversize-aog/engine_cv.webp?v=20261224-3',     bg: '#0a1117', label: '案例 4 · B747-8F 鼻门高装车装载 258cm 带架发动机' },
+    overheight_hk: { src: 'media/oversize-aog/overheight_hk.webp?v=20261224-3', bg: '#0d141a', label: '案例 5 · 香港 4.70m 高车超高受阻 vs 矮排车' }
+  };
+
+  // Strict (presetKey -> scene -> studioKey) mapping so a wrong cargo image NEVER appears!
+  const CASE_SCENE_STUDIO = {
+    pdf_radome:    { ek: 'radome_ek', lh: 'radome_lh', hk: 'radome_hk' },
+    cv_nose_pipe:  { cv: 'pipe_cv' },
+    lh_tall_q7:    { lh: 'tall_q7_lh' },
+    wide_engine:   { cv: 'engine_cv' },
+    hk_overheight: { hk: 'overheight_hk' }
+  };
+
+  const TRUCKS = {
+    crane:  { name: '随车吊平板车', deckCm: 125, bedLenCm: 720, vehicleLenCm: 1050, baseWidCm: 250 },
+    normal: { name: '普通平板车', deckCm: 135, bedLenCm: 680, vehicleLenCm: 960,  baseWidCm: 250 },
+    lowbed: { name: '矮排特种平板车', deckCm: 85, bedLenCm: 920, vehicleLenCm: 1250, baseWidCm: 250 }
+  };
+
+  const PRESETS = {
+    pdf_radome:    { shape: 'radome', truck: 'crane',  len: 420, wid: 285, hgt: 114, tilt: 40, wgt: 1350, scene: 'ek' },
+    cv_nose_pipe:  { shape: 'pipe',   truck: 'lowbed', len: 820, wid: 195, hgt: 210, tilt: 0,  wgt: 7800, scene: 'cv' },
+    lh_tall_q7:    { shape: 'box',    truck: 'lowbed', len: 295, wid: 215, hgt: 268, tilt: 0,  wgt: 4200, scene: 'lh' },
+    wide_engine:   { shape: 'engine', truck: 'lowbed', len: 465, wid: 258, hgt: 222, tilt: 0,  wgt: 6900, scene: 'cv' },
+    hk_overheight: { shape: 'box',    truck: 'normal', len: 520, wid: 295, hgt: 325, tilt: 0,  wgt: 9500, scene: 'hk' }
+  };
+
+  const state = {
+    unit: 'cm',
+    renderMode: 'blender',
+    userPinnedLive: false,
+    camKey: 'iso',
+    cvRoute: 'auto',
+    scene: 'ek',
+    activeTab: 'ek',
+    shape: 'radome',
+    truck: 'crane',
+    lenCm: 420,
+    widCm: 285,
+    hgtCm: 114,
+    tiltDeg: 40,
+    wgtKg: 1350,
+    camYaw: -0.62,
+    camPitch: 0.34,
+    camZoom: 1.18,
+    animSpeed: 0.5,
+    animPhase: 0.35,
+    activePresetKey: 'pdf_radome'
+  };
+
+  const staleRoadFields = new Set();
+
+  function getMatchedStudioKey() {
+    if (!state.activePresetKey || (state.activePresetKey===pipeCase && pipeIndex!==0)) return null;
+    const map = CASE_SCENE_STUDIO[state.activePresetKey];
+    return (map && map[state.scene]) || null;
+  }
+
+  // Atlas Air, 2018 one-sheets. All coordinates and limits in inches.
+  const WIDTHS=[10,20,30,40,50,60,70,80,90,100,110,120,130,140];
+  const TABLE747={widths:[...WIDTHS.slice(0,-1),134],rows:[
+    [96, 600,600,517,447,395,355,323,297,275,254,232,213,196,192],
+    [102,600,561,481,418,373,338,309,284,263,243,224,204,185,180],
+    [108,600,509,441,391,350,318,293,271,251,231,212,192,173,165],
+    [114,536,458,404,361,326,299,277,256,237,217,196,177,158,153],
+    [120,470,412,367,331,302,280,259,239,219,198,179,161,null,null]
+  ]};
+  const TABLE777={widths:WIDTHS,rows:[
+    [85.5,839,666,553,474,415,370,333,304,281,259,241,219,192,192],
+    [102,513,440,386,345,312,285,263,242,228,211,189,163,152,152],
+    [108,439,376,340,306,279,256,237,221,206,186,162,135,135,135],
+    [114,372,330,296,270,248,229,214,199,181,157,125,117,117,117],
+    [120,319,286,260,239,220,205,191,173,149,100,100,100,100,100]
+  ]};
+  const NOSE=[[20,148],[30,147],[40,145],[50,143],[60,140],[70,132],[80,113],[90,108],[96,106]];
+  const TILTED=[[4,154],[8,151],[12,148]];
+  const $=id=>document.getElementById(id);
+  const input=id=>$(id).value;
+  const num=(id,otherwise=0)=>input(id)===''||$(id).disabled ? otherwise : Number(input(id));
+  const show=(id,s)=>{$(id).textContent=s};
+  const fmt=(v,d=2)=>v.toLocaleString('en-US',{maximumFractionDigits:d});
+  const fmtDim=v=>state.unit==='cm'?fmt(v,3)+' cm':fmt(v/2.54,3)+' in';
+  const fmtWgt=v=>state.unit==='cm'?fmt(v,3)+' kg':fmt(v/0.45359237,3)+' lb';
+  const meters=v=>(v/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:4})+' m';
+  const plus=(a,b)=>Math.round((a+b)*1e8)/1e8;
+  const exceeds=(a,b)=>a-b>1e-8;
+  const rowsForInputs=[
+    ['Len','lenCm','货物长度',1,1200],['Wid','widCm','原宽 / 底径',1,390],
+    ['Hgt','hgtCm','货物净高',1,330],['Tilt','tiltDeg','倾角',0,50],['Wgt','wgtKg','含工装货重',0.01,30000]
+  ];
+  const toDisplayFactor=k=>state.unit==='cm'||k==='Tilt'?1:k==='Wgt'?0.45359237:2.54;
+  const displayUnit=k=>k==='Tilt'?'°':k==='Wgt'?(state.unit==='cm'?'kg':'lb'):(state.unit==='cm'?'cm':'in');
+  const lengthOf=(val)=>val*2.54;
+
+  function sideLookup(table,h,w,l){
+    const row=table.rows.findIndex(r=>!exceeds(h,lengthOf(r[0])));
+    const col=table.widths.findIndex(k=>!exceeds(w,lengthOf(k)));
+    if(row<0||col<0)return {row,col,over:false,note:'超出表格范围，需专项评估',css:''};
+    const value=table.rows[row][col+1];
+    if(value===null)return {row,col,over:false,note:'该档无公开值，需专项评估',css:'cell-missing'};
+    const max=lengthOf(value);
+    const over=exceeds(l,max);
+    return {row,col,max,over,note:fmtDim(l)+(over?' 超过':' 未超过')+'参考长度 '+fmtDim(max),css:over?'cell-over':'cell-active'};
+  }
+
+  // Board choice is an estimate. Check gross limits separately.
+  // Same 36 rods in all three teaching configurations. Dimensions and masses are hypothetical.
+  const pipePlans=[
+    {name:'A　整束',count:1,wid:195,rack:600},
+    {name:'B　拆两束',count:2,wid:110,rack:360},
+    {name:'C　拆三束',count:3,wid:80,rack:280}
+  ].map(p=>({...p,wgt:7200/p.count+p.rack}));
+  let pipeIndex=0;
+  const pipeCount=()=>state.shape==='pipe'?pipePlans[pipeIndex].count:1;
+  const pipeCase='cv_nose_pipe';
+
+  function initDrillControls(){
+    $('drillWidth').addEventListener('input',()=>{
+      // Use the existing editor so board changes and stale road measurements follow the same rules.
+      $('editWid').value=String($('drillWidth').valueAsNumber/toDisplayFactor('Wid'));
+      $('editWid').dispatchEvent(new Event('input'));
+    });
+    for(const btn of $('drillModes').children)btn.onclick=()=>{
+      const field=$('boardMode');
+      if(getBoard()===btn.dataset.board){
+        state.userPinnedLive=true;
+        state.renderMode='live3d';
+        updateBlenderStageHUD();
+        return;
+      }
+      field.value=btn.dataset.board;
+      field.dispatchEvent(new Event('change'));
+    };
+    const items=['航司运费','重新包装','占位损失','特殊装卸','中转操作'];
+    for(const [id,index] of [['CV',0],['LH',2],['EK',2]]){
+      const plan=pipePlans[index],group=document.createElement('fieldset');
+      group.innerHTML='<legend>'+id+' · '+plan.name+' · '+fmt(plan.count*plan.wgt)+' kg</legend>'+
+        items.map(item=>'<label>'+item+'<input type="number" min="0" step="0.01" placeholder="待询" aria-label="'+id+' '+item+' HKD"></label>').join('')+'<output></output>';
+      $('carrierCosts').append(group);
+    }
+    $('carrierCosts').addEventListener('input',compareCarrierCosts);
+    compareCarrierCosts();
+  }
+
+  function compareCarrierCosts(){
+    const totals=Array.from($('carrierCosts').children,group=>{
+      const amount=groupTotal(group);
+      group.querySelector('output').textContent=amount===null?'待补齐有效金额':
+        '合计 HK$'+fmt(amount/100)+' · 原货 HK$'+fmt(amount/100/7200,4)+'/kg';
+      return amount;
+    });
+    show('carrierDelta',['LH','EK'].map((id,i)=>{
+      const diff=totals[i+1]-totals[0];
+      return id+' 比 CV '+(totals[0]===null||totals[i+1]===null?'待报价':diff===0?'持平':(diff<0?'少':'多')+' HK$'+fmt(Math.abs(diff)/100));
+    }).join('　·　'));
+  }
+
+  function groupTotal(group){
+    const sum=Array.from(group.querySelectorAll('input')).reduce((sum,el)=>
+      el.validity.valid?sum+Math.round(el.valueAsNumber*100):NaN,0);
+    return Number.isSafeInteger(sum)?sum:null;
+  }
+
+  function drillVisibility(active){
+    $('drillControls').hidden=!active;
+    $('ekIndustrial').hidden=!active;
+    $('ekIndustrialGuide').hidden=!active;
+    $('lhDrill').hidden=!active;
+    for(const el of document.querySelectorAll('#panel-ek .aog-only'))el.hidden=active;
+    const ekCard=document.querySelector('[data-jump-tab="ek"]');
+    ekCard.setAttribute('aria-label',active?'切换至 EK 777F 长件侧门评估':'切换至 EK AOG 航材斜托与绑扎 3D 沙盘');
+    ekCard.querySelector('.v-carrier').textContent=active?'手册 ③ EK · B777F':'手册 ③ EK · Emirates AOG';
+    show('vTitleEk',active?'超长工业货与中转':'AOG 产品与航段条件');
+    show('tab-ek',active?'③ EK · 钻杆专项与费用':'③ EK · AOG、危险品与费用');
+    document.querySelector('[data-scene="ek"]').textContent=active?'③ EK B777F 侧门评估':'③ EK 斜托工装与绑扎';
+  }
+
+  function renderDrillDecision(r,baseline){
+    const e=r.env,plan=pipePlans[pipeIndex],entries=[r.cvSide,r.lhSide];
+    const dims=[e.L,e.W,e.totalAirHgt].map(fmtDim).join(' × ');
+    $('drillWidth').value=state.widCm;
+    show('drillWidthText',fmt(state.widCm,3)+' cm');
+    for(const btn of $('drillModes').children)btn.setAttribute('aria-pressed',String(e.mode===btn.dataset.board));
+    const method=e.loose?'单束不带板':e.multi?'跨板假设，暂按货长':e.board.name+' 连板';
+    show('drillBasis',method+' · '+dims+'。黑线为当前进门长度，色条为 Atlas 侧门参考限长。切换板型后重填板重、板厚和当票限重。');
+    const max=Math.max(e.L,...entries.map(x=>x.max||0))*1.04;
+    $('doorBars').innerHTML=entries.map((entry,i)=>{
+      const delta=entry.max-e.L;
+      const txt=entry.max?fmtDim(entry.max)+' · '+(entry.over?'超出 ':'余量 ')+fmtDim(Math.abs(delta)):'无适用档，须专项复核';
+      return '<div class="door-line"><strong>'+(i?'777F':'747-8F')+'</strong><div class="door-track"><i class="'+(entry.over?'short':'')+'" style="width:'+100*(entry.max||0)/max+'%"></i><b style="left:'+100*e.L/max+'%"></b></div><span>'+txt+'</span></div>';
+    }).join('');
+    const plate=boards.pga;
+    const annotate=(l,w,h)=>{
+      const match=sideLookup(TABLE777,h,w,l);
+      const result=match.max?'限长 '+fmtDim(match.max)+(match.over?' · 超档':' · 档内'):'无适用档';
+      return [l,w,h].map(v=>fmt(v,2)).join(' × ')+' cm · '+result;
+    };
+    show('doorLoose',annotate(e.cargoL,e.effWid,e.roadCargoHgt));
+    show('doorPga',annotate(Math.max(e.cargoL,plate.l),Math.max(e.effWid,plate.w),e.roadCargoHgt+(e.mode==='pga'?e.uldHgtCm:plate.h)));
+    const messages=['Cv','Lh','Ek'].map(id=>'<div><strong>'+id.toUpperCase()+'　</strong>'+r.tags[id].tag+'。'+
+      (id==='Cv'?'核实鼻门、支承及占位。':id==='Lh'?'普通 BUP500 禁金属管棒，另询货站组板。':'逐段核主舱和中转装卸。')+'</div>');
+    const added=plan.count*plan.rack-pipePlans[0].rack;
+    const extra=!baseline?'自定义尺寸或重量，重新询价。':added?'比整束多 '+fmtWgt(added)+' 工装，比较包装、占位及装卸差价。':'先询整束，再比较拆束成本。';
+    const action=r.issue?'先核下方触限原因，再调整方案。':r.lhTurnFail?
+      (r.cvTurnFail?'先核鼻门条件，另询能否缩窄包装或改变进门方式。':'优先询 CV 侧门，另核能否缩窄包装。'):
+      '向三家提交三视图询证，等待逐段书面接受。';
+    $('drillAdvice').innerHTML=messages.join('')+'<p><strong>询价建议　</strong>'+plan.count+' 束，每束 '+fmtWgt(state.wgtKg)+'。'+action+extra+'</p>';
+    show('ekDrillResult',method+' · '+dims+'。'+r.tags.Ek.text);
+  }
+
+  function buildPipeLab(){
+    const labels=['空运费','重新包装','占位损失','特殊操作'];
+    pipePlans.forEach((plan,index)=>{
+      const {name,wid,count,wgt,rack}=plan;
+      const button=document.createElement('button');
+      button.type='button';
+      const lengths=[TABLE747,TABLE777].map(table=>sideLookup(table,220,wid,820).max);
+      const hint=lengths.map((limit,i)=>(i?'777F':'747-8F')+' '+fmt(limit)+(limit<820?' 超档':' 档内')).join(' · ');
+      button.innerHTML='<strong>'+name+'　'+36/count+' 根/束</strong><span>宽 '+wid+' cm · 工装 '+rack+' kg/束</span><span>'+count+' × '+fmt(wgt)+' = '+fmt(count*wgt)+' kg</span><span>'+hint+'</span>';
+      button.onclick=()=>loadPreset(document.querySelector('[data-preset="'+pipeCase+'"]'),false,index);
+      $('pipeChoices').append(button);
+      const fees=document.createElement('fieldset');
+      fees.innerHTML='<legend>'+name+'</legend>'+labels.map(label=>'<label>'+label+'<input type="number" step="0.01" min="0" placeholder="待询"></label>').join('')+'<output></output>';
+      $('pipeFees').append(fees);
+    });
+    $('pipeFees').addEventListener('input',comparePipeCosts);
+    comparePipeCosts();
+  }
+
+  function comparePipeCosts(){
+    const totals=Array.from($('pipeFees').children,group=>{
+      const sum=groupTotal(group);
+      const valid=sum!==null;
+      group.querySelector('output').textContent=valid?'合计 HK$'+fmt(sum/100):'待补齐有效金额';
+      return valid?sum:null;
+    });
+    show('pipeDelta',totals.slice(1).map((sum,i)=>{
+      const label=i?'C 比 A':'B 比 A';
+      if(sum===null||totals[0]===null)return label+' 待报价';
+      const delta=sum-totals[0];
+      return label+(delta===0?' 持平':(delta>0?' 多':' 少')+' HK$'+fmt(Math.abs(delta)/100));
+    }).join('　·　'));
+  }
+
+  function widthLimit(table,height,length){
+    const row=table.rows.find(r=>!exceeds(height,lengthOf(r[0])));
+    if(!row)return '高度超表';
+    let col=table.widths.length-1;
+    while(col>=0&&(row[col+1]==null||exceeds(length,lengthOf(row[col+1]))))col--;
+    if(col<0)return '无匹配宽档';
+    const margin=lengthOf(row[col+1])-length;
+    return fmtDim(lengthOf(table.widths[col]))+'（该档长度余量 '+fmtDim(margin)+'）';
+  }
+
+  function renderPipe(r){
+    const e=r.env,p=pipePlans[pipeIndex];
+    const limits=[TABLE747,TABLE777].map(table=>widthLimit(table,e.roadCargoHgt,e.cargoL));
+    const total=state.wgtKg*p.count;
+    const baseline=state.lenCm===820&&state.widCm===p.wid&&state.hgtCm===210&&state.wgtKg===p.wgt&&!state.tiltDeg&&e.roadCargoHgt===220&&e.effWid===p.wid&&e.cargoL===820;
+    Array.from($('pipeChoices').children).forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===pipeIndex)));
+    renderDrillDecision(r,baseline);
+    show('pipeBasis','卡片末行是 Atlas 不带航空板的侧门参考限长（cm）。当前 '+p.name+(baseline?'':' · 已自定义，卡片仍为原预设')+'，整票 '+p.count+' 束共 '+fmtWgt(total)+'，体积重 '+fmtWgt(r.volWeightKg)+'。模型、车辆与装板按单束演示，另核整票配载与车次。');
+    show('pipeLimits','按当前单束不带板 '+[e.cargoL,e.effWid,e.roadCargoHgt].map(fmtDim).join(' × ')+' 反查可覆盖该长度的最宽离散档。747-8F '+limits[0]+'，777F '+limits[1]+'。微小余量不能覆盖测量误差和操作间隙。带板须按组合外廓重查。');
+    const extension=Math.max(0,e.cargoL-boards.pga.l);
+    show('pipeExtension',extension?'单束居中放在 606 cm 板上，前后各伸出 '+fmtDim(extension/2)+'。另核相邻板位、悬臂受力和锁位。':'单束长度未超 606 cm，仍须核实可用区及支点。');
+    const area=e.cargoL*e.effWid/10000,pressure=state.wgtKg/area;
+    show('pipeLoad','单束外接底面积 '+fmt(area,3)+' m²，假设铺满均摊为 '+fmt(pressure)+' kg/m²。按 CV 重货 BUP/SMU 的 400 kg/m² 条件反推需 '+fmt(state.wgtKg/400,4)+' m²。'+(pressure>400?'即便铺满该外廓也超出条件，先询分压、另行组板或当地书面例外。':'仍须按有效支承面积复核。')+'外廓不代表实际受力面，不能据此设计垫材或推定机舱地板承载。');
+  }
+
+  function getBoard(){
+    if(input('boardMode')!=='auto')return input('boardMode');
+    if(state.shape==='redbag')return 'loose';
+    const len=Math.max(state.lenCm,num('jigL'));
+    if(len>606)return 'multi';
+    return len>boards.pmc.l||exceeds(plus(state.wgtKg,boards.pmc.tare),boards.pmc.mgw)?'pga':'pmc';
+  }
+
+  const boards={
+    loose:{name:'散交待配',l:0,w:0,h:0,tare:0,mgw:null},
+    pmc:{name:'PMC',l:318,w:244,h:4,tare:120,mgw:6804},
+    pga:{name:'20 尺板',l:606,w:244,h:6,tare:500,mgw:11340},
+    multi:{name:'跨板待设计',l:0,w:244,h:6,tare:null,mgw:null}
+  };
+
+  function computeEffectiveEnvelope(){
+    const {shape,lenCm,widCm:w,hgtCm:h,tiltDeg}=state;
+    const rad=tiltDeg*Math.PI/180,c=Math.cos(rad),s=Math.sin(rad);
+    const a=w/2;
+    const curved=shape==='radome';
+    const surfaceWidth=curved?a*c+Math.hypot(a*c,h*s):w*c+h*s;
+    const effNetHgt=curved?a*s+Math.hypot(a*s,h*c):w*s+h*c;
+    const effWid=Math.max(surfaceWidth,num('jigW'));
+    const cargoL=Math.max(lenCm,num('jigL'));
+    const jigHgtCm=num('jig',tiltDeg?14:curved||shape==='box'||shape==='pipe'?10:0);
+    const mode=getBoard(),board=boards[mode],loose=mode==='loose',multi=mode==='multi';
+    const weightTriggeredPga=input('boardMode')==='auto'&&mode==='pga'&&!exceeds(cargoL,boards.pmc.l);
+    const uldTare=loose?0:num('tare',board.tare);
+    const uldHgtCm=loose?0:num('plateH',board.h);
+    const mgw=board.mgw==null?null:Math.min(board.mgw,num('mgw',board.mgw));
+    const roadCargoHgt=effNetHgt+jigHgtCm;
+    const totalAirHgt=roadCargoHgt+uldHgtCm;
+    const L=Math.max(cargoL,board.l), W=Math.max(effWid,board.w);
+    const gross=uldTare==null?null:plus(state.wgtKg,uldTare);
+    const over=mgw!=null&&gross!=null&&exceeds(gross,mgw);
+    const lateralOverhang=!loose&&!multi&&exceeds(effWid,board.w);
+    const longOverhang=!loose&&!multi&&exceeds(cargoL,board.l);
+    const overhang=lateralOverhang||longOverhang;
+    const bup=input('bup')==='yes'&&!loose;
+    const isAog=shape==='redbag';
+    const redWeight=isAog&&state.wgtKg<32;
+    // The 62-inch comparison is scoped to the EK passenger-compatible ULD scenario.
+    const ekUnitHigh=!loose&&exceeds(totalAirHgt,62*2.54);
+
+    return {mode,board,loose,multi,weightTriggeredPga,uldTare,uldHgtCm,mgw,lateralOverhang,longOverhang,overhang,totalAirHgt,roadCargoHgt,
+      gross,over,effWid,effNetHgt,surfaceWidth,cargoL,L,W,jigHgtCm,bup,isAog,redWeight,ekUnitHigh};
+  }
+
+  function roadRules(e){
+    const trk=TRUCKS[state.truck];
+    const built=input('roadMode')==='built'&&!e.loose;
+    const l=built?e.L:e.cargoL;
+    const cargoReqW=built?e.W:e.effWid;
+    const cargoReqH=built?e.totalAirHgt:e.roadCargoHgt;
+    const w=Math.max(trk.baseWidCm,cargoReqW);
+    const h=trk.deckCm+cargoReqH;
+    const guessRear=Math.max(0,l-trk.bedLenCm);
+    const roadValue=(id,fallback)=>staleRoadFields.has(id)?fallback:num(id,fallback);
+    const front=roadValue('front',0),rear=roadValue('rear',guessRear),width=roadValue('roadW',w),height=roadValue('roadH',h);
+    const length=num('vehicle',trk.vehicleLenCm);
+    const wide=exceeds(width,250),long=exceeds(front,150)||exceeds(rear,140);
+    const high=exceeds(height,460);
+    const required=exceeds(front,200)||exceeds(rear,300)?1000:910;
+    const protrudes=front>0||rear>0||exceeds(cargoReqW,trk.baseWidCm)||exceeds(width,trk.baseWidCm);
+    const signal=protrudes?'货物伸悬车外，即使未达到特长或特阔许可门槛，日间能见度良好时也须在货尾挂至少 1 m² 红旗，夜间或能见度低时须在货物前端两旁亮白灯、后端亮红灯。':'核实是否侧伸或偏载。若有伸悬，须按能见度设置红旗或灯光。';
+    const short=(wide||long)&&exceeds(required,length);
+    const hasStale=staleRoadFields.size>0;
+    const bedExceedWithManualRear=input('rear')!==''&&input('vehicle')===''&&exceeds(l-front-rear,trk.bedLenCm);
+    const conflict=exceeds(l,length+front+rear)||exceeds(w,width)||exceeds(h,height);
+    const notes=[];
+    if(high)notes.push('超高 '+meters(height)+' > 4.60 m');
+    if(wide)notes.push('超宽 '+meters(width));
+    if(exceeds(front,150))notes.push('前伸 '+meters(front));
+    if(exceeds(rear,140))notes.push('后伸 '+meters(rear));
+    if(short)notes.push('车长 '+meters(length)+' < '+meters(required));
+    if(hasStale)notes.push('货物尺寸已改，旧实测项待重核（模型估后伸 '+meters(guessRear)+'）');
+    else if(bedExceedWithManualRear)notes.push('货长 '+meters(l)+' 超示例货床 '+meters(trk.bedLenCm)+'（模型估后伸 '+meters(guessRear)+'），请核实车货床与装车图');
+    if(conflict)notes.push('录入小于示例车货外廓，须复核装车图。模型宽 '+meters(w)+'、高 '+meters(h));
+    if(protrudes)notes.push('货物伸悬，另核红旗或灯光');
+    const tier=high||short?'fail':wide||long||conflict||hasStale||bedExceedWithManualRear||protrudes?'warn':'pass';
+    const tag=short?'车型不符':high?'超高待重配':hasStale?'实测待重核':wide||long?'核办 TD 290':conflict||bedExceedWithManualRear?'数据待核':protrudes?'悬伸警示':'尺寸初筛';
+    const text=(notes.length?notes.join('，'):'宽 '+meters(width)+'，高 '+meters(height)+'，未触发所列尺寸阈值')+'。'+
+      (wide||long?'核办 TD 290，按许可安排前后护送，受限路段另核。':'')+(high?'调整方案后重新实测。':hasStale?'旧值不参与试算，请重新测量。':'核实路线净空与指定货站交收要求。');
+
+    return {trk,built,signal,protrudes,l,w,h,cargoReqW,cargoReqH,guessRear,width,height,front,rear,length,wide,high,long,short,required,conflict,hasStale,bedExceedWithManualRear,tier,tag,text};
+  }
+
+  function evaluateAllManuals(){
+    const env=computeEffectiveEnvelope(),e=env;
+    const road=roadRules(e);
+    const cvH=exceeds(e.totalAirHgt,118*2.54),noseHigh=exceeds(e.totalAirHgt,98*2.54),noseBand96to98=!noseHigh&&exceeds(e.totalAirHgt,96*2.54);
+    const nose=NOSE.find(([height])=>!exceeds(e.totalAirHgt,height*2.54));
+
+    const noseOut=!nose||exceeds(e.W,nose[1]*2.54);
+    const cvSide=sideLookup(TABLE747,e.totalAirHgt,e.W,e.L);
+    const lhSide=sideLookup(TABLE777,e.totalAirHgt,e.W,e.L);
+    const pivotEntered=num('pivotKg');
+    const volWeightKg=pipeCount()*e.cargoL*e.effWid*e.roadCargoHgt/num('divisor',6000);
+    const cost=Math.max(pipeCount()*state.wgtKg,volWeightKg,pivotEntered);
+    const tags={};
+    const desc=[];
+    if(e.over)desc.push('含板 '+fmtWgt(e.gross)+' 超限 '+fmtWgt(e.gross-e.mgw));
+    if(e.weightTriggeredPga)desc.push('PMC 含板网 '+fmtWgt(plus(state.wgtKg,boards.pmc.tare))+'，超器材示例上限 '+fmtWgt(plus(state.wgtKg,boards.pmc.tare)-boards.pmc.mgw)+'，改试 20 尺板，须重核转弯、板位及占位费');
+    if(e.multi)desc.push('跨板长度、支承、联锁及实际占位均待核');
+    if(e.overhang)desc.push('超出板底'+(e.lateralOverhang?'，居中时每侧外伸约 '+fmtDim((e.effWid-e.board.w)/2):'')+'，核对相邻板位与费用');
+    if(e.mode==='pga')desc.push('整票货重 '+fmtWgt(pipeCount()*state.wgtKg)+'，体积重 '+fmtWgt(volWeightKg)+'，'+(pivotEntered?'已计入协议底重':'协议底重未填'));
+    if(e.mode==='pga'&&input('tare')==='')desc.push('按示例附重 500 kg 试算，LH PGE 含网标准重另按 539 kg 对照');
+
+    if(e.mode==='pmc'&&input('tare')==='')desc.push('附重按 120 kg 示例，待核板、网、垫材清单');
+    if(e.isAog)desc.push(e.redWeight?'小于 32 kg，仅符合红袋重量条件':'未满足红袋 <32 kg 条件');
+    if(state.shape==='engine')desc.push('发动机须核燃料、残留物、准装机型表及原厂托架');
+    if(state.tiltDeg>0)desc.push('须核实允许倾斜方向、重心及支点');
+    if(e.loose&&input('bup')==='yes')desc.push('散交未指定板型，不能校核自组板条件');
+
+    const grossMsg=e.over?'含板总重 '+fmtWgt(e.gross)+'，超出 '+fmtWgt(e.mgw)+' 限制 '+fmtWgt(e.gross-e.mgw)+'。':'';
+    const common=e.multi?'跨板方案待核。':e.overhang?'货件超板底，另核相邻占位。':'';
+    function carrier(id,title,checks,info,failTag='触及限制',hardReject=false){
+      const violations=checks.filter(Boolean);
+      if(e.over)violations.unshift(grossMsg);
+      const tier=violations.length?'fail':'warn';
+      const tail=hardReject?'':(common+info);
+      tags[id]={tier,tag:e.over?'含板超重':violations.length?failTag:title,text:violations.join('')+tail};
+    }
+
+    const lhPge=e.mode==='pga'&&input('tare')==='';
+    const lhGross=lhPge?plus(state.wgtKg,539):e.gross;
+    const cvBupLim=e.mode==='pmc'?6800:11340;
+    const lhBupLim=e.mode==='pmc'?5800:10000;
+
+    function bupLimit(id){
+      if(!e.bup||e.multi)return '';
+      const limit=id==='Cv'?cvBupLim:lhBupLim;
+      const gVal=id==='Lh'?lhGross:e.gross;
+      return gVal!=null&&exceeds(gVal,limit)?'超自组板 '+fmtWgt(limit)+' 限制。':'';
+    }
+
+    const enteredArea=num('contactArea',0);
+    const areaMax=e.board.l&&e.board.w?e.board.l*e.board.w/10000:null;
+    const badArea=!!areaMax&&exceeds(enteredArea,areaMax);
+    const kg=state.wgtKg;
+    const cvRule=e.bup;
+    const minPressure=areaMax?kg/areaMax:null;
+    const pressure=enteredArea&&!badArea?kg/enteredArea:null;
+    const cvPressureHigh=cvRule&&!badArea&&exceeds(pressure??minPressure??0,400);
+    const cvBupFootprintFail=cvPressureHigh?'超过 CV 自组板重货 400 kg/m² 条件，先核分压方案及当地书面例外。':'';
+    let cvBupFootprintInfo='';
+    if(cvRule&&!badArea){
+      cvBupFootprintInfo=pressure!==null?'按含工装货重估算 '+fmt(pressure,2)+' kg/m²。':
+        (minPressure!==null?'按全板面积估算下界 '+fmt(minPressure,2)+' kg/m²。':'跨板须分板核定。')+'补核有效支承面。';
+    }
+    const floorLoadWarnAll=badArea?'输入面积超过单板底面积 '+fmt(areaMax,4)+' m²，面载结果无效。':'';
+    if(badArea)desc.unshift(floorLoadWarnAll);
+    else if(pressure!==null)desc.push('货重 ÷ 有效支承面积约 '+fmt(pressure,2)+' kg/m²，另核支点、线载和实际地板限制');
+    else if(kg>=2500)desc.push('重货须提交支点载荷和分压方案，不能用平均值确定垫木尺寸');
+    if(cvPressureHigh)desc.unshift(cvBupFootprintFail);
+    const cvSideLoose=sideLookup(TABLE747,e.roadCargoHgt,e.effWid,e.cargoL);
+    const lhSideLoose=sideLookup(TABLE777,e.roadCargoHgt,e.effWid,e.cargoL);
+    const engine=state.shape==='engine';
+    const pipe=state.shape==='pipe';
+    const cvTurnFail=engine||cvSide.css!=='cell-active';
+    const lhTurnFail=engine||lhSide.css!=='cell-active';
+    const noseReview=noseHigh||noseOut||noseBand96to98;
+    const compare=(withBoard,without)=>{
+      if(engine)return '发动机按型号、托架及运输构型专项送审。';
+      const read=x=>x.max?(x.over?'超过':'未超')+'参考档 '+fmtDim(x.max):'无适用参考档';
+      if(e.loose)return '单件'+read(without)+'。';
+      if(withBoard.max&&withBoard.max===without.max){
+        return '侧门参考 '+fmtDim(withBoard.max)+'，带板 '+fmtDim(e.L)+'、不带板 '+fmtDim(e.cargoL)+'。';
+      }
+      return '带板'+read(withBoard)+'，不带板'+read(without)+'。';
+    };
+    const cvSummary=noseHigh?'高于 -8F 鼻门 98 in 开口。':noseBand96to98?'超出鼻门直放表高度，须核拱顶。':noseOut?'宽度超出鼻门参考档。':'鼻门另核拱顶、支点与轨道。';
+    const cvPlan=engine?'':pipe&&e.loose&&!cvTurnFail?'可送审侧门转弯，未验证连续路径。':
+      noseReview&&cvTurnFail?'当前组合两门均待专项评估。':
+      cvTurnFail?'优先送审鼻门方案。':noseReview?'优先核侧门转弯。':'两门均须核板位。';
+    carrier('Cv',engine?'发动机专项':cvTurnFail&&noseReview?'两门待评估':cvTurnFail?'侧门超参待核':'门型待核',[
+      bupLimit('Cv'),floorLoadWarnAll,cvBupFootprintFail,cvH?'高于主舱 118 in 示意轮廓。':''
+    ],cvSummary+compare(cvSide,cvSideLoose)+cvPlan+cvBupFootprintInfo);
+    const lhHeight=exceeds(e.totalAirHgt,118*2.54);
+    const lhWidth=exceeds(e.W,142*2.54);
+    const area=e.mode==='pmc'?[304,231]:e.mode==='pga'?[593,231]:null;
+    const outside=area&&(exceeds(e.cargoL,area[0])||exceeds(e.effWid,area[1]));
+    carrier('Lh',engine?'发动机专项':e.isAog?'时限待核':lhTurnFail?'侧门待评估':'装载待核',[
+      bupLimit('Lh'),floorLoadWarnAll,
+      lhPge&&exceeds(lhGross,e.mgw)?'按 PGE 含网对照 '+fmtWgt(lhGross)+' 超限。':'',
+      lhHeight?'高于主舱 118 in。':'',lhWidth?'当前方向超 142 in 门宽。':'',
+      e.bup&&e.overhang?'自组板外伸受限。':'',
+      e.bup&&pipe?'LH BUP500 不接受金属管棒自组板，另询货站组板。':''
+    ],compare(lhSide,lhSideLoose)+(outside?'外廓超 LH 同规格板可用区，核托架及外伸。':'')+
+      (e.isAog?'另核 td.Zoom 与 LAT。':lhTurnFail?'提交三视图和装卸路径。':'核实具体板位。'));
+    const routing=e.loose?'散交按包装实测值逐段核门型及配板。':
+      (e.ekUnitHigh?'高于 EK 下舱集装器衔接参考值 62 in，核准装轮廓或重组方案。':'高度未超 62 in 示例，仍须核下舱轮廓和重量。')+
+      ((e.mode==='pga'||e.multi||e.overhang)?'另核整板衔接条件。':'');
+    carrier('Ek',engine?'发动机专项':e.redWeight?'红袋仅核重量':'逐段核实',[
+      floorLoadWarnAll,exceeds(e.totalAirHgt,120*2.54)?'高于 EK 777F 示例门高 120 in。':'',
+      exceeds(e.W,142*2.54)?'当前方向超 EK 777F 示例门宽 142 in。':''
+    ],(e.isAog?(e.redWeight?'仅满足 <32 kg 重量条件。':'不满足红袋重量条件。'):'')+
+      (pipe?'':(engine?'先查型号、残留物与托架。':'')+routing+'按实际机型核查各段，不套用其他航司的结论。'));
+
+    if(pipe){
+      // Atlas criteria are illustrative. Preserve hard restrictions separately from table mismatches.
+      const ref777=!lhSide.max?'侧门无参考档':lhSide.over?'侧门超参考档':null;
+      if(tags.Cv.tier!=='fail'){
+        tags.Cv.tag=cvTurnFail?(noseReview?'两门待专项核查':'鼻门优先送审'):
+          noseReview?'侧门转弯待核':'两门均可送审';
+      }
+      if(tags.Lh.tier!=='fail')tags.Lh.tag=ref777||(e.loose?'散交专项评估':'连板专项评估');
+      else if(e.bup&&!e.over)tags.Lh.tag='禁普通自组板';
+      if(!e.bup)tags.Lh.text+='金属管棒禁用普通 BUP500 自组板。';
+      if(tags.Ek.tier!=='fail')tags.Ek.tag=ref777||'专项装载评估';
+      tags.Ek.text+=compare(lhSide,lhSideLoose)+'另核单束移载、组板位置和二程主舱。';
+    }
+    tags.Hk=road;
+    if(road.tier!=='pass')desc.push(road.text);
+    if(!road.high&&(cvH||lhHeight||exceeds(e.totalAirHgt,120*2.54)))desc.push('陆运总高虽未超 4.60 m，空运含装具高仍超主舱上限，换低板车不能解决上机高度限制');
+    const issue=['Cv','Lh','Ek'].some(id=>tags[id].tier==='fail');
+    if(issue&&!e.over)desc.unshift('航司条件触及限制，查看上方分项');
+    if(state.shape==='radome')desc.push('半椭圆曲壳估算，木箱请改选包装箱。实测工装最外点并逐段确认原板直转或拆板重组条件');
+    if(state.shape==='pipe')desc.push('LH 普通 BUP500 禁止金属管棒自组板，先询散交或货站组板。须核实鞍座支承与桥接，鼻门及侧门分别送审');
+    const summary=desc.length?desc.join(' · '):'须核实包装、重心、载荷、安检及分段承运条件';
+
+    // Compare loose bundles at the side door without simulating an approved turn.
+    const autoCvSideRoute=(noseReview||(pipe&&e.loose))&&!cvH&&!cvTurnFail;
+    const effectiveCvRoute=state.cvRoute==='auto'?(autoCvSideRoute?'side':'nose'):state.cvRoute;
+
+    return {env,road,cvSide,cvSideLoose,cvTurnFail,lhSide,lhSideLoose,lhTurnFail,nose,noseOut,noseHigh,noseBand96to98,cvH,cvBupLim,lhBupLim,lhGross,
+      floorLoadWarnAll,cvBupFootprintInfo,cvBupFootprintFail,pivotEntered,
+      tags,volWeightKg,cost,summary,issue,effectiveCvRoute,
+      noseTier:tags.Cv.tier==='fail'||noseHigh||noseOut?'fail':'warn',
+      cvSideAnimTier:tags.Cv.tier==='fail'||cvTurnFail?'fail':'warn',
+      lhSideTier:tags.Lh.tier};
+  }
+
+  let current;
+  let studioReqId = 0;
+  let loadedStudioKey = null;
+
+  function loadStudioImageAtomic(studioKey) {
+    const item = STUDIO_CATALOG[studioKey];
+    if (!item) return;
+    const reqId = ++studioReqId;
+    const imgEl = $('blenderImg');
+    const statusBox = $('studioStatusBox');
+    const statusTxt = $('studioStatusText');
+    const errActions = $('studioErrorActions');
+    const layer = $('blenderLayer');
+
+    layer.style.backgroundColor = item.bg;
+    if (loadedStudioKey === studioKey && imgEl.complete && imgEl.naturalWidth > 0 && !imgEl.hidden) {
+      statusBox.hidden = true;
+      imgEl.style.opacity = '1';
+      show('bSceneTitle', item.label);
+      imgEl.alt = '案例3D 图 · ' + item.label;
+      return;
+    }
+
+    loadedStudioKey = null;
+    imgEl.hidden = true;
+    imgEl.style.opacity = '0';
+    errActions.hidden = true;
+    statusTxt.textContent = '正在加载对应货物3D 视图…';
+    statusBox.hidden = false;
+    show('bSceneTitle', '正在切换视图…');
+
+    const probe = new Image();
+    const finishOk = () => {
+      if (reqId !== studioReqId) return;
+      loadedStudioKey = studioKey;
+      imgEl.src = item.src;
+      imgEl.alt = '案例3D 图 · ' + item.label;
+      imgEl.hidden = false;
+      show('bSceneTitle', item.label);
+      imgEl.style.opacity = '1';
+      statusBox.hidden = true;
+    };
+    const finishErr = () => {
+      if (reqId !== studioReqId) return;
+      loadedStudioKey = null;
+      imgEl.hidden = true;
+      imgEl.removeAttribute('src');
+      show('bSceneTitle', item.label + ' · 加载未完成');
+      statusTxt.textContent = '当前示意图未能加载，可重试或直接查看实时 360° 三维模型。';
+      errActions.hidden = false;
+      statusBox.hidden = false;
+    };
+    probe.onload = () => {
+      if (typeof probe.decode === 'function') {
+        probe.decode().then(finishOk).catch(finishOk);
+      } else {
+        finishOk();
+      }
+    };
+    probe.onerror = finishErr;
+    probe.src = item.src;
+  }
+
+  function updateBlenderStageHUD(){
+    lastRenderKey="";
+    const matchedKey = getMatchedStudioKey();
+    const btnStudio = $('btnEngStudio');
+    btnStudio.disabled = !matchedKey;
+    btnStudio.title = matchedKey
+      ? '查看当前案例在此场景的专属3D 示意图'
+      : '当前货物在此手册无同名示意图（已自动切换实时三维模型；可点「场景图库 (7)」浏览全部参考图）';
+
+    // Never allow displaying a mismatched cargo image!
+    if (state.renderMode === 'blender' && !matchedKey) {
+      state.renderMode = 'live3d';
+    }
+
+    const fixed = state.renderMode === 'blender' && Boolean(matchedKey);
+    $('blenderLayer').hidden = !fixed;
+    $('backToBlenderBtn').hidden = fixed || !matchedKey;
+    $('speedBoxWrap').hidden = fixed || state.shape==='pipe' || !['lh','cv'].includes(state.scene);
+    $('cvRouteSelect').hidden = fixed || state.scene !== 'cv';
+    $('camFreeChip').hidden = fixed || state.camKey !== 'free';
+
+    const cWrap = canvas.parentElement;
+    if (cWrap) cWrap.classList.toggle('is-live3d', !fixed);
+
+    for(const b of document.querySelectorAll('.eng-btn'))b.classList.toggle('active',b.dataset.eng===state.renderMode);
+    for(const b of document.querySelectorAll('.cam-btn')){
+      if(b.id==='openGalleryBtn')continue;
+      b.classList.toggle('active',b.dataset.cam===(fixed?'iso':state.camKey));
+    }
+
+    if(fixed){
+      loadStudioImageAtomic(matchedKey);
+      const tagIdMap = { cv: 'Cv', lh: 'Lh', ek: 'Ek', hk: 'Hk' };
+      const tagPrefixMap = { cv: 'CV 初筛', lh: 'LH 初筛', ek: 'EK 初筛', hk: '香港初筛' };
+      const tEntry = current && current.tags && current.tags[tagIdMap[state.scene]];
+      const chipColor = !tEntry ? 'amber' : (tEntry.tier === 'pass' ? 'green' : tEntry.tier === 'fail' ? 'red' : 'amber');
+      $('bLiveVerdict').className = 'b-chip ' + chipColor;
+      show('bLiveVerdict', tEntry ? (tagPrefixMap[state.scene] + '：' + tEntry.tag) : '当前案例专属示意图');
+      const customNote = matchedKey === 'pipe_cv' ? '管束与鞍座示意 · 未含航空板，支承及固定待专项核实' : matchedKey === 'radome_lh'
+        ? '整板与单件分别送审，核实转弯路径及工装可用区 · 点画面可放大'
+        : '切其他手册若无同名示意图将自动保留该货物显示实时模型 · 点画面可放大';
+      $('bCalloutStrip').innerHTML = '<span class="b-tag">' + customNote + '</span>';
+      show('stageHintText','已绑定当前案例货物专属示意图；点「场景图库 (7)」可独立浏览全部 7 组参考场景。');
+    } else {
+      ++studioReqId;
+      const noMatchHint = !matchedKey && state.activePresetKey
+        ? '当前货物在此手册无对应静态图，已自动保留该货物显示实时三维模型。'
+        : '拖动旋转，滚轮缩放。场景与轨迹均为几何示意，不验证连续碰撞或绑扎方案。';
+      show('stageHintText', state.shape==='pipe'?'单束模型 · 支架与护帽仅作示意，未验证连续转弯、支承与绑扎。拖动可旋转。':noMatchHint);
+    }
+  }
+
+  function renderMatrix(id,table,match){
+    const cell=v=>state.unit==='cm'?fmt(v*2.54,3):fmt(v,2);
+    const unit=state.unit==='cm'?'cm':'in';
+    const target=$(id);
+    target.tHead.innerHTML='<tr><th scope="col">高 ＼ 宽 ('+unit+')</th>'+table.widths.map(x=>'<th scope="col">'+cell(x)+'</th>').join('')+'</tr>';
+    target.tBodies[0].innerHTML=table.rows.map(([h,...values],r)=>
+      '<tr><th scope="row">≤ '+cell(h)+'</th>'+values.map((v,c)=>{
+        const cls=match&&r===match.row&&c===match.col?match.css:'';
+        return '<td class="'+cls+'">'+(v==null?'—':cell(v))+'</td>';
+      }).join('')+'</tr>').join('');
+  }
+
+  function renderEvidence(r){
+    const e=r.env;
+    const dims=[e.L,e.W,e.totalAirHgt].map(fmtDim).join(' × ');
+    const caption=(e.multi?'跨板仅假设板宽 244 cm 及所示板厚，板长与支承待设计，暂按货长':e.loose?'散交货件':'整板与货物合并外廓')+'　'+dims+'。';
+    const legend=' 高亮对应首组外廓。蓝格为档内，红格为超出参考值，横线表示无数据。';
+    const skip777=state.shape==='engine';
+    const separate=table=>e.loose?'':' 如不带航空板进门，按 '+[e.cargoL,e.effWid,e.roadCargoHgt].map(fmtDim).join(' × ')+' 对照，'+sideLookup(table,e.roadCargoHgt,e.effWid,e.cargoL).note+'。';
+    const noseNoteTxt=!r.nose?(exceeds(e.totalAirHgt,98*2.54)?'高于 98 in 开口上限':'处于 96–98 in 临界区（超 Atlas 96 in 直放表上限，未超 CV -8F 98 in 开口）'):(r.noseOut?'超出':'未超出')+'参考宽度 '+fmtDim(r.nose[1]*2.54);
+    const cvBupExtra=(r.floorLoadWarnAll||r.cvBupFootprintFail||r.cvBupFootprintInfo)?' '+r.floorLoadWarnAll+r.cvBupFootprintFail+r.cvBupFootprintInfo:'';
+    show('cvNote',caption+' 鼻门'+noseNoteTxt+'。侧门 '+r.cvSide.note+'。'+separate(TABLE747)+cvBupExtra+legend);
+    show('lhNote',caption+(skip777?' 发动机跳过普通矩形包件表，按完整侧门尺寸（LH 142×120 in）、原厂托架及航司准装型号清单专项评估（特大发动机另核是否需拆风扇分运）。':' 侧门 '+r.lhSide.note+'。'+separate(TABLE777)+'按宽、高分别向上取档。'+legend));
+    renderMatrix('tblCvSide',TABLE747,r.cvSide);
+    renderMatrix('tblLhSide',TABLE777,skip777?null:r.lhSide);
+    $('tblCvNose').tBodies[0].innerHTML=[...NOSE,...TILTED].map((row,i)=>{
+
+    const cls=row===r.nose?(r.noseOut?'cell-over':'cell-active'):'';
+      return '<tr><td>'+fmtDim(row[0]*2.54)+'</td><td class="'+cls+'">'+fmtDim(row[1]*2.54)+'</td><td>'+(i<NOSE.length?'直放对照':'倾斜装载 · 仅列原表')+'</td></tr>';
+    }).join('');
+
+    const h=r.road;
+    const label=(id,v,modelEst)=>{
+      if(input(id)==='') return meters(v)+' · 模型估';
+      const st=staleRoadFields.has(id);
+      return meters(st?num(id):v)+(st?' · 旧录入待重核（模型估 '+meters(modelEst)+'）':' · 实测录入（模型估 '+meters(modelEst)+'）');
+    };
+    const hk=[
+      ['车货总宽','2.50 m',label('roadW',h.width,h.w),staleRoadFields.has('roadW')?'货宽已改，请重核实测车宽':h.wide?'超宽，核办特阔货物许可证（按许可安排护送，实际途经受限区域时另核批准）':'复核侧向外伸及工装'],
+      ['车货总高','道路 4.60 m',label('roadH',h.height,h.h),staleRoadFields.has('roadH')?'货高或倾角已改，请重核实测总高':h.high?'超高。暂停当前方案，核矮排拖架及替代方案净空后重算':'另核沿途净空和货站指定交收位置'],
+      ['前伸 / 后伸','1.50（非拖车）/ 1.40 m',label('front',h.front,0)+' / '+label('rear',h.rear,h.guessRear),(staleRoadFields.has('front')||staleRoadFields.has('rear'))?'货长已改，原悬伸值已失效待重核':h.bedExceedWithManualRear?'货长超示例货床 '+meters(h.trk.bedLenCm)+'，请核实车货床长度与悬伸':h.long?'超长，核办特长货物许可证（按许可安排前后护送，另核下行警示）':'复核车辆端点及悬伸警示要求'],
+      ['悬伸警示','独立于许可门槛',h.protrudes?'存在或疑似伸悬':'核实装车图',h.signal],
+      ['申请车长','中型或重型货车（含挂接拖车）≥ 9.1 m；前伸 > 2 m 或后伸 > 3 m 且无法避免时 ≥ 10 m',meters(h.length)+(input('vehicle')===''?' · 示例车':' · 录入'),h.short?'车辆长度不足，须 ≥ '+meters(h.required):h.long||h.wide?'满足本项示例车长，另核护送车与管制路段条件':'未触发所列长宽许可条件'],
+      ['装车基准',h.built?'连航空板':'不含航空板',h.trk.name+' · 货床 '+meters(h.trk.bedLenCm),h.conflict?'实测值与示例外廓冲突，请复核整车尺寸':'图示按货床前端齐放，实车按装车图复核'],
+      ['过港与进仓','以实车和指定货站为准',h.trk.name,'确认厢门及货床、跨境批文、受限路段、交收楼层和吊装安排']
+    ];
+    $('tblHkRulesBody').innerHTML=hk.map(([name,...fields])=>'<tr><th scope="row">'+name+'</th>'+fields.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('');
+  }
+
+  function renderCosts(r){
+    const e=r.env;
+    const pivot=r.pivotEntered;
+    const bill=[(pipeCount()>1?'每束':'')+'包装长宽高 '+[e.cargoL,e.effWid,e.roadCargoHgt].map(fmtDim).join(' × ')+'，不含航空板。',
+      (pipeCount()>1?'整票 '+pipeCount()+' 束，':'')+'含工装货重 '+fmtWgt(pipeCount()*state.wgtKg)+' / 体积重 '+fmtWgt(r.volWeightKg)+' / 协议底重 '+(pivot?fmtWgt(pivot):'未录入'),
+      '取大试算 '+fmtWgt(r.cost)+'。不含合同进位、额外占位或地面项目。'];
+    if(e.multi||e.mode==='pga')bill.push('长板或跨板需核实际占位、可用锁位和协议最低计费重，不能按板数直接乘底重。');
+    if(e.overhang)bill.push('外廓超板底。先核相邻舱位能否使用，再确认是否收费、计价方式及是否与底重叠加。');
+
+    $('billingBreakdownBox').innerHTML=bill.map(s=>'<div class="step-row">'+s+'</div>').join('');
+    updateFeeSum();
+  }
+
+  function updateFeeSum(){
+    const mode=input('quoteMode');
+    const fields=mode==='flat'?['flatPrice']:mode==='base'?['baseKg','basePrice','overRate']:[];
+    for(const field of document.querySelectorAll('#quoteFields input')){
+      field.parentElement.hidden=!fields.includes(field.id);
+      field.disabled=field.parentElement.hidden;
+    }
+    const out=msg=>show('feeSumOut',msg);
+    if(!current)return out('请先修正货物或计费参数，暂停试算');
+    let total=0;
+    for(const box of document.querySelectorAll('.fee-item:checked')){
+      const item=$(box.dataset.feeInput);
+      if(!item.validity.valid||item.value===''||!Number.isSafeInteger(Math.round(item.valueAsNumber*100))){show('feeSumOut','请补齐已选项目的有效金额');return}
+      total+=Math.round(item.valueAsNumber*100);
+    }
+    if(!Number.isSafeInteger(total))return out('附加费超出试算范围');
+    const fees='已选附加费 HK$'+fmt(total/100);
+    if(!fields.length)return out(fees+' · 未计空运费');
+    if(fields.some(id=>!$(id).validity.valid||input(id)===''))return out(fees+' · 请补齐有效的运费参数');
+    const excess=Math.max(0,current.cost-num('baseKg'));
+    const rawCents=excess*num('overRate')*100;
+    const overCents=Math.round(rawCents+Number.EPSILON*rawCents);
+    const freight=mode==='flat'?Math.round(num('flatPrice')*100):Math.round(num('basePrice')*100)+overCents;
+    if(!Number.isSafeInteger(freight+total))return out('报价超出试算范围');
+    const detail=mode==='flat'?'整票包价':'超基重 '+fmt(excess,3)+' kg（HK$'+fmt(overCents/100)+'） · 运费小计';
+    out(detail+' HK$'+fmt(freight/100)+' · '+fees+' · 试算合计 HK$'+fmt((freight+total)/100));
+  }
+
+  function syncInputs(){
+    for(const [id,prop,,min,max] of rowsForInputs){
+      const scale=toDisplayFactor(id);
+      const field=$('edit'+id),slider=$('in'+id);
+      slider.value=String(state[prop]);
+      field.min=String(Math.floor(min/scale*1e6)/1e6);
+      field.max=String(Math.ceil(max/scale*1e6)/1e6);
+      const val=Number((state[prop]/scale).toFixed(6));
+      if(document.activeElement!==field&&(!field.dataset.invalid||field.validity.valid))field.value=String(val);
+      show('unit'+id,displayUnit(id));
+      show('val'+id,fmt(val,6)+' '+displayUnit(id));
+      slider.setAttribute('aria-valuetext',$('val'+id).textContent);
+    }
+    ['front','rear','roadW','roadH'].forEach((id)=>{
+      $(id).classList.toggle('is-stale-input', staleRoadFields.has(id));
+    });
+    $('staleRoadBanner').hidden = staleRoadFields.size === 0;
+    if (staleRoadFields.size > 0) $('roadSettings').open = true;
+  }
+
+  function updateAllUI(){
+    syncInputs();
+    const isPipe=state.shape==='pipe';
+    show('grossLabel',isPipe?'单束组合重':'组合总重');
+    show('billLabel',isPipe?'整票计费试算':'计费试算');
+    drillVisibility(isPipe);
+    $('pipeLab').hidden=!isPipe;
+    $('pipeGuide').hidden=!isPipe;
+    document.querySelector('label[for="editWgt"]').textContent=isPipe?'单束含工装重':'含工装货重';
+    const mode=getBoard();
+    const board=boards[mode],loose=mode==='loose';
+    for(const id of ['plateH','mgw','tare'])$(id).disabled=loose||(id==='mgw'&&mode==='multi');
+    $('contactArea').disabled=false;
+    const bed=boards[mode];
+    const areaLimit=bed.l*bed.w/10000;
+    const impossible=areaLimit>0&&exceeds(num('contactArea'),areaLimit);
+    $('contactArea').setAttribute('aria-invalid',String(impossible));
+    $('contactArea').setAttribute('aria-describedby','areaError');
+    $('areaError').hidden=!impossible;
+    show('areaError',impossible?'单板底面积仅 '+fmt(areaLimit,4)+' m²。请核对支承图，当前面积不参与核算。':'');
+    $('roadMode').disabled=loose;
+    $('tare').placeholder=board.tare==null?'待设计':'示例 '+board.tare+' kg';
+    $('plateH').placeholder=board.h+' cm';
+    $('jig').placeholder=(state.tiltDeg?14:['radome','box','pipe'].includes(state.shape)?10:0)+' cm';
+    const isImp=state.unit==='in';
+    $('airMetricTip').hidden=!isImp;
+    $('roadMetricTip').hidden=!isImp;
+
+    const invalid=document.querySelector('#sliders input:invalid,.settings input:invalid,#pivotKg:invalid,#divisor:invalid');
+    $('inputWarning').hidden=!invalid;
+    if(invalid){
+      const parentDetails=invalid.closest('details');
+      if(parentDetails)parentDetails.open=true;
+      if((invalid.id==='pivotKg'||invalid.id==='divisor')&&state.activeTab!=='ek')activateManual('ek');
+      const lblEl=invalid.closest('label')||document.querySelector('label[for="'+invalid.id+'"]');
+      const fieldName=lblEl?lblEl.textContent.replace(/\s+/g,' ').trim().slice(0,24):invalid.id;
+      $('inputWarning').innerHTML='字段「<strong>'+fieldName+'</strong>」输入为空或超出允许范围，当前暂停试算。<button type="button" class="fix-invalid-btn" id="btnFixInvalid">恢复异常项默认</button>';
+      const fixBtn=$('btnFixInvalid');
+      if(fixBtn)fixBtn.onclick=()=>{
+        document.querySelectorAll('#sliders input:invalid,.settings input:invalid,#pivotKg:invalid,#divisor:invalid').forEach(el=>{
+          delete el.dataset.invalid;
+          if(el.id.startsWith('edit')){
+            const key=el.id.slice(4);
+            const rowDef=rowsForInputs.find(r=>r[0]===key);
+            if(rowDef)el.value=String(Number((state[rowDef[1]]/toDisplayFactor(key)).toFixed(6)));
+          }else{
+            el.value=el.defaultValue||'';
+          }
+        });
+        updateAllUI();
+      };
+      for(const id of ['Cv','Lh','Ek','Hk']){
+        show('vTag'+id,'待修正');$('vTag'+id).className='status-tag status-warn';show('vDesc'+id,'请检查输入。');
+      }
+      for(const id of ['pivotOut','grossOut','limitOut','airEnvelope','recUldOut','effWidOut','effHgtOut','liveInsightBox','cvNote','lhNote','airSummary','roadSummary','billingBreakdownBox'])show(id,'暂停试算');
+      $('tblHkRulesBody').replaceChildren();
+      for(const el of document.querySelectorAll('.cell-over,.cell-active,.cell-missing'))el.className='';
+      current=null;
+      $('pipeGuide').hidden=true;
+      $('drillControls').hidden=true;
+      show('ekDrillResult','请先修正输入，暂停试算。');
+      show('pipeBasis','请先修正输入，实时结果暂停。');
+      updateFeeSum();
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+    show('caseMass','');      return;
+    }
+
+    current=evaluateAllManuals();
+    const r=current,e=r.env;
+    for(const id of ['Cv','Lh','Ek','Hk']){
+      const entry=r.tags[id];
+      show('vTag'+id,entry.tag);show('vDesc'+id,entry.text);
+      $('vTag'+id).className='status-tag status-'+entry.tier;
+    }
+    show('effWidOut',fmtDim(e.effWid));
+    show('effHgtOut',fmtDim(e.totalAirHgt));
+    show('recUldOut',e.board.name+(e.weightTriggeredPga?'（超单板重换板）':''));
+    show('grossOut',e.gross===null?'待补板重':fmtWgt(e.gross)+(loose?'（未组板）':''));
+
+    // Separate Equipment vs BUP Operator Weight Limits explicitly in #limitOut!
+    let limitText = e.mgw==null ? '未设板限' : fmtWgt(e.mgw)+(e.over?' · 超器材限':'');
+    if (e.bup && !e.multi && e.mgw != null) {
+      const cvOver = e.gross!=null && exceeds(e.gross, r.cvBupLim);
+      const lhOver = r.lhGross!=null && exceeds(r.lhGross, r.lhBupLim);
+      const bupWarn = (cvOver && lhOver) ? ' · 超 CV/LH 自组板' : cvOver ? ' · 超 CV 自组板' : lhOver ? ' · 超 LH 自组板' : '';
+      limitText = '器材 '+fmtWgt(e.mgw)+'｜自组板 CV '+fmtWgt(r.cvBupLim)+' / LH '+fmtWgt(r.lhBupLim)+bupWarn;
+    }
+    show('limitOut', limitText);
+
+    show('airEnvelope',[e.L,e.W,e.totalAirHgt].map(fmtDim).join(' × '));
+    const kgTips=[];
+    if(e.mgw!=null){
+      const cvLimit=e.bup?Math.min(e.mgw,r.cvBupLim):e.mgw;
+      const lhLimit=e.bup?Math.min(e.mgw,r.lhBupLim):e.mgw;
+      kgTips.push('组合总重 / 当前参考上限（'+(e.bup?'自组板':'器材试算')+'）');
+      kgTips.push('CV '+fmtWgt(e.gross)+' / '+fmtWgt(cvLimit)+(exceeds(e.gross,cvLimit)?' · 超限':''));
+      kgTips.push('LH '+fmtWgt(r.lhGross)+' / '+fmtWgt(lhLimit)+(exceeds(r.lhGross,lhLimit)?' · 超限':'')+(e.mode==='pga'&&input('tare')===''?'（含网 539 kg）':''));
+    }
+    if(e.mode==='pmc'&&(e.over||(e.bup&&(e.gross>r.cvBupLim||r.lhGross>r.lhBupLim)))){
+      kgTips.push('另试 20 尺板，CV 示例 '+fmtWgt(plus(state.wgtKg,boards.pga.tare))+' / '+fmtWgt(11340)+'，LH 含网 '+fmtWgt(plus(state.wgtKg,539))+' / '+fmtWgt(e.bup?10000:11340)+'。按新板重核当票限重、准装与占位费。');
+    }
+    show('caseMass',kgTips.join('\n'));
+    let pivotBadge = fmtWgt(r.cost);
+    if(!r.pivotEntered&&(e.mode==='pga'||e.multi||e.overhang))pivotBadge+='（未录底重，另核占位）';
+    else if(e.overhang)pivotBadge+='（另核占位费用）';
+
+    show('pivotOut', pivotBadge);
+    show('airSummary',e.board.name+(e.loose?'':' · '+(e.uldTare==null?'皮重待核':'附重 '+fmtWgt(e.uldTare)+(state.unit==='in'?' ('+fmt(e.uldTare,1)+' kg)':''))));
+    show('roadSummary','宽 '+meters(r.road.width)+' / 高 '+meters(r.road.height)+(staleRoadFields.size?' · 待重核':''));
+    for(const [id,v] of Object.entries({vehicle:r.road.trk.vehicleLenCm,front:0,rear:r.road.guessRear,roadW:r.road.w,roadH:r.road.h}))
+      $(id).placeholder='估 '+fmt(v)+' cm';
+    show('liveInsightBox',r.summary);
+    $('liveInsightBox').dataset.alert=r.issue||r.road.tier==='fail'?'fail':e.overhang||r.road.tier==='warn'||e.weightTriggeredPga?'warn':'info';
+    show('vTitleLh',isPipe?'金属管棒与侧门转弯':e.isAog?'td.Zoom 与交运时限':'B777F 主舱与侧门');
+    if(isPipe)renderPipe(r);
+    renderCosts(r);
+    renderEvidence(r);
+    updateBlenderStageHUD();
+  }
+
+  let lastRenderKey="";
+  const canvas = document.getElementById('scene3d');
+  const ctx = canvas.getContext('2d');
+
+  function resizeCanvas() {
+    lastRenderKey='';
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+    canvas.height = Math.max(260, Math.floor(rect.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  function project3D(x, y, z, w, h) {
+    const cy = Math.cos(state.camYaw), sy = Math.sin(state.camYaw);
+    const cp = Math.cos(state.camPitch), sp = Math.sin(state.camPitch);
+
+    y-=Math.min(240,current.env.totalAirHgt*0.4+40);
+    const pipeDoor=state.shape==='pipe'&&state.scene!=='hk';
+    if(pipeDoor){
+      if(state.scene!=='cv'||current.effectiveCvRoute==='side'){
+        x-=state.scene==='cv'?250:0;
+        z-=current.env.L*.5;
+      }else x+=current.env.L*.25;
+    }
+    const x1=x*cy-z*sy;
+    const z1 = x * sy + z * cy;
+    const y2 = y * cp - z1 * sp;
+    const z2 = y * sp + z1 * cp;
+
+    const env=current.env;
+    const span=pipeDoor?Math.max(1370,env.L+800):state.scene==='ek'?Math.max(260,1.35*env.L,1.9*env.W,2*env.totalAirHgt):
+      state.scene==='hk'?Math.max(1530,env.L*1.8):Math.max(1220,env.L*1.65);
+    const scale=Math.min(w*.82,h*1.3)*state.camZoom/span;
+    return {
+      x: w * 0.5 + x1 * scale,
+      y: h * 0.56 - y2 * scale,
+      depth: z2,
+      scale
+    };
+  }
+
+  function drawLine3D(p1, p2, w, h, color, lineWidth = 1.5, dash = []) {
+    const a = project3D(p1[0], p1[1], p1[2], w, h);
+    const b = project3D(p2[0], p2[1], p2[2], w, h);
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lineWidth;
+    if (dash.length) ctx.setLineDash(dash);
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function shadeRgba(rgbaStr, shadeFactor) {
+    const m = rgbaStr && rgbaStr.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([0-9.]+))?\s*\)/);
+    if (!m) return rgbaStr;
+    const r = Math.min(255, Math.max(0, Math.round(Number(m[1]) * shadeFactor)));
+    const g = Math.min(255, Math.max(0, Math.round(Number(m[2]) * shadeFactor)));
+    const b = Math.min(255, Math.max(0, Math.round(Number(m[3]) * shadeFactor)));
+    const a = m[4] !== undefined ? Math.min(1, Number(m[4]) * 1.25) : 1;
+    return `rgba(${r},${g},${b},${a.toFixed(3)})`;
+  }
+
+  function drawPoly3D(pts, w, h, fillStyle, strokeStyle, lineWidth = 1.3) {
+    const proj = pts.map((p) => project3D(p[0], p[1], p[2], w, h));
+    let litFill = fillStyle;
+    if (fillStyle && pts.length >= 3) {
+      const ux = pts[1][0] - pts[0][0], uy = pts[1][1] - pts[0][1], uz = pts[1][2] - pts[0][2];
+      const vx = pts[2][0] - pts[0][0], vy = pts[2][1] - pts[0][1], vz = pts[2][2] - pts[0][2];
+      let nx = uy * vz - uz * vy;
+      let ny = uz * vx - ux * vz;
+      let nz = ux * vy - uy * vx;
+      const nl = Math.hypot(nx, ny, nz) || 1;
+      nx /= nl; ny /= nl; nz /= nl;
+      const keyDot = Math.abs(nx * 0.45 + ny * 0.72 + nz * 0.52);
+      const rimDot = Math.max(0, -nx * 0.52 + ny * 0.35 - nz * 0.75);
+      const factor = 0.68 + keyDot * 0.48 + rimDot * 0.18;
+      litFill = shadeRgba(fillStyle, factor);
+    }
+    ctx.save();
+    ctx.beginPath();
+    proj.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+    ctx.closePath();
+    if (litFill) {
+      ctx.fillStyle = litFill;
+      ctx.fill();
+    }
+    if (strokeStyle) {
+      ctx.strokeStyle = strokeStyle;
+      ctx.lineWidth = lineWidth;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawBox3D(cx, baseY, cz, lx, hy, wz, w, h, fillRgba, edgeColor, rotY = 0) {
+    const hx = lx / 2, hz = wz / 2;
+    const c = Math.cos(rotY), s = Math.sin(rotY);
+    const tr = (dx, dy, dz) => [
+      cx + dx * c - dz * s,
+      baseY + dy,
+      cz + dx * s + dz * c
+    ];
+
+    const v = [
+      tr(-hx, 0, -hz),  tr(hx, 0, -hz),  tr(hx, 0, hz),  tr(-hx, 0, hz),
+      tr(-hx, hy, -hz), tr(hx, hy, -hz), tr(hx, hy, hz), tr(-hx, hy, hz)
+    ];
+
+    const faces = [
+      [0, 1, 2, 3],
+      [4, 5, 6, 7],
+      [0, 1, 5, 4],
+      [2, 3, 7, 6],
+      [1, 2, 6, 5],
+      [3, 0, 4, 7]
+    ];
+
+    const sorted = faces.map((f) => {
+      const pts = f.map((idx) => v[idx]);
+      const depth = pts.reduce((acc, p) => acc + project3D(p[0], p[1], p[2], w, h).depth, 0) / 4;
+      return { pts, depth };
+    }).sort((a, b) => b.depth - a.depth);
+
+    sorted.forEach((f) => drawPoly3D(f.pts, w, h, fillRgba, edgeColor, 1.4));
+  }
+
+  const pendingLabels = [];
+  function drawLabel3D(x, y, z, text, w, h, bg = 'rgba(15,23,42,0.90)', fg = '#f8fafc', border = '#38bdf8') {
+    const p = project3D(x, y, z, w, h);
+    pendingLabels.push({ ax: p.x, ay: p.y, text, bg, fg, border });
+  }
+
+  function flushLabels3D(w, h) {
+    if (!pendingLabels.length) return;
+    ctx.save();
+    ctx.font = '700 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+    const padX = 8;
+    const th = 23;
+    const placed = [];
+
+    const offsets = [
+      [0, 0], [0, -30], [0, 30], [-95, -26], [95, -26], [-105, 26], [105, 26],
+      [0, -58], [0, 58], [-145, -44], [145, -44], [-145, 44], [145, 44],
+      [-180, 0], [180, 0], [0, -86], [0, 86]
+    ];
+
+    const overlaps = (a, b) =>
+      !(a.rx + a.tw + 6 < b.rx || b.rx + b.tw + 6 < a.rx || a.ry + a.th + 5 < b.ry || b.ry + b.th + 5 < a.ry);
+
+    pendingLabels.forEach((item) => {
+      const tw = Math.min(w - 16, ctx.measureText(item.text).width + padX * 2);
+      let bestBox = null;
+      for (const [ox, oy] of offsets) {
+        const cx = Math.max(tw / 2 + 8, Math.min(w - tw / 2 - 8, item.ax + ox));
+        const cy = Math.max(th / 2 + 8, Math.min(h - th / 2 - 8, item.ay + oy));
+        const cand = { rx: cx - tw / 2, ry: cy - th / 2, cx, cy, tw, th };
+        if (!placed.some((p) => overlaps(cand, p))) {
+          bestBox = cand;
+          break;
+        }
+      }
+      if (!bestBox) {
+        const cx = Math.max(tw / 2 + 8, Math.min(w - tw / 2 - 8, item.ax));
+        const cy = Math.max(th / 2 + 8, Math.min(h - th / 2 - 8, item.ay));
+        bestBox = { rx: cx - tw / 2, ry: cy - th / 2, cx, cy, tw, th };
+      }
+      placed.push({ ...item, ...bestBox });
+    });
+
+    placed.forEach((b) => {
+      const dist = Math.hypot(b.cx - b.ax, b.cy - b.ay);
+      if (dist > 10) {
+        ctx.strokeStyle = b.border;
+        ctx.lineWidth = 1.15;
+        ctx.beginPath();
+        ctx.moveTo(b.ax, b.ay);
+        ctx.lineTo(b.cx, b.cy);
+        ctx.stroke();
+
+        ctx.fillStyle = b.border;
+        ctx.beginPath();
+        ctx.arc(b.ax, b.ay, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
+
+    placed.forEach((b) => {
+      ctx.fillStyle = b.bg;
+      ctx.strokeStyle = b.border;
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.roundRect(b.rx, b.ry, b.tw, b.th, 5);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = b.fg;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(b.text, b.cx, b.cy + 0.5, b.tw - 10);
+    });
+
+    ctx.restore();
+    pendingLabels.length = 0;
+  }
+
+  function drawFloorGrid(w, h, spanX = 750, spanZ = 550) {
+    for (let x = -spanX; x <= spanX; x += 150) {
+      drawLine3D([x, 0, -spanZ], [x, 0, spanZ], w, h, 'rgba(51,65,85,0.42)', 1);
+    }
+    for (let z = -spanZ; z <= spanZ; z += 150) {
+      drawLine3D([-spanX, 0, z], [spanX, 0, z], w, h, 'rgba(51,65,85,0.42)', 1);
+    }
+  }
+
+  function rotateSection(z,y,angle){
+    const c=Math.cos(angle),s=Math.sin(angle);
+    return [z*c+y*s,-z*s+y*c];
+  }
+
+  function drawCargoAssembly(cx,baseY,cz,rotY,statusTier,w,h,opts={}){
+    const e=current.env;
+    const board=opts.showUld!==false&&!e.loose;
+    const L=state.lenCm,B=state.widCm,H=state.hgtCm;
+    const c=Math.cos(rotY),s=Math.sin(rotY);
+    const tr=(x,y,z)=>[cx+x*c-z*s,baseY+y,cz+x*s+z*c];
+    const plate=board?e.uldHgtCm:0;
+    const deck=plate+e.jigHgtCm;
+    const color={warn:'#ffbe4d',fail:'#ff7078',pass:'#4ade80'}[statusTier];
+    const fill=statusTier==='fail'?'rgba(239,68,68,0.44)':statusTier==='pass'?'rgba(34,197,94,0.32)':'rgba(245,158,11,0.36)';
+
+    if(board){
+      if(e.multi){
+        // Unconfirmed multi-pallet bridging: dashed amber footprint frame rather than a fake confirmed solid board!
+        const hx=e.cargoL/2,hz=e.board.w/2;
+        const corners=[tr(-hx,plate,-hz),tr(hx,plate,-hz),tr(hx,plate,hz),tr(-hx,plate,hz)];
+        for(let i=0;i<4;i++)drawLine3D(corners[i],corners[(i+1)%4],w,h,'#fbbf24',2.0,[7,5]);
+      }else{
+        drawBox3D(cx,baseY,cz,e.board.l,plate,e.board.w,w,h,'rgba(148,163,184,0.44)','#e2e8f0',rotY);
+      }
+    }
+    if(e.jigHgtCm>0&&state.shape!=='pipe')drawBox3D(cx,baseY+plate,cz,e.cargoL,e.jigHgtCm,e.effWid,w,h,'rgba(172,106,47,0.52)','#e9aa62',rotY);
+
+    const angle=state.tiltDeg*Math.PI/180;
+    const a=B/2,curved=state.shape==='radome';
+    const offset=curved?a*Math.cos(angle)-e.surfaceWidth/2:0;
+    const originY=curved?a*Math.sin(angle):e.effNetHgt/2;
+    function point(x,y,z){
+      const [zz,yy]=rotateSection(z,y,angle);
+      return tr(x,deck+originY+yy,zz+offset);
+    }
+    function extrude(profile,x1,x2,face,edge){
+      const first=profile.map(([y,z])=>point(x1,y,z));
+      const last=profile.map(([y,z])=>point(x2,y,z));
+      drawPoly3D(first,w,h,face,edge,1.1);
+      for(let i=0;i<profile.length;i++){
+        const j=(i+1)%profile.length;
+        drawPoly3D([first[i],last[i],last[j],first[j]],w,h,face,edge,0.9);
+      }
+      drawPoly3D(last,w,h,face,edge,1.2);
+    }
+    if(curved){
+      const s1=Math.sin(angle),c1=Math.cos(angle);
+      for(const x of [-0.36*L,0,0.36*L]){
+        if(angle>0)drawPoly3D([point(x,0,a),point(x,0,-a),tr(x,deck,-a*c1+offset)],w,h,'rgba(217,119,6,0.35)','#ffbc4f');
+      }
+      const angles=Array.from({length:25},(_,i)=>i*Math.PI/24);
+      angles.push(Math.atan2(H*s1,a*c1),Math.atan2(H*c1,-a*s1));
+      angles.sort((x,y)=>x-y);
+      let prev;
+      for(let i=0;i<=9;i++){
+        const u=i/9,scale=Math.sqrt(1-(0.96*u)**2);
+        const ring=angles.map(t=>point(L*(u-.5),H*scale*Math.sin(t),a*scale*Math.cos(t)));
+        if(prev)for(let k=1;k<ring.length;k++)drawPoly3D([prev[k-1],prev[k],ring[k],ring[k-1]],w,h,fill,color,0.72);
+        prev=ring;
+      }
+    }else if(state.shape==='engine'){
+      extrude([[-H/2,-a],[-H/2,a],[-H*.34,a],[-H*.34,-a]],-L/2,L/2,'rgba(144,159,178,0.48)','#cbd5e1');
+      const profile=Array.from({length:24},(_,k)=>[H*(.08+.42*Math.sin(k*Math.PI/12)),.94*a*Math.cos(k*Math.PI/12)]);
+      extrude(profile,-L*.43,L*.43,fill,color);
+    }else if(state.shape==='pipe'){
+      // Scaled rack schematic. Each scene shows one bundle, without assuming ULD support.
+      const cols=6/pipeCount(),pitch=B/cols,step=H/6;
+      const radius=Math.min(step,pitch)*.22;
+      const stations=[-.405*L,0,.405*L];
+      for(const x of stations){
+        const [px,py,pz]=tr(x,plate,0);
+        if(e.jigHgtCm>0)drawBox3D(px,py,pz,L*.03,e.jigHgtCm,e.effWid,w,h,'#537b96','#9bb9c9',rotY);
+      }
+      const tubes=[];
+      for(let row=0;row<6;row++)for(let col=0;col<cols;col++){
+        const y=(row-2.5)*step,z=(col-(cols-1)/2)*pitch;
+        tubes.push({y,z,depth:project3D(...point(0,y,z),w,h).depth});
+      }
+      tubes.sort((a,b)=>a.depth-b.depth);
+      const end=L/2;
+      const near=project3D(...point(end,0,0),w,h).depth>project3D(...point(-end,0,0),w,h).depth?1:-1;
+      for(const {y,z} of tubes){
+        const ring=Array.from({length:10},(_,k)=>[y+radius*Math.sin(k*Math.PI/5),z+radius*Math.cos(k*Math.PI/5)]);
+        const silhouette=ring.map(([v,u])=>point(-end,v,u));
+        const other=ring.map(([v,u])=>point(end,v,u));
+        for(let i=0;i<10;i++){
+          const j=(i+1)%10;
+          drawPoly3D([silhouette[i],silhouette[j],other[j],other[i]],w,h,'rgba(132,168,195,1)',null);
+        }
+        const rim=(x,factor)=>ring.map(([v,u])=>point(x,y+(v-y)*factor,z+(u-z)*factor));
+        drawPoly3D(rim(near*end,1.35),w,h,'#ff953e','#faba77',.45);
+        drawPoly3D(rim(near*end,.83),w,h,'#152d46',null);
+      }
+      for(const x of stations){
+        for(let row=0;row<=6;row++){
+          const y=H*(row/6-.5);
+          drawLine3D(point(x,y,-a),point(x,y,a),w,h,'#cf995a',1.5);
+        }
+        for(const z of [-a,a])drawLine3D(point(x,-H/2,z),point(x,H/2,z),w,h,'#5085a7',3);
+      }
+      // Dashed bounding box envelope
+      const bx=L/2,by=e.effNetHgt,bz=e.effWid/2;
+      drawLine3D(tr(-bx,deck,-bz),tr(bx,deck,-bz),w,h,'rgba(125,211,252,0.55)',1.1,[5,4]);
+      drawLine3D(tr(-bx,deck,bz),tr(bx,deck,bz),w,h,'rgba(125,211,252,0.55)',1.1,[5,4]);
+      drawLine3D(tr(-bx,deck+by,-bz),tr(bx,deck+by,-bz),w,h,'rgba(125,211,252,0.55)',1.1,[5,4]);
+      drawLine3D(tr(-bx,deck+by,bz),tr(bx,deck+by,bz),w,h,'rgba(125,211,252,0.55)',1.1,[5,4]);
+    }else{
+      extrude([[-H/2,-a],[-H/2,a],[H/2,a],[H/2,-a]],-L/2,L/2,fill,color);
+    }
+    if(board&&!e.multi&&opts.showStraps!==false){
+      const span=Math.min(L,e.board.l)*.32;
+      for(const x of [-span,span])for(const side of [-1,1])
+        drawLine3D(tr(x,plate,side*e.board.w*.49),tr(x,deck+e.effNetHgt*.55,side*e.effWid*.35),w,h,'#fde047',1.6,[5,4]);
+    }
+  }
+
+  /* --- Scene 1: CV B747-400F / -8F Nose Door vs Side Door (Selectable Route!) --- */
+  function renderSceneCv(w, h) {
+    const res=current;
+    drawFloorGrid(w, h, 880, 480);
+
+    drawPoly3D(
+      [[-120, 0, -296], [740, 0, -296], [740, 0, 296], [-120, 0, 296]],
+      w, h, 'rgba(30,41,59,0.55)', '#475569', 1.5
+    );
+    drawLine3D([-120, 2, -122], [740, 2, -122], w, h, 'rgba(56,189,248,0.45)', 1.3, [6, 4]);
+    drawLine3D([-120, 2, 122],  [740, 2, 122],  w, h, 'rgba(56,189,248,0.45)', 1.3, [6, 4]);
+
+    const noseArchPts=[
+      [-120,0,-178],[-120,102,-190.5],[-120,178,-167],[-120,229,-137],
+      [-120,248.92,-132.08],[-120,248.92,132.08],[-120,229,137],
+      [-120,178,167],[-120,102,190.5],[-120,0,178]
+    ];
+    const useSideRoute = res.effectiveCvRoute === 'side';
+    const noseStroke = res.noseTier === 'pass' ? '#38bdf8' : (res.noseTier === 'warn' ? '#f59e0b' : '#ef4444');
+    drawPoly3D(noseArchPts, w, h, 'rgba(56,189,248,0.11)', noseStroke, 2.6);
+
+    drawPoly3D(
+      [[-120, 249, -135], [260, 249, -155], [260, 249, 155], [-120, 249, 135]],
+      w, h, 'rgba(245,158,11,0.16)', '#f59e0b', 1.5
+    );
+    drawPoly3D(
+      [[-120, 255, -115], [-330, 415, -75], [-330, 415, 75], [-120, 255, 115]],
+      w, h, 'rgba(56,189,248,0.18)', '#7dd3fc', 1.8
+    );
+
+    [120, 380, 680].forEach((rx) => {
+      const rib = [];
+      for (let k = 0; k <= 12; k++) {
+        const ang = (k / 12) * Math.PI;
+        rib.push([rx, Math.sin(ang) * 305, Math.cos(ang) * 296]);
+      }
+      for (let k = 0; k < rib.length - 1; k++) {
+        drawLine3D(rib[k], rib[k + 1], w, h, 'rgba(100,116,139,0.5)', 1.2);
+      }
+    });
+
+    const sideFrameColor = useSideRoute ? '#38bdf8' : '#c084fc';
+    drawPoly3D(
+      [[260, 0, 296], [600, 0, 296], [600, 305, 296], [260, 305, 296]],
+      w, h, useSideRoute ? 'rgba(56,189,248,0.22)' : 'rgba(168,85,247,0.14)', sideFrameColor, 2.5
+    );
+
+    if(useSideRoute){
+      drawDoorApproach(res,true,w,h);
+    }else{
+      const stop=res.noseTier==='fail'||res.env.multi||res.env.overhang||state.shape==='engine'||state.shape==='pipe';
+      const start=-145-res.env.L/2;
+      const t=stop?0:(1-Math.cos(state.animPhase*Math.PI*2))/2;
+      drawCargoAssembly(start+t*(res.env.L+60),0,0,0,res.noseTier,w,h);
+      drawLabel3D(-120,276,0,stop?'鼻门待专项核查 · 暂停入舱演示':'鼻门直进路径示意',w,h);
+      drawLabel3D(430,325,296,'侧门示意 · 可切换路径',w,h);
+    }
+
+  }
+  function drawDoorApproach(res,cv,w,h){
+    const flag=cv?res.cvTurnFail:res.lhTurnFail;
+    const tier=cv?res.cvSideAnimTier:state.scene==='ek'?res.tags.Ek.tier:res.lhSideTier;
+    const stop=state.shape==='pipe'||flag||tier==='fail'||res.env.multi||res.env.overhang||Math.hypot(res.env.L,res.env.W)>(cv?592:582);
+    const t=stop?0:(1-Math.cos(state.animPhase*2*Math.PI))/2;
+    const x=cv?430:0,z=cv?296:291;
+    const pos=(z+res.env.L/2+18)*(1-Math.min(1,t/.65));
+    drawCargoAssembly(x,0,pos,(1-Math.max(0,(t-.65)/.35))*Math.PI/2,tier,w,h);
+    drawLabel3D(x,328,z,(cv?'747F':'777F')+(stop?' 侧门待核 · 暂停入舱演示':' 侧门路径示意'),w,h);
+  }
+  /* --- Scene 2: LH B777F Side Door 90° Turn-in Envelope --- */
+  function renderSceneLh(w, h) {
+    const res=current;
+    drawFloorGrid(w, h, 780, 520);
+
+    drawPoly3D(
+      [[-450, 0, -291], [550, 0, -291], [550, 0, 291], [-450, 0, 291]],
+      w, h, 'rgba(30,41,59,0.62)', '#475569', 1.6
+    );
+    drawPoly3D(
+      [[-450, 0, -291], [550, 0, -291], [550, 305, -291], [-450, 305, -291]],
+      w, h, 'rgba(147,169,198,0.08)', '#64748b', 1.4
+    );
+
+    const sweepR = Math.hypot(res.env.L/2,res.env.W/2);
+    for (let k = 0; k < 14; k++) {
+      const a1 = (k / 14) * (Math.PI / 2);
+      const a2 = ((k + 1) / 14) * (Math.PI / 2);
+      drawLine3D(
+        [-180.34 + Math.cos(a1) * sweepR, 3, 291 - Math.sin(a1) * sweepR],
+        [-180.34 + Math.cos(a2) * sweepR, 3, 291 - Math.sin(a2) * sweepR],
+        w,h,'rgba(56,189,248,0.55)',1.8,[6,4]
+      );
+    }
+
+    [-360, -80, 280, 500].forEach((rx) => {
+      for (let k = 0; k < 12; k++) {
+        const a1 = (k / 12) * Math.PI, a2 = ((k + 1) / 12) * Math.PI;
+        drawLine3D(
+          [rx, Math.sin(a1) * 305, Math.cos(a1) * 291],
+          [rx, Math.sin(a2) * 305, Math.cos(a2) * 291],
+          w, h, 'rgba(100,116,139,0.52)', 1.2
+        );
+      }
+    });
+
+    drawPoly3D(
+      [[-180.34,0,291],[180.34,0,291],[180.34,304.8,291],[-180.34,304.8,291]],
+      w, h, 'rgba(56,189,248,0.14)', '#38bdf8', 2.8
+    );
+    drawPoly3D(
+      [[-210, 0, 295], [210, 0, 295], [210, 0, 620], [-210, 0, 620]],
+      w, h, 'rgba(14,116,144,0.24)', '#0ea5e9', 1.5
+    );
+
+    drawDoorApproach(res,false,w,h);
+
+  }
+
+  function renderSceneEk(w,h){
+    const e=current.env;
+    const ekFail=current.tags.Ek.tier==='fail';
+    const boxColor=ekFail?'#f87171':'#38bdf8';
+    drawFloorGrid(w,h,Math.max(460,e.L*.6),Math.max(320,e.W*.65));
+    drawCargoAssembly(0,0,0,0,current.tags.Ek.tier,w,h);
+    const z=e.W/2,x=e.L/2,y=e.totalAirHgt;
+    for(const end of [-x,x]){
+      drawLine3D([end,0,-z],[end,y,-z],w,h,boxColor);
+      drawLine3D([end,0,z],[end,y,z],w,h,boxColor);
+      drawLine3D([end,y,-z],[end,y,z],w,h,boxColor);
+      for(const side of [-z,z])drawLine3D([-x,y,side],[x,y,side],w,h,boxColor,1.4,[6,4]);
+    }
+    drawLabel3D(0,y+40,0,'模型外廓 '+[e.L,e.W,e.totalAirHgt].map(fmtDim).join(' × '),w,h);
+    const bottomTxt = e.gross==null
+      ? '跨板待设计 · 货重 '+fmtWgt(state.wgtKg)+'，附重及支承待核'
+
+      : (e.board.name+' · '+fmtWgt(e.gross));
+    drawLabel3D(0,-24,z+55,bottomTxt,w,h,
+      ekFail?'rgba(127,29,29,0.92)':'rgba(15,23,42,0.90)',
+      ekFail?'#fef2f2':'#f8fafc',
+      ekFail?'#ef4444':'#38bdf8');
+  }
+
+  function renderSceneHk(w,h){
+    const {road:r,env:e}=current,trk=r.trk;
+    drawFloorGrid(w,h,970,520);
+    const tz=-180,bedL=trk.bedLenCm,deck=trk.deckCm;
+    const cabL=trk.vehicleLenCm-bedL;
+    const bedFront=-trk.vehicleLenCm/2+cabL;
+    drawBox3D(bedFront-cabL/2,25,tz,cabL,215,242,w,h,'rgba(2,132,199,0.55)','#7dd3fc');
+    drawBox3D(bedFront+bedL/2,25,tz,bedL,deck-25,250,w,h,'rgba(234,179,8,0.45)','#fde047');
+    drawCargoAssembly(bedFront+r.l/2,deck,tz,0,r.tier,w,h,{showUld:r.built,showStraps:false});
+    const color=r.tier==='fail'?'#f87171':r.tier==='warn'?'#fbbf24':'#4ade80';
+    drawPoly3D([[0,0,tz-125],[0,460,tz-125],[0,460,tz+125],[0,0,tz+125]],w,h,'rgba(56,189,248,0.07)',color,2.3);
+    drawLine3D([-400,460,tz],[450,460,tz],w,h,color,1.5,[7,4]);
+    const rearNote='估后伸 '+meters(r.guessRear);
+    if(r.hasStale||r.conflict||r.rear!==r.guessRear||r.height!==r.h)drawLabel3D(0,390,tz,'核查高 '+meters(r.height)+' · 后伸 '+meters(r.rear)+(r.hasStale?' · 旧值停用':''),w,h);
+
+    drawLabel3D(0,495,tz,'模型车货高 '+meters(r.h)+' · '+rearNote,w,h);
+    drawLabel3D(bedFront+bedL/2,0,tz-130,'示例货床 '+meters(bedL),w,h);
+    const dz=225;
+    drawBox3D(0,12,dz,625,38,256,w,h,'rgba(220,38,38,0.52)','#fca5a5');
+    drawCargoAssembly(0,50,dz,0,current.tags.Ek.tier,w,h);
+    drawLabel3D(0,68,dz+85,'地面板车示意 · 设备能力待核',w,h);
+  }
+
+  function renderFrame() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const w = rect.width;
+    const h = rect.height;
+    ctx.clearRect(0, 0, w, h);
+    pendingLabels.length = 0;
+
+    if (state.scene === 'cv') renderSceneCv(w, h);
+    else if (state.scene === 'lh') renderSceneLh(w, h);
+    else if (state.scene === 'ek' && state.shape==='pipe') renderSceneLh(w,h);
+    else if (state.scene === 'ek') renderSceneEk(w, h);
+    else renderSceneHk(w, h);
+
+    flushLabels3D(w, h);
+  }
+
+  let lastTs = performance.now();
+  function tick(now) {
+    const dt = Math.min(0.05, (now - lastTs) / 1000);
+    lastTs = now;
+    if (state.renderMode === 'live3d' && current) {
+      const moving=state.shape!=='pipe' && state.animSpeed>0 && (state.scene==='cv'||state.scene==='lh');
+      if(moving){
+        state.animPhase = (state.animPhase + dt * 0.14 * state.animSpeed) % 1;
+      }
+      const key=[state.scene,state.cvRoute,state.camPitch,state.camYaw,state.camZoom,canvas.width,canvas.height].join('/');
+      if(moving||key!==lastRenderKey){renderFrame();lastRenderKey=key;}
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* ===================== 6. INTERACTION BINDINGS ===================== */
+  let dragging = false;
+  let lastX = 0, lastY = 0;
+  canvas.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    if (Math.abs(dx) + Math.abs(dy) > 1) {
+      state.camYaw += dx * 0.0075;
+      state.camPitch = Math.max(-0.15, Math.min(Math.PI / 2, state.camPitch + dy * 0.0075));
+      if (state.camKey !== 'free') {
+        state.camKey = 'free';
+        updateBlenderStageHUD();
+      }
+    }
+  });
+  canvas.addEventListener('pointerup', () => { dragging = false; });
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    state.camZoom = Math.max(0.55, Math.min(1.85, state.camZoom - e.deltaY * 0.001));
+  }, { passive: false });
+
+  document.querySelectorAll('.eng-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.disabled) return;
+      state.renderMode = btn.dataset.eng;
+      state.userPinnedLive = (state.renderMode === 'live3d');
+      if (state.renderMode === 'blender') state.camKey = 'iso';
+      updateAllUI();
+    });
+  });
+  document.getElementById('backToBlenderBtn').addEventListener('click', () => {
+    if (!getMatchedStudioKey()) return;
+    state.renderMode = 'blender';
+    state.userPinnedLive = false;
+    state.camKey = 'iso';
+    updateAllUI();
+  });
+  document.getElementById('btnRetryImg').addEventListener('click', () => {
+    const mk = getMatchedStudioKey();
+    if (mk) {
+      loadedStudioKey = null;
+      loadStudioImageAtomic(mk);
+    }
+  });
+  document.getElementById('btnFallbackLive').addEventListener('click', () => {
+    state.renderMode = 'live3d';
+    state.userPinnedLive = true;
+    updateAllUI();
+  });
+  document.getElementById('cvRouteSelect').addEventListener('change', (e) => {
+    state.cvRoute = e.target.value;
+    lastRenderKey = '';
+    updateAllUI();
+  });
+
+  // True Zero-Skew Orthographic Camera Presets + Free Orbit Badge
+  document.querySelectorAll('.cam-btn').forEach((btn) => {
+    if (btn.id === 'openGalleryBtn') return;
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.cam;
+      if (mode === 'free') return;
+      state.camKey = mode;
+      if (mode !== 'iso' && state.renderMode === 'blender') {
+        state.renderMode = 'live3d';
+        state.userPinnedLive = true;
+      }
+      if (mode === 'iso')   { state.camYaw = -0.62;          state.camPitch = 0.34;          state.camZoom = 1.18; }
+      if (mode === 'front') { state.camYaw = -Math.PI / 2;   state.camPitch = 0.0;           state.camZoom = 1.22; }
+      if (mode === 'top')   { state.camYaw = 0.0;            state.camPitch = Math.PI / 2;   state.camZoom = 1.06; }
+      if (mode === 'side')  { state.camYaw = 0.0;            state.camPitch = 0.0;           state.camZoom = 1.15; }
+      updateAllUI();
+    });
+  });
+
+  const animSlider = document.getElementById('animSpeed');
+  animSlider.addEventListener('input', () => {
+    state.animSpeed = parseFloat(animSlider.value);
+    document.getElementById('animSpeedVal').textContent =
+      state.animSpeed === 0 ? '暂停' : `${state.animSpeed}x`;
+  });
+
+  function centerInHorizontalScroller(scroller, child) {
+    if (!scroller || !child) return;
+    const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+    if (maxScroll <= 2) return;
+    const sr = scroller.getBoundingClientRect();
+    const cr = child.getBoundingClientRect();
+    const offsetInScroller = (cr.left - sr.left) + scroller.scrollLeft;
+    const target = offsetInScroller - (scroller.clientWidth - cr.width) / 2;
+    scroller.scrollTo({ left: Math.max(0, Math.min(maxScroll, Math.round(target))), behavior: 'instant' });
+  }
+
+  function activateManual(key) {
+    state.scene = key;
+    state.activeTab = key;
+
+    document.querySelectorAll('.stage-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.scene === key);
+    });
+    let activeCard = null;
+    document.querySelectorAll('.v-card').forEach((c) => {
+      const match = c.dataset.jumpTab === key;
+      c.classList.toggle('active-manual', match);
+      if (match) activeCard = c;
+    });
+    let activeTabEl = null;
+    document.querySelectorAll('.tab-btn').forEach((t) => {
+      const sel = t.dataset.tab === key;
+      t.setAttribute('aria-selected', sel ? 'true' : 'false');
+      if (sel) activeTabEl = t;
+    });
+
+    // Zero vertical page jump! Only horizontally scroll mobile card/tab strips.
+    centerInHorizontalScroller(document.querySelector('.verdict-grid'), activeCard);
+    centerInHorizontalScroller(document.querySelector('.tablist-scroller'), activeTabEl);
+
+    // Auto-select matched cargo studio photo if available (and user didn't pin live3d), otherwise auto-switch to live3d!
+    const matched = getMatchedStudioKey();
+    if (matched && !state.userPinnedLive) {
+      state.renderMode = 'blender';
+      state.camKey = 'iso';
+    } else if (!matched) {
+      state.renderMode = 'live3d';
+    }
+
+    ['cv', 'lh', 'ek', 'hk'].forEach((id) => {
+      const panel = document.getElementById(`panel-${id}`);
+      if (id === key) {
+        panel.removeAttribute('hidden');
+        panel.setAttribute('tabindex', '0');
+      } else {
+        panel.setAttribute('hidden', '');
+        panel.removeAttribute('tabindex');
+      }
+    });
+    updateBlenderStageHUD();
+  }
+
+  document.querySelectorAll('.stage-btn').forEach((btn) => {
+    btn.addEventListener('click', () => activateManual(btn.dataset.scene));
+  });
+  document.querySelectorAll('.v-card').forEach((card) => {
+    card.addEventListener('click', () => activateManual(card.dataset.jumpTab));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activateManual(card.dataset.jumpTab);
+      }
+    });
+  });
+  document.querySelectorAll('.tab-btn').forEach((tab) => {
+    tab.addEventListener('click', () => activateManual(tab.dataset.tab));
+  });
+
+  function markManualRoadStale() {
+    ['front', 'rear', 'roadW', 'roadH'].forEach((id) => {
+      if ($(id).value !== '') staleRoadFields.add(id);
+    });
+  }
+
+  function clearPreset(){
+    state.activePresetKey=null;
+    document.querySelectorAll('.preset-btn').forEach(b=>b.classList.remove('active'));
+  }
+  function refreshInputs(live=true, dimsChanged=true){
+    if(dimsChanged){
+      clearPreset();
+      markManualRoadStale();
+    }
+    if(live){
+      state.renderMode='live3d';
+      state.userPinnedLive=true;
+    }
+    updateAllUI();
+  }
+  function clearRoad(){
+    for(const id of ['front','rear','vehicle','roadW','roadH'])$(id).value='';
+    staleRoadFields.clear();
+  }
+  function resetBoard(){
+    for(const id of ['mgw','tare','plateH','contactArea'])$(id).value='';
+  }
+
+  $('btnClearStaleRoad').addEventListener('click', () => {
+    staleRoadFields.forEach((id) => { $(id).value = ''; });
+    staleRoadFields.clear();
+    updateAllUI();
+  });
+
+  for(const [id,prop,label,min,max] of rowsForInputs){
+    const row=document.createElement('div');
+    row.className='measure ctrl-group';
+    row.innerHTML='<label class="ctrl-label" for="edit'+id+'">'+label+'</label>'+
+      '<input type="range" step="any" id="in'+id+'" min="'+min+'" max="'+max+'" aria-label="'+label+'滑块">'+
+      '<input type="number" inputmode="decimal" class="ctrl-val" step="any" required id="edit'+id+'" aria-describedby="unit'+id+'">'+
+      '<span id="unit'+id+'"></span><output id="val'+id+'"></output>';
+    $('sliders').append(row);
+    const slider=$('in'+id),editor=$('edit'+id);
+    function change(value){
+      const before=getBoard();
+      delete editor.dataset.invalid;state[prop]=Math.max(min,Math.min(max,value));
+      if(before!==getBoard())resetBoard();
+      if(prop!=='wgtKg')$('contactArea').value='';refreshInputs(true, prop!=='wgtKg'||before!==getBoard());
+    }
+    slider.addEventListener('input',()=>{
+      const n=slider.valueAsNumber;
+      change(n<1?n:Math.round(n));
+    });
+    slider.addEventListener('keydown',ev=>{
+      const inc={ArrowRight:1,ArrowUp:1,ArrowDown:-1,ArrowLeft:-1,PageUp:10,PageDown:-10}[ev.key];
+      if(inc){ev.preventDefault();change(plus(state[prop],inc))}
+    });
+    editor.addEventListener('input',()=>{
+      if(!editor.validity.valid){editor.dataset.invalid='1';updateAllUI();return}
+      change(editor.valueAsNumber*toDisplayFactor(id));
+    });
+    editor.addEventListener('blur',()=>{if(editor.validity.valid)editor.value=String(Number((state[prop]/toDisplayFactor(id)).toFixed(6)))});
+  }
+
+  document.querySelectorAll('.unit-btn').forEach(b=>b.addEventListener('click',()=>{
+    const bad=document.querySelector('#sliders input:invalid,.settings input:invalid,#pivotKg:invalid,#divisor:invalid');
+    if(bad){
+      const d=bad.closest('details');if(d)d.open=true;
+      bad.reportValidity();return;
+    }
+    state.unit=b.dataset.unit;
+    document.querySelectorAll('.unit-btn').forEach(t=>t.classList.toggle('active',t===b));
+    updateAllUI();
+  }));
+
+  $('cargoShape').addEventListener('change',()=>{
+    const before=getBoard();
+    if(pipeIndex&&input('cargoShape')!=='pipe'){
+      pipeIndex=0;
+      switchOffer(pipeCase+'-custom',true);
+    }
+    state.shape=input('cargoShape');$('contactArea').value='';
+    $('contactArea').value='';for(const id of ['jig','jigW','jigL','contactArea']){if(!$(id).validity.valid)$(id).value='';}
+    if(before!==getBoard())resetBoard();
+    refreshInputs(true, true);
+  });
+
+  $('truckType').addEventListener('change',()=>{
+    state.truck=input('truckType');
+    clearRoad();
+    refreshInputs(true, false);
+  });
+
+  document.querySelectorAll('.settings select,.settings input,#pivotKg,#divisor').forEach(el=>{
+    el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{
+      if(['front','rear','roadW','roadH'].includes(el.id)){
+        staleRoadFields.delete(el.id);
+        updateAllUI();
+        return;
+      }
+    if(['jig','jigW','jigL'].includes(el.id))$('contactArea').value='';
+      if(el.id==='vehicle'||el.id==='bup'||el.id==='contactArea'||el.id==='mgw'||el.id==='tare'){
+        if(['mgw','tare'].includes(el.id)&&input('boardMode')==='auto'&&el.value!=='')$('boardMode').value=getBoard();
+        updateAllUI();
+        return;
+      }
+      if(el.id==='pivotKg'||el.id==='divisor'){
+        updateAllUI();
+        return;
+      }
+      if(el.id==='boardMode')resetBoard();
+      if(el.id==='plateH'&&input('boardMode')==='auto'&&el.value!=='')$('boardMode').value=getBoard();
+      if(el.id==='roadMode'){clearRoad();updateAllUI();return;}
+      refreshInputs(true, true);
+    });
+  });
+
+  document.querySelectorAll('.fee-item').forEach(el=>el.addEventListener('change',updateFeeSum));
+  $('quoteMode').addEventListener('change',updateFeeSum);
+  document.querySelectorAll('.fee-num,#quoteFields input').forEach(el=>el.addEventListener('input',updateFeeSum));
+
+  // Each case owns its own quote fields. Keep these drafts in memory only.
+  const offers=new Map();
+  let offerKey=null,loadedPreset=null;
+  const offerFields=()=>Array.from(document.querySelectorAll('.fee-num,.fee-item,#pivotKg,#divisor,#quoteMode,#quoteFields input'));
+  function switchOffer(key,reset){
+    if(offerKey)offers.set(offerKey,offerFields().map(el=>el.type==='checkbox'?el.checked:el.value));
+    if(reset)offers.delete(key);
+    const saved=offers.get(key);
+    offerFields().forEach((el,i)=>{
+      if(el.type==='checkbox')el.checked=saved?saved[i]:el.defaultChecked;
+      else el.value=saved?saved[i]:(el.id==='quoteMode'?'none':el.defaultValue);
+    });
+    offerKey=key;
+  }
+  function loadPreset(btn, resetCommercial = false, index=0){
+    const key=btn.dataset.preset;
+    loadedPreset=btn;
+    pipeIndex=key===pipeCase?index:0;
+    const p=key===pipeCase?{...PRESETS[key],...pipePlans[pipeIndex]}:PRESETS[key];
+    if(key===pipeCase&&resetCommercial){
+      document.querySelectorAll('#pipeFees input,#carrierCosts input').forEach(el=>el.value='');
+      compareCarrierCosts();
+      comparePipeCosts();
+    }
+    for(const field of document.querySelectorAll('#sliders input'))delete field.dataset.invalid;
+    staleRoadFields.clear();
+    Object.assign(state,{
+      activePresetKey:key, shape:p.shape, truck:p.truck, lenCm:p.len, widCm:p.wid,
+      hgtCm:p.hgt, tiltDeg:p.tilt, wgtKg:p.wgt, camKey:'iso', cvRoute:'auto',
+      camYaw:-0.62, camPitch:0.34, camZoom:1.18, animPhase:0.35,
+      renderMode:'blender', userPinnedLive:false
+    });
+    $('cvRouteSelect').value = 'auto';
+    document.querySelectorAll('.preset-btn').forEach(b=>b.classList.toggle('active',b===btn));
+    centerInHorizontalScroller(document.querySelector('.preset-bar'), btn);
+    $('cargoShape').value=p.shape;
+    $('truckType').value=p.truck;
+    for(const el of document.querySelectorAll('.settings input,.settings select')){
+      if(el.tagName==='SELECT')el.selectedIndex=0;
+      else el.value=el.defaultValue;
+    }
+    if(pipeIndex)$('boardMode').value='loose';
+    switchOffer(pipeIndex?key+'-'+pipeIndex:key,resetCommercial);
+    if(key===pipeCase&&resetCommercial){
+      offers.delete(pipeCase+'-1');
+      offers.delete(pipeCase+'-2');
+      offers.delete(pipeCase+'-custom');
+    }
+
+    activateManual(p.scene);
+    updateAllUI();
+  }
+
+  document.querySelectorAll('.preset-btn').forEach(btn=>btn.addEventListener('click',()=>loadPreset(btn, false)));
+  $('resetAllBtn').addEventListener('click', () => {
+    if(confirm('恢复当前案例的初始参数，并清空本案例费用？'))loadPreset(loadedPreset,true);
+  });
+
+  /* ===================== 7. 7-SCENE REFERENCE LIGHTBOX GALLERY ===================== */
+  const lbDialog = $('studioLightbox');
+  const lbTabsWrap = $('lbTabs');
+  let activeGalleryKey = 'radome_ek';
+
+  function selectGalleryItem(gKey) {
+    const item = STUDIO_CATALOG[gKey];
+    if (!item) return;
+    activeGalleryKey = gKey;
+    const lbImg = $('lbImg');
+    lbImg.src = item.src;
+    lbImg.alt = item.label;
+    lbImg.style.backgroundColor = item.bg;
+    lbImg.hidden = false;
+    show('lbTitle', '典型场景3D 参考图库 · ' + item.label);
+    lbTabsWrap.querySelectorAll('.lb-tab').forEach((b) => {
+      b.classList.toggle('active', b.dataset.gkey === gKey);
+    });
+  }
+
+  Object.entries(STUDIO_CATALOG).forEach(([gKey, info], idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'lb-tab';
+    btn.dataset.gkey = gKey;
+    btn.textContent = `${idx + 1}. ${info.label.split('·')[1].trim()}`;
+    btn.addEventListener('click', () => selectGalleryItem(gKey));
+    lbTabsWrap.appendChild(btn);
+  });
+
+  function openStudioLightbox(initialKey) {
+    const k = initialKey || getMatchedStudioKey() || activeGalleryKey || 'radome_ek';
+    selectGalleryItem(k);
+    lbDialog.showModal();
+  }
+
+  $('openLightboxBtn').addEventListener('click', () => openStudioLightbox(getMatchedStudioKey()));
+  $('blenderImg').addEventListener('click', () => openStudioLightbox(getMatchedStudioKey()));
+  $('openGalleryBtn').addEventListener('click', () => openStudioLightbox(getMatchedStudioKey() || 'radome_ek'));
+  $('closeLightboxBtn').addEventListener('click', () => lbDialog.close());
+  lbDialog.addEventListener('click', (e) => {
+    if (e.target === lbDialog) lbDialog.close();
+  });
+
+  buildPipeLab();
+  initDrillControls();
+  const drillBtn=document.querySelector('[data-preset="cv_nose_pipe"]');
+  loadPreset(location.hash==='#drill'?drillBtn:document.querySelector('.preset-btn.active'),true);
+  window.addEventListener('hashchange',()=>{
+    if(location.hash==='#drill')loadPreset(drillBtn);
+  });
+  requestAnimationFrame(tick);
+
+})();
+</script>
+</body>
+</html>

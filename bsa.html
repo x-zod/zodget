@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZodGet · 航空货运实务</title>
+  <meta name="description" content="我司与 AA / DL 签约的 HNL 出发航线产品：头程门户口径、二程接续、卡转点航班与班期。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="robots" content="noindex,nofollow">
+  <style>
+    :root {
+      --bg: #F3F6F9;
+      --surface: #FFFFFF;
+      --surface-alt: #F8FAFC;
+      --surface-subtle: #E8EEF5;
+      --surface-tint: #EBF3FE;
+      --ink: #0F1C2E;
+      --ink-sec: #2C3E55;
+      --muted: #4A5B70;
+      --line: #CFD9E3;
+      --line-strong: #B0C1D4;
+      --accent: #0052CC;
+      --accent-hover: #003E9C;
+      --accent-soft: #E8F1FF;
+      --wb: #0369A1;
+      --wb-bg: #E0F2FE;
+      --nb: #7C4A03;
+      --nb-bg: #FEF6E7;
+      --own: #7A2E8E;
+      --own-bg: #F5EAF9;
+      --good: #047857;
+      --good-bg: #ECFDF5;
+      --caution: #92400E;
+      --caution-bg: #FFFBEB;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    }
+    html[data-theme="dark"] {
+      --bg: #0B1420;
+      --surface: #121E2E;
+      --surface-alt: #17253A;
+      --surface-subtle: #1E3048;
+      --surface-tint: #16294A;
+      --ink: #E8EFF7;
+      --ink-sec: #C3D2E2;
+      --muted: #93A6BC;
+      --line: #24374F;
+      --line-strong: #35506E;
+      --accent: #5EA0FF;
+      --accent-hover: #8FBEFF;
+      --accent-soft: #16294A;
+      --wb: #7DD3FC;
+      --wb-bg: #0C2A3E;
+      --nb: #FCD34D;
+      --nb-bg: #33270D;
+      --own: #D8A4F0;
+      --own-bg: #2B1B36;
+      --good: #6EE7B7;
+      --good-bg: #0C2A20;
+      --caution: #FCD34D;
+      --caution-bg: #2E2510;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
+
+    /* 顶栏 */
+    .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+    .header-inner { max-width: 1320px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 28px; }
+    .brand { font-size: 19px; font-weight: 700; color: var(--ink); letter-spacing: .3px; }
+    .site-nav { display: flex; gap: 20px; flex-wrap: wrap; }
+    .site-nav a { color: var(--muted); font-size: 14.5px; padding: 4px 0; border-bottom: 2px solid transparent; }
+    .site-nav a:hover { color: var(--accent); }
+    .site-nav a[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+    .theme-btn {
+      margin-left: auto; border: 1px solid var(--line-strong); background: var(--surface);
+      color: var(--ink-sec); padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 13.5px;
+      font-family: inherit;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* 题头 */
+    .page-head { padding: 30px 0 18px; }
+    .page-head h1 { margin: 0 0 6px; font-size: 30px; letter-spacing: -.3px; }
+    .page-head .lead { margin: 0; color: var(--muted); max-width: 900px; font-size: 14.5px; }
+    .own-note {
+      margin-top: 14px; padding: 11px 14px; border-radius: 8px;
+      background: var(--own-bg); border: 1px solid var(--own);
+      color: var(--ink-sec); font-size: 13.5px;
+    }
+    .own-note strong { color: var(--own); }
+
+    /* KPI */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 20px 0 24px; }
+    .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+    .kpi-label { font-size: 12.5px; color: var(--muted); }
+    .kpi-value { font-size: 26px; font-weight: 700; letter-spacing: -.5px; margin-top: 2px; }
+    .kpi-sub { font-size: 12.5px; color: var(--muted); }
+
+    /* 筛选 */
+    .filter-bar {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+      padding: 14px 16px; margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center;
+    }
+    .filter-bar input[type="search"] {
+      flex: 1 1 240px; min-width: 200px; padding: 8px 12px; font-size: 14px;
+      border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface-alt);
+      color: var(--ink); font-family: inherit;
+    }
+    .chip {
+      border: 1px solid var(--line-strong); background: var(--surface-alt); color: var(--ink-sec);
+      padding: 5px 12px; border-radius: 999px; cursor: pointer; font-size: 13px; font-family: inherit;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .chip.is-active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    .chip-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .chip-group-label { font-size: 12.5px; color: var(--muted); margin-right: 2px; }
+
+    /* 卡片 */
+    .prod-block { margin-bottom: 26px; }
+    .prod-head {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 12px 16px; border-radius: 10px 10px 0 0;
+      border: 1px solid var(--line); border-bottom: none; background: var(--surface-alt);
+    }
+    .carrier-badge {
+      font-weight: 700; font-size: 15px; padding: 3px 12px; border-radius: 6px;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent);
+    }
+    .prod-head h2 { margin: 0; font-size: 17px; }
+    .prod-meta { font-size: 13px; color: var(--muted); }
+    .prod-head .head-tag {
+      margin-left: auto; font-size: 12.5px; padding: 3px 10px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink-sec);
+    }
+
+    .hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+    .hub-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .hub-card > h3 { margin: 0; font-size: 16px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hub-route { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; color: var(--muted); }
+    .leg-line { font-size: 13.5px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+    .leg-line .od { font-weight: 600; font-family: ui-monospace, Menlo, Consolas, monospace; }
+    .leg-line .meta { color: var(--muted); font-size: 12.5px; }
+    .tag {
+      display: inline-block; font-size: 11.5px; padding: 1px 7px; border-radius: 4px;
+      border: 1px solid var(--line-strong); color: var(--ink-sec); background: var(--surface-alt);
+      white-space: nowrap;
+    }
+    .tag.is-wb { background: var(--wb-bg); border-color: var(--wb); color: var(--wb); }
+    .tag.is-nb { background: var(--nb-bg); border-color: var(--nb); color: var(--nb); }
+    .tag.is-card { background: var(--own-bg); border-color: var(--own); color: var(--own); }
+    .tag.is-alert { background: var(--caution-bg); border-color: var(--caution); color: var(--caution); }
+    .xf-list { border-top: 1px dashed var(--line); padding-top: 8px; }
+    .xf-list .xf-title { font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+    .xf-items { display: flex; flex-wrap: wrap; gap: 5px 8px; }
+    .xf-item {
+      font-size: 12px; padding: 2px 7px; border-radius: 4px; border: 1px solid var(--line);
+      background: var(--surface-alt); color: var(--ink-sec); font-family: ui-monospace, Menlo, Consolas, monospace;
+    }
+    .il-line { font-size: 12.5px; color: var(--muted); }
+    .il-line code {
+      font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px;
+      background: var(--surface-subtle); padding: 0 4px; border-radius: 3px; color: var(--ink-sec);
+    }
+    .excl-line { font-size: 12.5px; color: var(--caution); }
+    .empty { padding: 30px; text-align: center; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+
+    .site-footer { border-top: 1px solid var(--line); background: var(--surface); padding: 22px 24px; margin-top: 40px; font-size: 13.5px; color: var(--muted); }
+    .footer-inner { max-width: 1320px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .header-inner { flex-wrap: wrap; gap: 12px; }
+      .theme-btn { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">ZodGet</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="daily-news.html">每日新闻动态</a>
+        <a href="routes.html">航线库</a>
+        <a href="bsa.html" aria-current="page">BSA</a>
+        <a href="tools.html">学习工具</a>
+      </nav>
+      <button type="button" class="theme-btn" id="btnThemeToggle">深海夜航视图</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="page-head">
+      <h1>BSA</h1>
+      <p class="lead">
+        我司签约产品总览：<b>AA</b>（主单 001）与 <b>DL</b>（主单 006）自檀香山（HNL）出发，经美西（LAX / PHX / SEA / SLC）、
+        美东（ATL / JFK / DTW / MSP）与美中（ORD / DFW）门户接续至北美内陆与中南美；另有 <b>AA 经东京羽田（HND）中转</b>的
+        <code>SHA→HND→HNL→DFW</code> 一单到底产品线（头程 FM815）。
+      </p>
+      <div class="own-note">
+        <strong>口径说明：</strong>本页为我司签约产品，与「全球航线库」的公开班期口径是两套数据。
+        公开班期未列出的航线，我司可能仍有签约运力；反之本页所列即为当前签约范围。
+        航班号与班次以我司当期产品计划为准，出票前请与操作方复核。
+      </div>
+    </section>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <section class="mp-entry">
+      <div class="mp-entry-card">
+        <div class="mp-entry-txt">
+          <h3>AA 航司专馆 · 达美航空货运（DL · 006）</h3>
+          <p>新建专馆，按 2027 年 1 月 HNL 出发签约计划整理，含 7 个接续门户的完整班期与接续站航班号。</p>
+        </div>
+        <a class="mp-entry-btn" href="carriers/dl.html">进入 DL 专馆 →</a>
+      </div>
+      <div class="mp-entry-card">
+        <div class="mp-entry-txt">
+          <h3>AA 航司专馆 · 美国航空货运（AA · 001）</h3>
+          <p>在原有 2026-12 / 2027-01 公开时刻表画报后，追加「BSA · 我司签约产品（HNL 出发）」区块。</p>
+        </div>
+        <a class="mp-entry-btn" href="carriers/aa.html#own">进入 AA 专馆签约区块 →</a>
+      </div>
+      <div class="mp-entry-card">
+        <div class="mp-entry-txt">
+          <h3>全球航线库 · 我司签约产品区块</h3>
+          <p>航线库已内嵌同一份签约数据，可与公开班期口径同屏对照。</p>
+        </div>
+        <a class="mp-entry-btn" href="routes.html#ownHeading">打开航线库签约区块 →</a>
+      </div>
+    </section>
+
+    <section class="filter-bar">
+      <input type="search" id="q" placeholder="搜目的港 / 门户 / 卡转点，如 EZE、SFO、DL7104">
+      <div class="chip-group">
+        <span class="chip-group-label">承运人</span>
+        <button type="button" class="chip is-active" data-carrier="ALL">全部</button>
+        <button type="button" class="chip" data-carrier="AA">AA</button>
+        <button type="button" class="chip" data-carrier="DL">DL</button>
+      </div>
+      <div class="chip-group">
+        <span class="chip-group-label">区域</span>
+        <button type="button" class="chip is-active" data-region="ALL">全部</button>
+        <button type="button" class="chip" data-region="NA">北美</button>
+        <button type="button" class="chip" data-region="LATAM">中南美</button>
+        <button type="button" class="chip" data-region="CAR">卡内</button>
+      </div>
+    </section>
+
+    <div id="out"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>BSA · 我司签约产品（HNL 出发）· 依据我司当期产品计划整理，仅供内部参考，以操作方确认舱位为准。</span>
+      <div class="footer-links">
+        <a href="index.html">返回首页</a>
+        <a href="routes.html">全球航线库</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="my-products-data.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var DATA = window.MY_PRODUCTS;
+    if (!DATA) { document.getElementById('out').innerHTML = '<p class="empty">产品数据未载入。</p>'; return; }
+
+    var state = { q: '', carrier: 'ALL', region: 'ALL' };
+
+    /* 北美门户判定：把目的港归到北美 / 中南美 */
+    var LATAM = new Set(['EZE','GIG','GRU','SCL','MVD','ASU','BOG','GUA','LPB','VVI','PTY','MDE','GYE',
+      'UIO','MGA','MAO','KIN','SJO','SJU','BZE','SAL','LIM','CLO','POS','STI','SAP','TGU','BAQ','BGI',
+      'CUN','MEX','MBJ','POP','PUJ','PTY','SDQ','SJO','PVR','SJD','LIM','MEX']);
+    function regionOf(code) {
+      if (LATAM.has(code)) return 'LATAM';
+      return 'NA';
+    }
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    function freqText(f) {
+      if (f == null) return '—';
+      return Array.isArray(f) ? (f[0] + '-' + f[1] + ' 班') : (f + ' 班');
+    }
+    function acTag(a) {
+      if (!a) return '';
+      var t = String(a).toUpperCase();
+      if (t === 'N' || t === 'NB') return '<span class="tag is-nb">窄体</span>';
+      if (t === 'W') return '<span class="tag is-wb">宽体</span>';
+      var narrow = t.indexOf('A320') === 0 || t.indexOf('A321') === 0 || t.indexOf('B737') === 0;
+      return narrow ? '<span class="tag is-nb">窄体</span>' : '<span class="tag is-wb">宽体</span>';
+      return '';
+    }
+    function daysText(d) {
+      if (!d || !d.length) return '';
+      var names = ['一','二','三','四','五','六','日'];
+      return ' D' + d.map(function (x) { return names[x - 1]; }).join('');
+    }
+    function rangesText(rs) {
+      if (!rs || !rs.length) return '';
+      return rs.map(function (r) { return r[0] + '~' + r[1]; }).join(' / ');
+    }
+
+    /* 把一个 head 展开成若干条完整链路 */
+    function buildChains(p) {
+      var out = [];
+      p.segments.forEach(function (s) {
+        out.push({
+          kind: 'seg',
+          od: s.from + '→' + s.to,
+          ranges: s.ranges, freq: s.freqs, ac: s.acs, days: s.daysets,
+          excluded: s.excluded, interline: null
+        });
+      });
+      p.chains.forEach(function (c) {
+        out.push({
+          kind: 'card',
+          od: c.path.join('→'),
+          ranges: c.ranges, freq: [c.freq], ac: [c.ac], days: c.days ? [c.days] : [],
+          excluded: [], interline: null
+        });
+      });
+      p.interline.forEach(function (i) {
+        out.push({
+          kind: 'inter',
+          od: i.from + '→' + i.to,
+          ranges: [], freq: [], ac: [], days: [],
+          excluded: [], interline: i.points
+        });
+      });
+      return out;
+    }
+
+    function matches(p, chain, q) {
+      if (!q) return true;
+      var hay = [p.carrier, p.head, chain.od, chain.flight || ''].join(' ').toLowerCase();
+      if (hay.indexOf(q) !== -1) return true;
+      /* 卡转点航班号命中 */
+      for (var i = 0; i < p.transfers.length; i++) {
+        var t = p.transfers[i];
+        if ((t.to + ' ' + t.flight + ' ' + t.hub).toLowerCase().indexOf(q) !== -1) return true;
+      }
+      /* INTERLINE 点命中 */
+      if (chain.interline && chain.interline.join(' ').toLowerCase().indexOf(q) !== -1) return true;
+      return false;
+    }
+
+    function regionOk(p, chain, r) {
+      if (r === 'ALL') return true;
+      if (r === 'CAR') return chain.kind === 'card';
+      var to = chain.od.split('→').pop();
+      if (r === 'LATAM') {
+        if (LATAM.has(to)) return true;
+        if (chain.interline && chain.interline.length) return true;
+        return false;
+      }
+      if (r === 'NA') {
+        return !LATAM.has(to) && chain.kind !== 'inter';
+      }
+      return true;
+    }
+
+    function renderChain(chain) {
+      var parts = [];
+      parts.push('<span class="od">' + esc(chain.od) + '</span>');
+      if (chain.kind === 'card') parts.push('<span class="tag is-card">卡班</span>');
+      if (chain.kind === 'xf') parts.push('<span class="tag is-xf">接续 ' + esc(chain.flight || '') + '</span>');
+      if (chain.kind === 'xf') {
+        return '<div class="leg-line">' + parts.join(' ') + '</div>';
+      }
+      var rg = rangesText(chain.ranges);
+      if (rg) parts.push('<span class="meta">' + esc(rg) + '</span>');
+      var fq = (chain.freq || []).filter(function (x) { return x != null; });
+      if (fq.length) {
+        parts.push('<span class="meta">周 ' + esc(fq.map(freqText).join(' / ')) + '</span>');
+      }
+      (chain.ac || []).forEach(function (a) { if (a) parts.push(acTag(a)); });
+      (chain.days || []).forEach(function (d) {
+        if (d && d.length) parts.push('<span class="meta">' + esc(daysText(d)) + '</span>');
+      });
+      if (chain.excluded && chain.excluded.length) {
+        parts.push('<span class="tag is-alert">' + chain.excluded.join('、') + ' 无班</span>');
+      }
+      var html = '<div class="leg-line">' + parts.join(' ') + '</div>';
+      if (chain.interline && chain.interline.length) {
+        html += '<div class="il-line">INTERLINE 接续点：' +
+          chain.interline.map(function (c) { return '<code>' + esc(c) + '</code>'; }).join(' ') + '</div>';
+      }
+      return html;
+    }
+
+    function renderCard(p, chains) {
+      chains = chains || buildChains(p);
+      var html = '<article class="hub-card">';
+      html += '<h3><span class="hub-route">HNL → ' + esc(p.head) + '</span></h3>';
+
+      /* 头程班期 */
+      (p.headSched || []).forEach(function (h) {
+        var parts = [];
+        var rg = rangesText(h.ranges);
+        if (rg) parts.push('<span class="meta">' + esc(rg) + '</span>');
+        if (h.freq != null) parts.push('<span class="meta">周 ' + esc(freqText(h.freq)) + '</span>');
+        parts.push(acTag(h.ac));
+        if (h.days) parts.push('<span class="meta">' + esc(daysText(h.days)) + '</span>');
+        html += '<div class="leg-line"><span class="od">头程 HNL→' + esc(p.head) + '</span>' + parts.join(' ') + '</div>';
+      });
+
+      chains.forEach(function (c) { html += renderChain(c); });
+      var xfAll = p.transfers || [];
+      if (!chains.length && xfAll.length) {
+        html += '<div class="leg-line"><span class="od">二程接续</span>' +
+          '<span class="meta">共 ' + xfAll.length + ' 个接续站，详见下方接续站清单</span></div>';
+      }
+
+      /* 接续站（卡转点）：按出发门户分组，北美 / 中南美分色 */
+      var xf = p.transfers || [];
+      if (xf.length) {
+        var byHub = {};
+        xf.forEach(function (t) { (byHub[t.hub] = byHub[t.hub] || []).push(t); });
+        html += '<div class="xf-list"><div class="xf-title">接续站（共 ' + xf.length + ' 个）</div>';
+        Object.keys(byHub).forEach(function (hub) {
+          var list = byHub[hub];
+          html += '<div class="xf-sub">经 ' + esc(hub) + ' 接续</div><div class="xf-items">';
+          list.forEach(function (t) {
+            var la = LATAM.has(t.to);
+            html += '<span class="xf-item' + (la ? ' is-la' : '') + '">' +
+              esc(t.to) + ' ' + esc(t.flight) + '</span>';
+          });
+          html += '</div>';
+        });
+        html += '</div>';
+      }
+      if (p.excluded && p.excluded.length) {
+        html += '<div class="excl-line">不去：' + p.excluded.join('、') + '</div>';
+      }
+      html += '</article>';
+      return html;
+    }
+
+    function render() {
+      var q = state.q.trim().toLowerCase();
+      var groups = {};      /* carrier -> head -> product */
+      var order = [];
+      DATA.products.forEach(function (p) {
+        if (state.carrier !== 'ALL' && p.carrier !== state.carrier) return;
+        var chains = buildChains(p).filter(function (c) {
+          if (!regionOk(p, c, state.region)) return false;
+          return matches(p, c, q);
+        });
+        var xf = p.transfers || [];
+        var xfHit = q ? xf.some(function (t) {
+          return (t.to + ' ' + t.flight + ' ' + t.hub).toLowerCase().indexOf(q) !== -1;
+        }) : true;
+        /* 纯门户型门户（只有接续站、无二程航段）在有关键词命中时保留 */
+        if (!chains.length && !(xf.length && xfHit)) return;
+        if (state.region === 'CAR' && !chains.length) return;
+        if (!groups[p.carrier]) { groups[p.carrier] = { label: p.label, month: p.month, awb: p.awb, heads: [] }; order.push(p.carrier); }
+        groups[p.carrier].heads.push({ p: p, chains: chains });
+      });
+
+      /* KPI */
+      var nProd = 0, nHub = 0, nDest = 0, destSet = {};
+      Object.keys(groups).forEach(function (c) {
+        groups[c].heads.forEach(function (h) {
+          nHub++;
+          h.chains.forEach(function (ch) {
+            nProd++;
+            ch.od.split('→').forEach(function (x) { if (x !== 'HNL') { destSet[x] = 1; } });
+            (ch.interline || []).forEach(function (x) { destSet[x] = 1; });
+          });
+          (h.p.transfers || []).forEach(function (t) { destSet[t.to] = 1; });
+        });
+      });
+      nDest = Object.keys(destSet).length;
+      document.getElementById('kpiGrid').innerHTML =
+        kpi('签约产品', nProd, '条链路') +
+        kpi('接续门户', nHub, '个') +
+        kpi('覆盖航点', nDest, '个') +
+        kpi('承运人', order.length, '家');
+
+      /* 输出 */
+      var out = document.getElementById('out');
+      if (!order.length) {
+        out.innerHTML = '<p class="empty">没有匹配的产品。试试只输入目的港三字码，如 EZE、GRU、SFO。</p>';
+        return;
+      }
+      var html = '';
+      order.forEach(function (c) {
+        var g = groups[c];
+        html += '<section class="prod-block"><div class="prod-head">' +
+          '<span class="carrier-badge">' + esc(c) + '</span>' +
+          '<h2>' + esc(g.label) + '</h2>' +
+          '<span class="prod-meta">主单 ' + esc(g.awb) + ' · ' + esc(g.month) + '</span>' +
+          '<span class="head-tag">' + g.heads.length + ' 个门户</span>' +
+          '</div><div class="hub-grid">';
+        g.heads.forEach(function (h) {
+          html += renderCard({ carrier: c, awb: g.awb, label: g.label, month: g.month,
+            head: h.p.head, headSched: h.p.headSched, transfers: h.p.transfers,
+            excluded: h.p.excluded }, h.chains);
+        });
+        html += '</div></section>';
+      });
+      out.innerHTML = html;
+    }
+
+    function kpi(label, value, sub) {
+      return '<div class="kpi"><div class="kpi-label">' + esc(label) + '</div>' +
+        '<div class="kpi-value">' + esc(value) + '</div>' +
+        '<div class="kpi-sub">' + esc(sub) + '</div></div>';
+    }
+
+    /* 事件 */
+    document.getElementById('q').addEventListener('input', function (e) {
+      state.q = e.target.value; render();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-carrier]'), function (b) {
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-carrier]'), function (x) { x.classList.remove('is-active'); });
+        b.classList.add('is-active');
+        state.carrier = b.getAttribute('data-carrier');
+        render();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-region]'), function (b) {
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-region]'), function (x) { x.classList.remove('is-active'); });
+        b.classList.add('is-active');
+        state.region = b.getAttribute('data-region');
+        render();
+      });
+    });
+
+    /* 主题 */
+    var btn = document.getElementById('btnThemeToggle');
+    var saved = localStorage.getItem('frz-theme');
+    if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    btn.addEventListener('click', function () {
+      var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', cur);
+      localStorage.setItem('frz-theme', cur);
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>

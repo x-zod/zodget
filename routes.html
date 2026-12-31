@@ -1,0 +1,2717 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZodGet · 航空货运实务</title>
+  <meta name="description" content="ZodGet 航空货运实务：航线与运力检索、ULD 配载、口岸实操与合规工具。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="ZodGet · 航空货运实务">
+  <meta property="og:description" content="输入任意三字码、中文城市或国家，同屏对比中国直飞与第六航权超级枢纽中转运力、机型与 D1–D7 班期。">
+  <meta property="og:image" content="og-cover.png">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --bg: #F3F6F9;
+      --surface: #FFFFFF;
+      --surface-alt: #F8FAFC;
+      --surface-subtle: #E8EEF5;
+      --surface-tint: #EBF3FE;
+      --ink: #0F1C2E;
+      --ink-sec: #2C3E55;
+      --muted: #4A5B70;
+      --line: #CFD9E3;
+      --line-strong: #B0C1D4;
+      --accent: #0052CC;
+      --accent-hover: #003E9C;
+      --accent-soft: #E8F1FF;
+      --freighter: #B45309;
+      --freighter-bg: #FEF3C7;
+      --freighter-line: #F59E0B;
+      --belly: #0369A1;
+      --belly-bg: #E0F2FE;
+      --belly-line: #38BDF8;
+      --good: #047857;
+      --good-bg: #ECFDF5;
+      --good-border: #6EE7B7;
+      --caution: #92400E;
+      --caution-bg: #FFFBEB;
+      --caution-border: #FCD34D;
+      --warn: #B91C1C;
+      --warn-bg: #FEF2F2;
+      --warn-border: #FCA5A5;
+      --map-ocean: #DCE8F5;
+      --map-land: #F8FAFD;
+      --map-china: #F2F6FC;
+      --map-border: #9BB0C7;
+      --map-china-stroke: #5A7696;
+      --map-jd: #3E5A7A;
+      --map-arc-f: #D97706;
+      --map-arc-b: #0284C7;
+      --map-arc-hub: #6366F1;
+      --map-label-fg: #0F1C2E;
+      --map-label-f: #92400E;
+      --map-halo: #FFFFFF;
+      --sq-off-bg: #EEF3F8;
+      --sq-off-fg: #4B5D70;
+      --sq-on-bg: #0052CC;
+      --sq-on-fg: #FFFFFF;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --shadow-sm: 0 1px 3px rgba(15, 28, 46, 0.05), 0 6px 18px rgba(15, 28, 46, 0.04);
+    }
+
+    [data-theme="dark"] {
+      --bg: #071220;
+      --surface: #0D1D31;
+      --surface-alt: #12253E;
+      --surface-subtle: #172E4B;
+      --surface-tint: #132D4E;
+      --ink: #F1F5F9;
+      --ink-sec: #CBD5E1;
+      --muted: #94A3B8;
+      --line: #203552;
+      --line-strong: #314E75;
+      --accent: #38BDF8;
+      --accent-hover: #7DD3FC;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --freighter: #FBBF24;
+      --freighter-bg: rgba(245, 158, 11, 0.18);
+      --freighter-line: #F59E0B;
+      --belly: #7DD3FC;
+      --belly-bg: rgba(56, 189, 248, 0.16);
+      --belly-line: #38BDF8;
+      --good: #34D399;
+      --good-bg: rgba(16, 185, 129, 0.16);
+      --good-border: rgba(52, 211, 153, 0.45);
+      --caution: #FCD34D;
+      --caution-bg: rgba(245, 158, 11, 0.16);
+      --caution-border: rgba(252, 211, 77, 0.42);
+      --warn: #FCA5A5;
+      --warn-bg: rgba(239, 68, 68, 0.18);
+      --warn-border: rgba(248, 113, 113, 0.45);
+      --map-ocean: #061322;
+      --map-land: #0F233A;
+      --map-china: #142D4A;
+      --map-border: #274468;
+      --map-china-stroke: #4D77A8;
+      --map-jd: #7FA6D1;
+      --map-arc-f: #F59E0B;
+      --map-arc-b: #38BDF8;
+      --map-arc-hub: #A78BFA;
+      --map-label-fg: #F1F5F9;
+      --map-label-f: #FDE68A;
+      --map-halo: #061322;
+      --sq-off-bg: #13253D;
+      --sq-off-fg: #94A3B8;
+      --sq-on-bg: #0284C7;
+      --sq-on-fg: #FFFFFF;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.6;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; font-size: 14px; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+    [hidden] { display: none !important; }
+
+    .skip {
+      position: absolute;
+      top: -120px;
+      left: 16px;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: var(--surface);
+      font-size: 14px;
+      border-radius: 6px;
+    }
+    .skip:focus { top: 12px; }
+
+    /* 顶部二级兄弟切换坞（带冰蓝底色轨道的定时巡检仪表台风格，全球航季航线库 ↔ 货机运力动态） */
+    .routes-subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 18px;
+      padding: 6px 14px 6px 6px;
+      background: linear-gradient(90deg, #E3EEFB 0%, #EAF2FC 55%, #EFF5FC 100%);
+      border: 1px solid #BFD3EC;
+      border-radius: 12px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 2px 8px rgba(15, 28, 46, 0.05);
+    }
+    [data-theme="dark"] .routes-subbar {
+      background: linear-gradient(90deg, #112844 0%, #0E2138 100%);
+      border-color: #2B4A73;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
+    }
+    .routes-subtabs {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      scrollbar-width: none;
+    }
+    .routes-subtabs::-webkit-scrollbar { display: none; }
+    .routes-subtab {
+      position: relative;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(175, 196, 222, 0.65);
+      background: rgba(255, 255, 255, 0.62);
+      font-size: 14.5px;
+      font-weight: 650;
+      color: var(--ink-sec);
+      white-space: nowrap;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+    }
+    [data-theme="dark"] .routes-subtab {
+      background: rgba(13, 29, 49, 0.55);
+      border-color: rgba(56, 189, 248, 0.18);
+      color: var(--muted);
+    }
+    .routes-subtab:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.92);
+      border-color: #9BBBE8;
+    }
+    [data-theme="dark"] .routes-subtab:hover {
+      background: rgba(19, 45, 78, 0.85);
+      border-color: rgba(56, 189, 248, 0.38);
+      color: var(--ink);
+    }
+    .routes-subtab[aria-current="page"] {
+      color: var(--ink);
+      font-weight: 800;
+      background: linear-gradient(180deg, #FFFFFF 0%, #DCEBFE 100%);
+      border-color: #84B0EC;
+      box-shadow: 0 2px 7px rgba(0, 82, 204, 0.13);
+    }
+    [data-theme="dark"] .routes-subtab[aria-current="page"] {
+      background: linear-gradient(180deg, #1A3A63 0%, #132C4D 100%);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+    .routes-subtab[aria-current="page"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 12px -1px;
+      border-block-end: 2.5px solid var(--accent);
+      border-radius: 2px 2px 0 0;
+    }
+    .subtab-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: #E4ECF6;
+      border: 1px solid #C3D2E5;
+      color: var(--ink-sec);
+    }
+    [data-theme="dark"] .subtab-pill {
+      background: var(--surface-subtle);
+      border-color: var(--line-strong);
+    }
+    .subtab-pill.is-patrol {
+      background: #D9E9FE;
+      border: 1px solid #9AC0F2;
+      color: #0047B3;
+    }
+    [data-theme="dark"] .subtab-pill.is-patrol {
+      background: rgba(14, 165, 233, 0.2);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--accent);
+    }
+    .patrol-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #046C4E;
+      box-shadow: 0 0 0 3px rgba(4, 108, 78, 0.16);
+      flex-shrink: 0;
+    }
+    .patrol-dot.is-blue {
+      background-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.15);
+    }
+    [data-theme="dark"] .patrol-dot {
+      background-color: #34D399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.22);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .patrol-dot {
+        animation: patrolPulse 3.2s ease-in-out infinite;
+      }
+      @keyframes patrolPulse {
+        0%, 100% { box-shadow: 0 0 0 3px rgba(4, 108, 78, 0.16); }
+        50% { box-shadow: 0 0 0 4.5px rgba(4, 108, 78, 0.25); }
+      }
+    }
+    .subbar-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .subbar-code {
+      font-family: var(--font-mono);
+      font-weight: 750;
+      color: var(--accent);
+    }
+    @media (max-width: 960px) {
+      .subbar-meta { display: none; }
+    }
+    @media (max-width: 720px) {
+      .routes-subbar { padding: 3px; margin-bottom: 12px; }
+      .routes-subtabs { width: 100%; gap: 3px; }
+      .routes-subtab { flex: 1 1 auto; justify-content: center; font-size: 12.5px; gap: 4px; padding: 6px 5px; }
+      .subtab-pill { font-size: 10.5px; padding: 1.5px 5px; gap: 4px; letter-spacing: 0; }
+      .patrol-dot { width: 6px; height: 6px; }
+    }
+
+    /* 站点统一头部 */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .site-nav a {
+      position: relative;
+      padding: 8px 0;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .site-nav a:hover,
+    .site-nav a[aria-current="page"] { color: var(--ink); }
+    .site-nav a[aria-current="page"]::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 2px;
+      background: var(--accent);
+    }
+    .theme-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-sec);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* 主容器 */
+    .hub-shell {
+      flex: 1;
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    .hero-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .hero-title-group h1 {
+      margin: 4px 0 8px;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 3.5px 11px;
+      border-radius: 6px;
+      background: var(--surface-tint);
+      border: 1px solid #BDD2F2;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+    }
+    [data-theme="dark"] .hero-kicker {
+      border-color: rgba(56, 189, 248, 0.38);
+    }
+    .hero-desc {
+      margin: 0;
+      max-width: 63ch;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .hero-tools-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tool-jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-sec);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.5;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .tool-jump-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .tool-jump-pill.is-calib-pill {
+      background: var(--surface-tint);
+      border-color: var(--line-strong);
+      color: var(--accent);
+    }
+    .tool-jump-pill.is-calib-pill:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .calib-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--good);
+      flex-shrink: 0;
+    }
+
+    /* KPI 指标带 */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .kpi-val {
+      margin: 4px 0 2px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .kpi-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* 检索总控驾驶舱 */
+    .console-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .search-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(210px, 0.9fr) auto;
+      gap: 10px;
+      align-items: center;
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box input {
+      width: 100%;
+      height: 44px;
+      padding: 0 74px 0 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 14.5px;
+      font-weight: 500;
+    }
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      padding: 4px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .clear-btn:hover { color: var(--ink); border-color: var(--line-strong); }
+
+    .origin-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .origin-select-wrap label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .origin-select-wrap select {
+      flex: 1;
+      min-width: 0;
+      height: 44px;
+      padding: 0 32px 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-alt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%235B6B7F' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center;
+      -webkit-appearance: none;
+      appearance: none;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .btn-reset {
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-alt);
+      color: var(--ink-sec);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-reset:hover { border-color: var(--accent); color: var(--accent); }
+
+    .filter-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 7px 8px;
+      flex-wrap: wrap;
+      padding-left: 82px;
+      min-height: 31px;
+    }
+    .filter-title {
+      position: absolute;
+      left: 0;
+      top: 5px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-sec);
+      width: 76px;
+      white-space: nowrap;
+    }
+    @media (min-width: 721px) {
+      .console-card { display: flex; flex-direction: column; }
+      .mobile-console-bar {
+        order: 99;
+        margin-top: -36px !important;
+        justify-content: flex-end;
+        pointer-events: none;
+      }
+      .mobile-console-bar .btn-jump-results {
+        pointer-events: auto;
+      }
+    }
+    @media (max-width: 720px) {
+      .filter-group { padding-left: 0; }
+      .filter-title { position: static; width: auto; min-width: 74px; }
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--ink-sec);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .chip.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    [data-theme="dark"] .chip.is-active {
+      color: #061322;
+    }
+    .chip-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .metro-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-tint);
+      border: 1px solid var(--accent);
+      font-size: 13.5px;
+    }
+    .btn-subtle {
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--accent);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* 地图卡片 */
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+    .map-toolbar {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface-alt);
+    }
+    .map-views {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .map-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .speed-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .speed-control input[type="range"] {
+      width: 84px;
+      accent-color: var(--accent);
+    }
+    .map-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-sec);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .legend-swatch {
+      width: 16px;
+      height: 3px;
+      border-radius: 2px;
+    }
+
+    .map-canvas-wrap {
+      width: 100%;
+      background: var(--map-ocean);
+      position: relative;
+    }
+    #routeMap {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3600 / 1360;
+      --arc-flow-dur: 22s;
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+    }
+    #routeMap.is-dragging {
+      cursor: grabbing;
+    }
+    .map-zoom-float {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      z-index: 12;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 7px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-sm);
+    }
+    .zoom-btn {
+      min-width: 30px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .zoom-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .zoom-btn.is-text {
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .zoom-readout {
+      min-width: 44px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-sec);
+    }
+    #land-world {
+      fill: var(--map-land);
+      stroke: var(--map-border);
+      stroke-width: 0.7;
+    }
+    #land-borders {
+      fill: none;
+      stroke: var(--map-border);
+      stroke-width: 0.65;
+      opacity: 0.75;
+    }
+    #land-china {
+      fill: var(--map-china);
+      fill-opacity: 1;
+      stroke: var(--map-china-stroke);
+      stroke-width: 1.25;
+    }
+    #jd {
+      fill: none;
+      stroke: var(--map-jd);
+      stroke-width: 2.1;
+      stroke-linecap: round;
+    }
+    .geo-isl {
+      fill: var(--map-china-stroke);
+    }
+
+    .map-arc {
+      fill: none;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+    }
+    .map-arc.is-freighter {
+      stroke: var(--map-arc-f);
+      stroke-width: 1.9;
+      stroke-opacity: 0.86;
+      stroke-dasharray: 10 5;
+      animation: arcFlow var(--arc-flow-dur) linear infinite;
+    }
+    .map-arc.is-freighter.is-focused {
+      stroke-width: 2.5;
+      stroke-opacity: 0.96;
+    }
+    .map-arc.is-belly {
+      stroke: var(--map-arc-b);
+      stroke-width: 1.25;
+      stroke-opacity: 0.55;
+    }
+    .map-arc.is-hub-belly {
+      stroke: var(--map-arc-hub);
+      stroke-width: 1.15;
+      stroke-opacity: 0.45;
+      stroke-dasharray: 4 4;
+    }
+    #routeMap.flow-paused .map-arc {
+      animation-play-state: paused;
+    }
+    @keyframes arcFlow {
+      from { stroke-dashoffset: 180; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .map-pin { cursor: pointer; }
+    .map-pin circle {
+      fill: var(--map-arc-b);
+      stroke: var(--map-halo);
+    }
+    .map-pin.is-f circle {
+      fill: var(--map-arc-f);
+    }
+    .map-pin.is-hub circle {
+      stroke-width: 2.2;
+    }
+    .map-pin.is-tech circle {
+      fill: var(--map-ocean);
+      stroke: #D97706;
+      stroke-width: 2.0;
+    }
+    .map-leader {
+      stroke: var(--muted);
+      stroke-opacity: 0.65;
+    }
+    .map-label {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      fill: var(--map-label-fg);
+      paint-order: stroke;
+      stroke: var(--map-halo);
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+    .map-label.is-f {
+      fill: var(--map-label-f);
+    }
+    .map-foot-note {
+      padding: 8px 16px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      background: var(--surface-alt);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* 面板与结果表格 */
+    .panel-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+    .panel-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface-alt);
+    }
+    .panel-head h2 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.015em;
+    }
+    .panel-head-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .count-pill {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .route-table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .route-table th {
+      text-align: left;
+      padding: 11px 14px;
+      background: var(--surface-subtle);
+      color: var(--ink-sec);
+      font-size: 13px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .route-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .route-table tbody tr:hover {
+      background: var(--surface-alt);
+    }
+
+    .carrier-cell {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+    .carrier-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+    .carrier-code {
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .awb-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .carrier-name {
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .port-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .port-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .port-chip.is-dest {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .cell-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .via-line {
+      font-size: 13px;
+      color: var(--ink-sec);
+      margin-top: 3px;
+    }
+    .via-line.is-nonstop {
+      color: var(--good);
+      font-weight: 600;
+    }
+
+    .svc-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .svc-tag.is-f {
+      background: var(--freighter-bg);
+      color: var(--freighter);
+      border: 1px solid var(--freighter-line);
+    }
+    .svc-tag.is-wb {
+      background: var(--belly-bg);
+      color: var(--belly);
+      border: 1px solid var(--belly-line);
+    }
+    .svc-tag.is-nb {
+      background: var(--surface-subtle);
+      color: var(--muted);
+      border: 1px solid var(--line-strong);
+    }
+    .ac-list {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .fn-text {
+      max-width: 210px;
+      word-break: break-word;
+    }
+
+    .freq-main {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .freq-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .verify-pill, .peer-pill, .rfs-pill, .feed-pill {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .verify-pill.is-atd { background: var(--good-bg); color: var(--good); border: 1px solid var(--good-border); }
+    .verify-pill.is-plan { background: var(--surface-subtle); color: var(--muted); }
+    .verify-pill.is-caution { background: var(--caution-bg); color: var(--caution); border: 1px solid var(--caution-border); }
+    .peer-pill { background: var(--caution-bg); color: var(--caution); border: 1px solid var(--caution-border); }
+    .rfs-pill { background: var(--belly-bg); color: var(--belly); }
+    .feed-pill { background: var(--surface-subtle); color: var(--ink-sec); }
+
+    /* 同航司客货多轨并列样式 */
+    .subtrack-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .subtrack-block {
+      min-height: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .ac-inline {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-left: 4px;
+    }
+    .spoke-track-box {
+      padding: 6px 9px;
+      border-radius: 7px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+    }
+    .spoke-track-box.is-f-track {
+      background: var(--freighter-bg);
+      border-color: var(--freighter-line);
+    }
+    .spoke-track-top {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .spoke-track-ac {
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-sec);
+    }
+    .days-track-line {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 26px;
+    }
+    .days-prefix {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 4px;
+      border-radius: 4px;
+      background: var(--surface-subtle);
+      color: var(--ink-sec);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .transfer-tag.is-cofly {
+      color: var(--good);
+      font-weight: 600;
+    }
+
+    /* D1-D7 棋盘格（遵循 white-space:nowrap 与休眠对比度 >= 4.5:1） */
+    .days-row {
+      display: inline-flex;
+      gap: 3px;
+      white-space: nowrap;
+    }
+    .sq {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 24px;
+      padding: 0 3px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      background: var(--sq-off-bg);
+      color: var(--sq-off-fg);
+    }
+    .sq.on {
+      background: var(--sq-on-bg);
+      color: var(--sq-on-fg);
+    }
+    .sq.is-picked {
+      outline: 2px solid var(--freighter-line);
+      outline-offset: 1px;
+    }
+    .days-tbd-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--sq-off-bg);
+      color: var(--sq-off-fg);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .day-hop-pill {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 3px;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .day-hop-pill.is-tbd {
+      background: var(--caution-bg);
+      color: var(--caution);
+      border: 1px solid var(--caution-border);
+    }
+    .tbd-toggle-row td {
+      padding: 10px 14px !important;
+      background: var(--surface-alt);
+    }
+    .tbd-fold-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1px dashed var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-sec);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+    .tbd-fold-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .is-tbd-row {
+      opacity: 0.9;
+      background: var(--surface-alt);
+    }
+    .cco-d1-pill {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 3px;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background: var(--freighter-bg);
+      color: var(--freighter);
+      border: 1px solid var(--freighter-line);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .cco-mini-tag {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 0 4px;
+      border-radius: 3px;
+      background: var(--freighter-bg);
+      color: var(--freighter);
+      border: 1px solid var(--freighter-line);
+      font-style: normal;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .verified-filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-sec);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .verified-filter-pill:hover {
+      border-color: var(--good);
+      color: var(--good);
+    }
+    .verified-filter-pill.is-active {
+      background: var(--good-bg);
+      border-color: var(--good);
+      color: var(--good);
+    }
+    .verified-filter-pill input {
+      margin: 0;
+      accent-color: var(--good);
+      cursor: pointer;
+    }
+    .plan-check-wrap {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .plan-check {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .route-table tr.is-plan-picked {
+      background: var(--surface-tint);
+    }
+    .compare-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 85;
+      background: var(--surface);
+      border-top: 2px solid var(--accent);
+      box-shadow: 0 -6px 24px rgba(15, 28, 46, 0.16);
+      padding: 10px 20px;
+    }
+    .compare-dock-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .compare-dock-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 240px;
+    }
+    .compare-count-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .compare-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cmp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .cmp-pill button {
+      border: none;
+      background: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+      padding: 0 2px;
+      cursor: pointer;
+    }
+    .cmp-pill button:hover { color: var(--ink); }
+    .compare-dock-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-cmp-clear {
+      padding: 7px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-cmp-copy {
+      padding: 7px 13px;
+      border-radius: 7px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-cmp-copy:hover { background: var(--accent-hover); }
+    .btn-cmp-ask {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 13px;
+      border-radius: 7px;
+      border: 1px solid var(--good);
+      background: var(--good);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .mobile-console-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-adv-drawer {
+      display: none;
+    }
+    .btn-jump-results {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .btn-jump-results:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+    #directHeading,
+    #hubHeading {
+      scroll-margin-top: 96px;
+    }
+    .adv-filters-drawer {
+      display: block;
+    }
+    .action-links a.is-ask-link {
+      color: var(--good);
+      font-weight: 700;
+    }
+    .search-actions-pair {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-share-link {
+      padding: 0 14px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-share-link:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .feed-pool {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 300px;
+    }
+    .feed-tier-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .feed-tier-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--muted);
+    }
+    .feed-tier-label.is-md {
+      color: var(--good);
+    }
+    .feed-tier-label.is-sub {
+      color: var(--caution);
+    }
+    .feed-tier-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .feed-port-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+      color: var(--ink-sec);
+      font-size: 12.5px;
+      white-space: nowrap;
+      cursor: pointer;
+      text-align: left;
+    }
+    .feed-port-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .feed-port-pill.is-md-port {
+      background: var(--good-bg);
+      border-color: var(--good-border);
+      color: var(--ink);
+    }
+    .feed-port-pill.is-sub-port {
+      background: var(--surface-alt);
+      border-color: var(--line-strong);
+      color: var(--ink-sec);
+    }
+    .feed-cap-tag {
+      font-style: normal;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--caution);
+    }
+    .feed-more-btn {
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px dashed var(--line-strong);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .feed-more-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .ask-pick-btn {
+      padding: 0;
+      border: none;
+      background: none;
+      color: var(--good);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ask-pick-btn:hover {
+      text-decoration: underline;
+    }
+    .mob-sticky-cta {
+      display: none;
+    }
+    .via-ref-wrap {
+      padding: 10px 16px 14px;
+      background: var(--surface-alt);
+      border-top: 1px dashed var(--line-strong);
+    }
+    .via-ref-details {
+      border: 1px solid var(--caution-border);
+      border-radius: 8px;
+      background: var(--caution-bg);
+      padding: 8px 12px;
+      font-size: 13px;
+      color: var(--ink-sec);
+    }
+    .via-ref-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--caution);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .via-ref-details summary::-webkit-details-marker {
+      display: none;
+    }
+    .via-ref-list {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--caution-border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .via-ref-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 6px 9px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+    }
+    .modal-backdrop-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(15, 28, 46, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-dialog-card {
+      width: 100%;
+      max-width: 500px;
+      max-height: 84dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      box-shadow: 0 14px 38px rgba(15, 28, 46, 0.24);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-head h3 {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .modal-close-btn {
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--muted);
+      border-radius: 6px;
+      width: 28px;
+      height: 28px;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .modal-close-btn:hover {
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+    .picker-tier-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-sec);
+      margin-bottom: 6px;
+    }
+    .picker-tier-title.is-md { color: var(--good); }
+    .picker-tier-title.is-sub { color: var(--caution); }
+    .picker-port-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+      gap: 7px;
+    }
+    .picker-port-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .picker-port-link:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .picker-port-link.is-md {
+      border-color: var(--good-border);
+      background: var(--good-bg);
+    }
+    .picker-port-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: block;
+    }
+    .picker-port-cta {
+      color: var(--good);
+      font-weight: 700;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+    .picker-undecided-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px dashed var(--line-strong);
+      background: var(--surface-alt);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .picker-undecided-link:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .manual-copy-ta {
+      width: 100%;
+      min-height: 110px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.45;
+      resize: vertical;
+    }
+    .spoke-freq-line {
+      margin-top: 5px;
+      font-size: 13px;
+    }
+    .e2e-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .e2e-badge.badge-good { background: var(--good-bg); color: var(--good); border: 1px solid var(--good-border); }
+    .e2e-badge.badge-caution { background: var(--caution-bg); color: var(--caution); border: 1px solid var(--caution-border); }
+    .e2e-badge.badge-info { background: var(--belly-bg); color: var(--belly); border: 1px solid var(--belly-line); }
+    .e2e-badge.badge-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+    .transfer-tag {
+      margin-top: 5px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .transfer-tag.is-truck {
+      color: var(--caution);
+      font-weight: 600;
+    }
+
+    .note-text {
+      font-size: 13px;
+      color: var(--ink-sec);
+      max-width: 260px;
+      margin-bottom: 5px;
+    }
+    .note-text.is-alert { color: var(--caution); font-weight: 600; }
+    .cz-cal-link {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 6px;
+      padding: 4px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--line-strong);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      max-width: 268px;
+      text-decoration: none;
+    }
+    .cz-cal-link .cz-cal-txt {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0 4px;
+    }
+    .cz-cal-link .nw {
+      white-space: nowrap;
+    }
+    .cz-cal-link:hover {
+      border-color: var(--accent);
+      text-decoration: underline;
+    }
+    .cz-cal-link.has-change {
+      background: var(--caution-bg);
+      border-color: var(--caution-border);
+      color: var(--caution);
+    }
+    .cz-cal-dot {
+      width: 6px;
+      height: 6px;
+      margin-top: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+    .carrier-cal-strip .cz-cal-dot {
+      margin-top: 0;
+    }
+    .cz-monthly-notice {
+      margin: 0 20px 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-tint);
+      color: var(--ink);
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      flex-wrap: wrap;
+    }
+    .cz-monthly-notice[hidden] { display: none; }
+    .cz-monthly-notice a {
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .cz-monthly-notice a:hover { text-decoration: underline; }
+    .carrier-cal-strip {
+      margin: 0 0 10px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--line-strong);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .action-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .action-links a {
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .action-links a:hover { text-decoration: underline; }
+    .action-links .action-fb-btn {
+      border: none;
+      background: none;
+      padding: 0;
+      font: inherit;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .action-links .action-fb-btn:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .empty-cell, .empty-box {
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .more-wrap {
+      padding: 12px 16px;
+      text-align: center;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-more {
+      padding: 7px 16px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-more:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .btn-more.is-all {
+      background: var(--surface-subtle);
+      color: var(--ink-sec);
+    }
+    .btn-more.is-all:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* 中国口岸运力画像卡片 */
+    .gw-grid {
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .gw-card {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .gw-card:hover { border-color: var(--accent); }
+    .gw-card.is-locked {
+      border: 2px solid var(--accent);
+      background: var(--accent-soft);
+    }
+    .gw-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .gw-code {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .gw-belt {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .gw-metrics {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--ink-sec);
+    }
+    .gw-carriers {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* 航司专馆矩阵 */
+    .carrier-gallery {
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr));
+      gap: 14px;
+    }
+    .carrier-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+    .carrier-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .carrier-card-head {
+      flex-wrap: wrap;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .carrier-card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+    }
+    .carrier-awb-badge {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--surface-subtle);
+      color: var(--ink-sec);
+      white-space: nowrap;
+    }
+    .carrier-card-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .carrier-card-desc {
+      overflow-wrap: anywhere;
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      color: var(--ink-sec);
+      flex: 1;
+    }
+    .carrier-card-foot {
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .carrier-enter {
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* 页脚 */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      padding: 22px 24px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .search-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .header-inner {
+        min-height: auto;
+        padding: 8px 14px 6px;
+        gap: 6px;
+      }
+      .brand { font-size: 19px; }
+      .header-right {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .site-nav {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 10px !important;
+        font-size: 13px;
+        padding-bottom: 2px;
+        padding-right: 0;
+        -webkit-mask-image: linear-gradient(to right, #000 84%, transparent 100%);
+        mask-image: linear-gradient(to right, #000 84%, transparent 100%);
+      }
+      .site-nav.is-at-end {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      .site-nav::-webkit-scrollbar { display: none; }
+      .site-nav a { padding: 4px 0; }
+      .theme-btn {
+        position: absolute;
+        right: 14px;
+        top: 8px;
+        padding: 4px 9px;
+        font-size: 12px;
+      }
+      .hub-shell { padding-left: 12px; padding-right: 12px; padding-top: 12px; }
+      .hero-head { margin-bottom: 10px; gap: 8px; }
+      .hero-head h1 { font-size: 21px; }
+      .hero-desc { font-size: 12.5px; line-height: 1.45; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 10px; }
+      .kpi-card { padding: 9px 11px; }
+      .kpi-val { font-size: 18px; }
+      .console-card { padding: 12px; margin-bottom: 12px; }
+      .mobile-console-bar {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 10px;
+      }
+      .btn-adv-drawer {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 1 1 155px;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        padding: 8px 9px;
+        border-radius: 8px;
+        border: 1px solid var(--line-strong);
+        background: var(--surface-alt);
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: center;
+        white-space: nowrap;
+      }
+      .btn-adv-drawer.has-active {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      .btn-jump-results {
+        flex: 1 1 155px;
+        min-width: 0;
+        padding: 8px 9px;
+        border-radius: 8px;
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: #FFFFFF;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: center;
+        white-space: nowrap;
+      }
+      .verified-filter-pill {
+        white-space: normal;
+        line-height: 1.35;
+      }
+      .compare-dock-left {
+        min-width: 0;
+        width: 100%;
+      }
+      .cmp-pill {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .adv-filters-drawer {
+        display: none;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px dashed var(--line);
+      }
+      .adv-filters-drawer.is-open {
+        display: block;
+      }
+      #routeMap {
+        aspect-ratio: auto;
+        height: 230px;
+        touch-action: pan-y;
+      }
+      .map-zoom-float {
+        right: 8px;
+        bottom: 8px;
+        padding: 3px 5px;
+        gap: 3px;
+        border-radius: 7px;
+      }
+      .zoom-btn {
+        min-width: 25px;
+        height: 25px;
+        padding: 0 6px;
+        font-size: 13px;
+      }
+      .zoom-btn.is-text { font-size: 11.5px; }
+      .zoom-readout { min-width: 36px; font-size: 11.5px; }
+      .route-table th:first-child,
+      .route-table td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        background: var(--surface);
+        box-shadow: 2px 0 6px rgba(15, 23, 42, 0.09);
+        max-width: 198px;
+      }
+      .route-table td:first-child .carrier-name {
+        white-space: normal;
+        line-height: 1.3;
+        font-size: 12px;
+      }
+      .mob-sticky-cta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 5px;
+        margin-top: 7px;
+        padding-top: 6px;
+        border-top: 1px dashed var(--line);
+      }
+      .mob-od-tag {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--ink-sec);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 104px;
+      }
+      .mob-tool-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 3px 8px;
+        border-radius: 5px;
+        border: 1px solid var(--accent);
+        background: var(--surface-tint);
+        color: var(--accent) !important;
+        font-size: 11.5px;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+        text-decoration: none;
+        flex-shrink: 0;
+      }
+      .route-table thead th:first-child {
+        z-index: 4;
+        background: var(--surface-subtle);
+      }
+      .route-table tr.is-tbd-row td:first-child {
+        background: var(--surface-alt);
+      }
+      .route-table tr.is-plan-picked td:first-child {
+        background: var(--surface-tint);
+      }
+      .route-table tr.tbd-toggle-row td:first-child,
+      .route-table td.empty-cell {
+        position: static;
+        box-shadow: none;
+      }
+      .panel-head { padding: 12px 14px; }
+      .gw-grid, .carrier-gallery { padding: 12px; }
+      .search-actions-pair { width: 100%; }
+      .search-actions-pair > button { flex: 1; }
+      .compare-dock { padding: 8px 12px; }
+      .compare-dock-actions { width: 100%; }
+      .compare-dock-actions > * { flex: 1; text-align: center; justify-content: center; }
+    }
+
+    /* 我司签约链路行：完全沿用原版表格样式，仅分组条做轻量区分 */
+    .own-group-sep td { background: var(--surface-subtle); padding: 7px 12px; }
+    .own-group-sep-txt { font-size: 12.5px; font-weight: 700; color: var(--ink-sec); letter-spacing: .04em; }
+    .own-route-row.is-orphan > td { padding: 0; }
+    .own-orphan-head {
+      display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+      padding: 9px 12px; background: var(--surface-alt);
+      border-bottom: 1px solid var(--line);
+    }
+    .own-orphan-head strong { font-size: 13.5px; }
+    .own-orphan-dest {
+      font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700;
+      padding: 1px 8px; border-radius: 4px; font-size: 12.5px;
+      border: 1px solid var(--line-strong); background: var(--surface);
+    }
+    .own-orphan-meta { font-size: 12px; color: var(--muted); margin-left: auto; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">ZodGet</a>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="主导航" style="gap:20px;">
+          <a href="index.html">首页</a>
+          <a href="daily-news.html">每日新闻动态</a>
+          <a href="routes.html" aria-current="page">航线库</a>
+          <a href="bsa.html">BSA</a>
+          <a href="tools.html">学习工具</a>
+        </nav>
+        <button type="button" class="theme-btn" id="btnThemeToggle">深海夜航视图</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="hub-shell">
+    <div class="routes-subbar">
+      <nav class="routes-subtabs" aria-label="航线库与货机运力动态切换">
+        <a class="routes-subtab" href="routes.html" aria-current="page">
+          <span>全球航季航线库</span>
+          <span class="subtab-pill">46 航司</span>
+        </a>
+        <a class="routes-subtab" href="bsa.html">
+          <span>我司签约产品</span>
+          <span class="subtab-pill">HNL · AA / DL</span>
+        </a>
+        <a class="routes-subtab" href="freighter-weekly.html">
+          <span>货机运力动态</span>
+          <span class="subtab-pill is-patrol">
+            <span class="patrol-dot" aria-hidden="true"></span>
+            <span>W52 · 407/W</span>
+          </span>
+        </a>
+      </nav>
+      <div class="subbar-meta" aria-hidden="true">
+        <span class="subbar-code">SEASONAL HUB</span>
+        <span>·</span>
+        <span>2026 冬春航季客货全网</span>
+      </div>
+    </div>
+
+    <section class="hero-head" aria-label="引擎简介">
+      <div class="hero-title-group">
+        <div class="hero-kicker">
+          <span class="patrol-dot is-blue" aria-hidden="true"></span>
+          <span>GLOBAL ROUTES HUB · 2026 冬春航季航线库</span>
+        </div>
+        <h1>全球航司运力与航点检索引擎</h1>
+        <p class="hero-desc">输入任意三字 IATA 代码、起讫对（如 <code>PVG-FRA</code>）或国家与大区，同屏比选中国出港直飞通道与第六航权枢纽中转方案，自动关联同城多机场并核对全航程机型舱门匹配度。</p>
+        <p class="hero-desc is-own-note">本页为<b>公开班期口径</b>（各航司集团时刻表与实飞轨迹）。我司另有签约产品（<code>AA</code> / <code>DL</code> 自 <code>HNL</code> 出发经美西 / 美东 / 美中门户接续），<a href="bsa.html">另见「BSA」</a>，两套口径独立，请勿混用。</p>
+      </div>
+      <div class="hero-tools-bar">
+        <a class="tool-jump-pill" href="uld.html">ULD 舱门限重速查 ↗</a>
+        <a class="tool-jump-pill" href="winds.html">四季高空风载损 ↗</a>
+        <a class="tool-jump-pill" href="calculator.html">分泡与靠级计算器 ↗</a>
+        <button type="button" class="tool-jump-pill is-calib-pill" data-open-feedback data-fb-tab="board"><span class="calib-dot" aria-hidden="true"></span>校准看板 · 纠错反馈</button>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="实时筛选运力摘要">
+      <div class="kpi-card">
+        <div class="kpi-label">命中通达航点</div>
+        <div class="kpi-val" id="kpiDestCount">--</div>
+        <div class="kpi-sub" id="kpiDestSub">正在加载索引</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">中国直飞 / 第五航权通道</div>
+        <div class="kpi-val" id="kpiDirectCount">--</div>
+        <div class="kpi-sub" id="kpiDirectSub">--</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">第六航权一程中转通道</div>
+        <div class="kpi-val" id="kpiHubCount">--</div>
+        <div class="kpi-sub" id="kpiHubSub">--</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">执飞航司与主舱占比</div>
+        <div class="kpi-val" id="kpiCarrierCount">--</div>
+        <div class="kpi-sub" id="kpiCarrierSub">--</div>
+      </div>
+    </section>
+
+    <section class="console-card" aria-label="多维航线检索控制台">
+      <div class="search-row">
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="三字码 / 城市 / 航司 / O-D，如 深圳-FRA" autocomplete="off">
+          <button type="button" class="clear-btn" id="btnClearSearch">清空</button>
+        </div>
+        <div class="origin-select-wrap">
+          <label for="originPortSelect">锁定出港口岸</label>
+          <select id="originPortSelect"></select>
+        </div>
+        <div class="search-actions-pair">
+          <button type="button" class="btn-share-link" id="btnCopyShareLink" title="复制当前筛选条件对应的链接">复制筛选链接</button>
+          <button type="button" class="btn-reset js-reset-all">重置全部筛选</button>
+        </div>
+      </div>
+
+      <div class="filter-group" aria-label="高频航点快选">
+        <span class="filter-title">高频航点：</span>
+        <button type="button" class="chip" data-quick-dest="FRA">FRA</button>
+        <button type="button" class="chip" data-quick-dest="AMS">AMS</button>
+        <button type="button" class="chip" data-quick-dest="LGG">LGG</button>
+        <button type="button" class="chip" data-quick-dest="LHR">LHR / STN</button>
+        <button type="button" class="chip" data-quick-dest="ORD">ORD</button>
+        <button type="button" class="chip" data-quick-dest="LAX">LAX</button>
+        <button type="button" class="chip" data-quick-dest="JFK">JFK</button>
+        <button type="button" class="chip" data-quick-dest="MEX">MEX / NLU</button>
+        <button type="button" class="chip" data-quick-dest="GRU">GRU / VCP</button>
+        <button type="button" class="chip" data-quick-dest="DXB">DXB / DWC</button>
+        <button type="button" class="chip" data-quick-dest="IST">IST</button>
+        <button type="button" class="chip" data-quick-dest="SIN">SIN</button>
+      </div>
+
+      <div class="mobile-console-bar" aria-label="移动端高级筛选与结果直达">
+        <button type="button" class="btn-adv-drawer" id="btnToggleAdvFilters" aria-expanded="false" aria-controls="advFiltersDrawer">展开高级筛选（默认全网）</button>
+        <button type="button" class="btn-jump-results" id="btnJumpToResults">查看 -- 直飞 / -- 中转 ↓</button>
+      </div>
+
+      <div class="adv-filters-drawer" id="advFiltersDrawer">
+      <div class="filter-group" aria-label="中国出港货带筛选">
+        <span class="filter-title">出港货带：</span>
+        <button type="button" class="chip is-active" data-belt="ALL_CN">全部中国大陆+港澳</button>
+        <button type="button" class="chip" data-belt="PRD">珠三角</button>
+        <button type="button" class="chip" data-belt="YRD">长三角</button>
+        <button type="button" class="chip" data-belt="CENTRAL">华中</button>
+        <button type="button" class="chip" data-belt="WEST">西南及西北</button>
+        <button type="button" class="chip" data-belt="MINNAN">闽南及海南</button>
+        <button type="button" class="chip" data-belt="NORTH">华北及东北</button>
+        <button type="button" class="chip" data-belt="TW">台湾节点</button>
+      </div>
+
+      <div class="filter-group" aria-label="货型与舱门反向筛选">
+        <span class="filter-title">货型筛线：</span>
+        <button type="button" class="chip is-active" data-fit="ALL">全部舱位</button>
+        <button type="button" class="chip" data-fit="MAIN_DECK">仅看 Freighter（全段 main-deck &gt;163cm）</button>
+        <button type="button" class="chip" data-fit="HIGH_DECK">超高主舱（&gt;240–300cm · B777F/B747F/A330F）</button>
+        <button type="button" class="chip" data-fit="NOSE_DOOR">仅看 B747F 掀头鼻门（超长件）</button>
+        <button type="button" class="chip" data-fit="WIDE_ULD">宽体及以上（可装大板，剔除窄体散舱）</button>
+        <label class="verified-filter-pill" id="lblVerifiedOnly">
+          <input type="checkbox" id="chkVerifiedOnly">
+          <span>仅看有实飞记录（隐藏 0 实飞计划线）</span>
+        </label>
+      </div>
+
+      <div class="filter-group" aria-label="航司与班期筛选">
+        <span class="filter-title">执飞航司：</span>
+        <button type="button" class="chip is-active" id="btnAllCarriers">全部 46 家航司</button>
+                        <button type="button" class="chip is-active" data-carrier="AA"><span class="chip-dot" style="background:#0F4C81"></span>AA · 001</button>
+        <button type="button" class="chip is-active" data-carrier="2C"><span class="chip-dot" style="background:#0E7490"></span>2C · 003</button>
+        <button type="button" class="chip is-active" data-carrier="DL"><span class="chip-dot" style="background:#C8102E"></span>DL · 006</button>
+        <button type="button" class="chip is-active" data-carrier="LH"><span class="chip-dot" style="background:#1E3A8A"></span>LH · 020</button>
+        <button type="button" class="chip is-active" data-carrier="UC"><span class="chip-dot" style="background:#1353C6"></span>UC · 145/985/549/045</button>
+        <button type="button" class="chip is-active" data-carrier="IAG"><span class="chip-dot" style="background:#1353C6"></span>IAG · 125/075/053</button>
+        <button type="button" class="chip is-active" data-carrier="AFKLMP"><span class="chip-dot" style="background:#1D4ED8"></span>AF/KL/MP · 057/074</button>
+        <button type="button" class="chip is-active" data-carrier="SV"><span class="chip-dot" style="background:#006C35"></span>SV · 065</button>
+        <button type="button" class="chip is-active" data-carrier="ET"><span class="chip-dot" style="background:#0B6B3A"></span>ET · 071</button>
+        <button type="button" class="chip is-active" data-carrier="MS"><span class="chip-dot" style="background:#153E75"></span>MS · 077</button>
+        <button type="button" class="chip is-active" data-carrier="QF"><span class="chip-dot" style="background:#B91C1C"></span>QF · 081</button>
+        <button type="button" class="chip is-active" data-carrier="MU_CK"><span class="chip-dot" style="background:#0F766E"></span>MU/CK · 781/112</button>
+        <button type="button" class="chip is-active" data-carrier="JL"><span class="chip-dot" style="background:#991B1B"></span>JL · 131</button>
+        <button type="button" class="chip is-active" data-carrier="QR"><span class="chip-dot" style="background:#8A1538"></span>QR · 157</button>
+        <button type="button" class="chip is-active" data-carrier="CX"><span class="chip-dot" style="background:#006564"></span>CX · 160</button>
+        <button type="button" class="chip is-active" data-carrier="CV"><span class="chip-dot" style="background:#B91C1C"></span>CV · 172</button>
+        <button type="button" class="chip is-active" data-carrier="EK"><span class="chip-dot" style="background:#7E22CE"></span>EK · 176</button>
+        <button type="button" class="chip is-active" data-carrier="KE"><span class="chip-dot" style="background:#0369A1"></span>KE · 180</button>
+        <button type="button" class="chip is-active" data-carrier="NH_KZ"><span class="chip-dot" style="background:#00469B"></span>NH/KZ · 205/933</button>
+        <button type="button" class="chip is-active" data-carrier="KU"><span class="chip-dot" style="background:#0E7490"></span>KU · 229</button>
+        <button type="button" class="chip is-active" data-carrier="MH"><span class="chip-dot" style="background:#00338D"></span>MH · 232</button>
+        <button type="button" class="chip is-active" data-carrier="TK"><span class="chip-dot" style="background:#BE123C"></span>TK · 235</button>
+        <button type="button" class="chip is-active" data-carrier="K4"><span class="chip-dot" style="background:#C2410C"></span>K4 · 272</button>
+        <button type="button" class="chip is-active" data-carrier="CI"><span class="chip-dot" style="background:#1D4ED8"></span>CI · 297</button>
+        <button type="button" class="chip is-active" data-carrier="5Y"><span class="chip-dot" style="background:#0B3B8C"></span>5Y · 369</button>
+        <button type="button" class="chip is-active" data-carrier="5X"><span class="chip-dot" style="background:#92400E"></span>5X · 406</button>
+        <button type="button" class="chip is-active" data-carrier="A7"><span class="chip-dot" style="background:#0D9488"></span>A7 · 480</button>
+        <button type="button" class="chip is-active" data-carrier="C6"><span class="chip-dot" style="background:#0D9488"></span>C6 · 488</button>
+        <button type="button" class="chip is-active" data-carrier="7L"><span class="chip-dot" style="background:#B45309"></span>7L · 501</button>
+        <button type="button" class="chip is-active" data-carrier="CB"><span class="chip-dot" style="background:#0F766E"></span>CB · 550</button>
+        <button type="button" class="chip is-active" data-carrier="EY"><span class="chip-dot" style="background:#9A6B1E"></span>EY · 607</button>
+        <button type="button" class="chip is-active" data-carrier="SQ"><span class="chip-dot" style="background:#1D3B73"></span>SQ · 618</button>
+        <button type="button" class="chip is-active" data-carrier="JG"><span class="chip-dot" style="background:#E1251B"></span>JG · 619</button>
+        <button type="button" class="chip is-active" data-carrier="BR"><span class="chip-dot" style="background:#00663B"></span>BR · 695</button>
+        <button type="button" class="chip is-active" data-carrier="MF"><span class="chip-dot" style="background:#0077C8"></span>MF · 731</button>
+        <button type="button" class="chip is-active" data-carrier="CZ"><span class="chip-dot" style="background:#0284C7"></span>CZ · 784</button>
+        <button type="button" class="chip is-active" data-carrier="CF"><span class="chip-dot" style="background:#047857"></span>CF · 804</button>
+        <button type="button" class="chip is-active" data-carrier="YG"><span class="chip-dot" style="background:#6D28D9"></span>YG · 860</button>
+        <button type="button" class="chip is-active" data-carrier="M7"><span class="chip-dot" style="background:#047857"></span>M7 · 865</button>
+        <button type="button" class="chip is-active" data-carrier="HU_Y8"><span class="chip-dot" style="background:#B45309"></span>HU/Y8 · 880/871</button>
+        <button type="button" class="chip is-active" data-carrier="3U"><span class="chip-dot" style="background:#DC2626"></span>3U · 876</button>
+        <button type="button" class="chip is-active" data-carrier="O3"><span class="chip-dot" style="background:#EA580C"></span>O3 · 921</button>
+        <button type="button" class="chip is-active" data-carrier="D0"><span class="chip-dot" style="background:#CA8A04"></span>D0 · 936</button>
+        <button type="button" class="chip is-active" data-carrier="KJ"><span class="chip-dot" style="background:#0F4C81"></span>KJ · 994</button>
+        <button type="button" class="chip is-active" data-carrier="UX"><span class="chip-dot" style="background:#1D4ED8"></span>UX · 996</button>
+        <button type="button" class="chip is-active" data-carrier="CA"><span class="chip-dot" style="background:#0052CC"></span>CA · 999</button>
+      </div>
+
+      <div class="filter-group" aria-label="每周班期筛选">
+        <span class="filter-title">出港班期：</span>
+        <button type="button" class="chip is-active" data-day="0">全周</button>
+        <button type="button" class="chip" data-day="1">D1</button>
+        <button type="button" class="chip" data-day="2">D2</button>
+        <button type="button" class="chip" data-day="3">D3</button>
+        <button type="button" class="chip" data-day="4">D4</button>
+        <button type="button" class="chip" data-day="5">D5</button>
+        <button type="button" class="chip" data-day="6">D6</button>
+        <button type="button" class="chip" data-day="7">D7</button>
+        <span class="cell-sub" style="margin-left:4px">（支持多日并选，如 D3+D4）</span>
+      </div>
+      </div>
+
+      <div class="metro-banner" id="metroBanner" hidden></div>
+    </section>
+
+    <section class="map-card" aria-label="全球真实航线网络态势图">
+      <div class="map-toolbar">
+        <div class="map-views" role="tablist" aria-label="区域地理视口切换">
+          <button type="button" class="chip is-active" data-view="GLOBAL">全球全景</button>
+          <button type="button" class="chip" data-view="EURASIA">西向欧亚及中东非</button>
+          <button type="button" class="chip" data-view="TRANSPAC">东向跨太平洋美洲</button>
+          <button type="button" class="chip" data-view="APAC_CHN">大中华及亚太</button>
+          <button type="button" class="chip js-reset-all">重置视图</button>
+        </div>
+        <div class="map-controls-right">
+          <div class="map-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--map-arc-f)"></span>Freighter (main-deck)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--map-arc-b)"></span>直飞 widebody belly</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--map-arc-hub)"></span>枢纽中转 belly</span>
+          </div>
+          <label class="speed-control">
+            <span>流速</span>
+            <input type="range" id="flowSpeedRange" min="0" max="100" value="30">
+            <span id="flowSpeedVal">30%</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="map-canvas-wrap">
+        <svg id="routeMap" viewBox="0 0 3600 1360" role="img" aria-label="全球真实矢量海岸线与航空货运航线网络地图">
+          <g id="baseGeo">
+            <path id="land-world" d=""/>
+            <path id="land-borders" d=""/>
+            <path id="land-china" d=""/>
+            <path id="jd" d=""/>
+            <g id="china-islands"></g>
+          </g>
+          <g id="mapArcs"></g>
+          <g id="mapPins"></g>
+          <g id="mapLabels"></g>
+        </svg>
+        <div class="map-zoom-float" aria-label="地图缩放控制">
+          <button type="button" class="zoom-btn" id="btnZoomOut" title="缩小地图" aria-label="缩小地图">−</button>
+          <span class="zoom-readout" id="zoomReadout">1.0×</span>
+          <button type="button" class="zoom-btn" id="btnZoomIn" title="放大地图" aria-label="放大地图">＋</button>
+          <button type="button" class="zoom-btn is-text" id="btnZoomHome" title="恢复当前视口初始倍率">复位</button>
+        </div>
+      </div>
+
+      <div class="map-foot-note">
+        <span>支持滚轮定点缩放、按住拖拽平移、双击局部放大及右下 ＋/− 控制；点击圆点或三字码胶囊可锁定口岸与目的站。</span>
+        <span>口径说明：TK 为官方宽体时刻表（不含窄体客机与欧洲 RFS）；UX (996) 全机队 62 架纯客机（0 架 Freighter；29×B787 宽体 + 33×B737 窄体，旧 A330 全清退）且大中华自营 0/W，以 MAD (WFS) 单枢纽辐射 56 站（26 座美洲/JNB/TLV 远程点全系纯 B787 宽体，含 12/18 新开 SAL/BAQ，下舱 PMC 按 11.5 CBM 算且南锥体满客净载约 8–13t，HAV 因 EASA CZIB-2026-10 连停预警且回程停 PUJ 补油；西欧仅 AMS 特定 6/W 与境内 BCN 14/W 派 B787 宽体桥，AD8755 VCP 归 577 湿租及 CDG/LHR/MEX/NLU 0/W 已隔离）；QF (081) 涵盖本线 49 架活跃国际宽体客腹、51 架越洋窄体子机队及 EFA/专职湿租 13 架 Freighter（2×Atlas 专职湿租原厂鼻门 B747-400F N409MC/N492MC 飞 CKG→ORD 1/W 与 PVG→JFK 2/W 第五航权美线［周六虚挂 QF7557 0 实飞已剔除］+ 2×EFA 自营 A330-202P2F VH-EBE/VH-EBF 飞 PVG/HKG→SYD［侧门净高 256.5cm 仅接 Q6 ≤244cm，禁装 Q7 超高板］+ ZK-TLL B737-400SF 88×125in 窄板跨塔斯曼，已剥离 JQ/3K/GK 与退役 BAe 146QT 废槽 QF74xx）；CF (804) 自有 B- 在册 36 架纯侧货门 Freighter（2×B777F 宽体 B-221X/B-221Y + 5×B757-200PCF + 18×B737-800BCF + 11×B737-300/400SF，0 客腹；外航 5Y 邮政涂装机 N438GT 已隔离），大陆 11 口岸直飞 LUX/LGG、RGN 与日韩菲及 TPE 共 16 线（申报槽位 56/W［YIW 周二夜航单机并发上限 55/W］· 12/18–24 完飞 48/W，注意 FOC 菲线抢飞与 CAN→BKK CF281 休航槽客运软件滚延误防坑，EMS 邮件享基础运力优先，外部普货保舱须凭协议）；YG (860) 全系 12 架纯侧货门 Freighter（国际活跃 2×B767-300BDSF 限高 ≤244cm + 5×B757-200PCF 限装 88×125 PAG 窄板禁横推 PMC，0 客腹），大陆 KMG/WNZ/JNH 三口岸直飞南亚与韩菲 8 线（排 30/W · W52 完飞 29/W，早 08:00 班须 D-1 晚锁 CCO，JNH→BUD 当周暂停、HGH 历史国际空槽 0/W）；KU (229) 全机队 33 架纯客机腹舱（0 货机），大中华仅 CAN→KWI 3/W B777-300ER（04:40 起飞须 D-1 晚锁 CCO，02/08–02/24 短暂换 A330-800neo），下午班同日顺接 JED/CAI 宽体，欧洲 9 宽体站全线早班起飞必在 KWI 隔夜 19–47h，FRA/MUC 全系单通道窄体散舱；5X (UPS·406) 覆盖现役 272/283 架本牌 Freighter（30×B747-8F + 11×原生鼻门 B747-400F + 2×无鼻门 B747-400BCF[N578UP/N579UP] + B763/A306/B752，MD-11F 已退役），大中华 5 宽体口岸（+CAN* 保税 RFS）东向入 SDF/ONT、西向当周经 BLR/DEL 进 CGN（DWC 0/W）衔接欧陆自营 + Maersk DJ/MUK 夜航及 31* 官方 RFS，旺季 406 普货必锁 Priority/Reserved 并排除无鼻门尾号；AFKLMP (AF·057 / KL·074 / MP·074) 统合在飞 5 架自营 Freighter（AF 2×B777F + MP 在飞 3×B747-400ERF 鼻门，PH-MPS BCF 自 10/26 停场零冗余）与 CDG/AMS 189 架宽体（跨枢纽大板 100% 走 398km 保税 RFS 重卡，AF 已撤清 ORY 并入 CDG，AF RUH 延停至 2027-02-28、KL 客班 DXB/RUH/DMM 0/W）；K4 (272) 全宽体 Freighter 37 架机队（16×B747-400F/ERF 鼻门 + 6×BCF 无鼻门 + 8×B777F + 7×B777-300ERSF），大中华 7 活跃口岸直飞北美/墨并经 MIA 衔接 BOG/VCP/SCL，区分本牌商业线索与 DHL CVG / UPS SDF 快递包机层，单票必核控舱方与尾号鼻门；AA (001) 全机队 0 架货机且大中华仅 PVG→DFW 自营宽体（直转 GIG 1/23 抵港遇连停达 168h50m 须改经 MIA，全球 RFS 双节 W52/W53 核减至 1,706/1,881）；IAG (BA·125 / IB·075 / EI·053) 全机队 0 架自营货机，MAD→JFK/SDQ/SJU 宽窄混飞必锁机型且 IB DOH→MAD 及 BA RUH/JED/AUH 12月停航已剔除；LH (020) 旗下 B747-8i / B747-400 均为纯客机腹舱无鼻门（限高 ~160cm），AeroLogic (3S) 参考层仅在专馆独立列示；ET (071) 全机队 0 架 B747F 无鼻门，ADD 二程往非/中东/南亚高频换 B737 窄体；MS (077) 全机队 6 架 Freighter 均为侧货门无鼻门（5×A330-200P2F + 1×B737-800SF），埃及强制执行 ACI/ACID 预报关，CAI→OST (MS526) 与 FRA/AMS 同号宽窄混飞必锁机型；NH/KZ 区分欧美干线 205/933 互挂与亚洲区内纯 933 主单（HND→IST 全货邮停收已剔除）；JL (131) 自营 3 架 B767-300F 均为侧货门无鼻门（限高 ≤244cm），头程货机全落 NRT 而旗舰 A350-1000 集中 HND，NRT→ORD 6/W 由 K4 代码共享执飞，HND↔DOH 停航及 ZIPAIR(745)/JTA(353) 异牌照已排除；5Y 官网仅公开 MIA 南美定期表，亚太与欧线多涉包机/CMI 须单核当班控舱方；CI / BR 仅列自营及集团执飞航班（不含地面 RFS）。</span>
+      </div>
+    </section>
+
+    <section class="panel-section" aria-labelledby="directHeading">
+      <div class="panel-head">
+        <div>
+          <h2 id="directHeading">一、中国出港直飞 / 第五航权串飞通道</h2>
+          <p class="panel-head-sub">涵盖 CA、MU/CK、CZ、HU/Y8、3U、O3、MF、JG、YG、CF、CX（HKG 超级母港直发）、CV、LH、AFKLMP（AF/KL/MP）、IAG（BA/IB/EI）、AA、ET、MS、KU、5Y、K4、5X（UPS）、A7、2C、CB、C6、M7、QF、D0 跨境直飞航线、QF（CKG→ORD / PVG→JFK）/ LH（PVG→LAX）/ CX / CV / 5Y / K4 / 5X / A7 / 2C / SQ / KE 跨太平洋直达北美与拉美 Freighter，以及直达海外及港澳台枢纽本地（HKG / SYD / MEL / SDF / CGN / CRK / CDG / AMS / BRU / DFW / MIA / LHR / MAD / DUB / FRA / MUC / LUX / MXP / GYD / TAS / IST / DWC / DXB / DOH / AUH / KWI / RUH / JED / DMM / CAI / ADD / LGG / SIN / ICN / NRT / HND / KIX / NGO / TPE / LEJ / EMA）的头程运力。</p>
+        </div>
+        <span class="count-pill" id="directResultCount">0 条通道</span>
+      </div>
+      <div class="cz-monthly-notice" id="czMonthlyNotice" hidden></div>
+      <div class="table-scroll">
+        <table class="route-table">
+          <thead>
+            <tr>
+              <th>对比 / 执飞航司</th>
+              <th>出港口岸</th>
+              <th>目的站与走廊</th>
+              <th>舱位属性与机型</th>
+              <th>周频与口径</th>
+              <th>班期排班（D1–D7）</th>
+              <th>实操要点与联动</th>
+            </tr>
+          </thead>
+          <tbody id="directTableBody"></tbody>
+        </table>
+      </div>
+      <div class="more-wrap" id="directMoreWrap" hidden>
+        <button type="button" class="btn-more" id="btnDirectMore">再展开 150 组</button>
+        <button type="button" class="btn-more is-all" id="btnDirectAll">一次性展开全部</button>
+      </div>
+      <div class="via-ref-wrap" id="viaRefWrap" hidden></div>
+    </section>
+
+    <section class="panel-section" aria-labelledby="hubHeading">
+      <div class="panel-head">
+        <div>
+          <h2 id="hubHeading">二、第六航权超级枢纽与外航 SPA 门户中转通道（头二程机型匹配）</h2>
+          <p class="panel-head-sub">自动将所选中国货带头程与核心中转枢纽及外航 SPA 联运门户（HKG / SDF·CGN·CRK / CDG·AMS·BRU / DFW·MIA·LAX·JFK / LHR·LGW·MAD·BCN·DUB / FRA·MUC / LUX·MXP·FCO / GYD / TAS / IST / DWC·DXB / DOH / AUH / KWI / RUH·JED·DMM / CAI / ADD·LGG·JNB / SIN / SYD·MEL·AKL / ICN / NRT·HND·KIX·NGO / TPE / LEJ·EMA）二程航段配对，标出头二程机型限高差异、异航司 SPA 换单或跨场卡车接驳要求。</p>
+        </div>
+        <span class="count-pill" id="hubResultCount">0 组中转通道</span>
+      </div>
+      <div class="table-scroll">
+        <table class="route-table">
+          <thead>
+            <tr>
+              <th>对比 / 中转航司与枢纽</th>
+              <th>可用中国喂给口岸池</th>
+              <th>枢纽二程运力与机型</th>
+              <th>全航程机型与舱门匹配</th>
+              <th>二程班期（D1–D7）</th>
+              <th>实操要点与专馆</th>
+            </tr>
+          </thead>
+          <tbody id="hubTableBody"></tbody>
+        </table>
+      </div>
+      <div class="more-wrap" id="hubMoreWrap" hidden>
+        <button type="button" class="btn-more" id="btnHubMore">再展开 150 组</button>
+        <button type="button" class="btn-more is-all" id="btnHubAll">一次性展开全部</button>
+      </div>
+    </section>
+
+    <section class="panel-section" aria-labelledby="gwHeading">
+      <div class="panel-head">
+        <div>
+          <h2 id="gwHeading">三、中国出港口岸运力底盘速览</h2>
+          <p class="panel-head-sub">按当前检索条件汇总各口岸已收录航司阵容与主舱/腹舱班频密度，点击任一口岸卡片即可锁定为唯一起飞港（再次点击解除锁定）。</p>
+        </div>
+      </div>
+      <div class="gw-grid" id="gatewayGrid"></div>
+    </section>
+
+    <section class="panel-section" aria-labelledby="galleryHeading">
+      <div class="panel-head">
+        <div>
+          <h2 id="galleryHeading">四、航司深度时刻表画报专馆</h2>
+          <p class="panel-head-sub">需要下钻单家航司的完整机队配载图鉴、分周波动、第五航权串飞链及口岸排班细表时，直接进入对应航司独立深度画报。</p>
+        </div>
+        <span class="count-pill">航司独立专馆</span>
+      </div>
+      <div class="carrier-gallery" id="carrierGallery"></div>
+    </section>
+  </main>
+
+  <div class="compare-dock" id="compareDock" hidden role="region" aria-label="多航司排舱对比操作栏">
+    <div class="compare-dock-inner">
+      <div class="compare-dock-left">
+        <span class="compare-count-badge" id="compareCountBadge">已选 0 条</span>
+        <div class="compare-pills" id="comparePills"></div>
+      </div>
+      <div class="compare-dock-actions">
+        <button type="button" class="btn-cmp-clear" id="btnClearCompare">清空勾选</button>
+        <button type="button" class="btn-cmp-copy" id="btnCopyWechatCompare">一键复制微信排舱对比文本</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop-layer" id="manualCopyLayer" hidden role="dialog" aria-modal="true" aria-labelledby="manualCopyTitle">
+    <div class="modal-dialog-card">
+      <div class="modal-head">
+        <h3 id="manualCopyTitle">当前环境剪贴板写入受限，请手动复制</h3>
+        <button type="button" class="modal-close-btn" id="btnCloseManualCopy" aria-label="关闭手动复制框">×</button>
+      </div>
+      <textarea class="manual-copy-ta" id="manualCopyTextarea" readonly aria-label="待复制文本"></textarea>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>免责声明：本引擎数据整理自各航司公开时刻表与航班实飞轨迹，仅供国际空运航线研究参考；示意及统计数字以航司当日舱位、机型与截单确认为准。 © 2026 航空货运实务</span>
+      <div class="footer-links">
+        <a href="index.html">返回首页</a>
+        <a href="daily-news.html">空运每日动态</a>
+        <a href="track.html">主单起飞通知</a>
+        <a href="tools.html">学习工具箱</a>
+        <a href="uld.html">ULD 舱门看板</a>
+        <a href="winds.html">四季风向看板</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="world-map-geo.js?v=20261216-4"></script>
+  <script src="routes-data.js?v=20261230-1"></script>
+  <script src="cz-monthly-plan.js?v=20261230-1"></script>
+  <script src="routes-app.js?v=20261230-1"></script>
+</body>
+</html>
