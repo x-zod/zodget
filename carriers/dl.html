@@ -433,6 +433,29 @@ tbody tr:hover{background:#F8FBFD}
     -webkit-overflow-scrolling: touch;
   }
 
+
+/* DL 全球宽体 O-D 目录 */
+.monoCell{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dl-od-table{font-size:13px}
+.dl-od-table th{position:sticky;top:0;background:#14202E;z-index:1}
+.dl-od-table td{padding:6px 10px;border-bottom:1px solid rgba(54,80,105,.35)}
+.dl-od-table tr.is-dom td{color:#9FB6CC}
+.dl-od-table tr:hover td{background:rgba(201,16,46,.10)}
+.dl-od-table code{font-weight:700}
+
+.dl-od-fold{margin-top:10px}
+.dl-od-fold>summary{cursor:pointer;list-style:none;padding:9px 14px;border:1px solid rgba(20,32,46,.18);
+  border-radius:8px;background:rgba(255,255,255,.78);color:#13283D;font-size:13.5px;font-weight:700;user-select:none}
+.dl-od-fold>summary::-webkit-details-marker{display:none}
+.dl-od-fold>summary::before{content:"\25B8 ";color:#0B5FA5}
+.dl-od-fold[open]>summary::before{content:"\25BE "}
+.dl-od-fold[open]>summary{margin-bottom:10px;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.dl-od-fold .tscroll{max-height:620px;overflow-y:auto}
+
+/* 浅底板块里的 metric 需要深色文字（原样式为深底 hero 设计） */
+.opb-section .metric{border-color:rgba(20,32,46,.14);background:rgba(255,255,255,.62)}
+.opb-section .metric strong{color:#13283D}
+.opb-section .metric small{color:#4D6273}
 </style>
 </head>
 <body>
@@ -481,15 +504,320 @@ tbody tr:hover{background:#F8FBFD}
         我司与 DL（主单 006）签约的檀香山出发产品计划：以 HNL 为起运门户，经美东（ATL / JFK / DTW / MSP）、
         美西（LAX / SLC / SEA）门户接续至北美内陆与中南美。页面按门户逐条列出头程班期、二程直飞航段与宽窄体、
         周班期、接续站及具体航班号，并标注节日停飞与「不去」清单。
+        <br>上方同时给出 <b>全球宽体网络口径</b>：基于 deltacargo.com 官方 2027 年 1 月 International / Domestic
+        两份月度时刻表 PDF 逐行解析，与下方签约口径<b>相互独立</b>。
       </p>
       <div class="four">
-        <div class="metric"><strong>7 个接续门户</strong><small>ATL / DTW / JFK / LAX / MSP / SLC / SEA，均自 HNL 始发。</small></div>
-        <div class="metric"><strong>72 条二程直飞航段</strong><small>覆盖北美内陆 21 站与中南美 24 站，宽窄体分列。</small></div>
-        <div class="metric"><strong>118 个接续站航班</strong><small>各门户卡转点均带具体航班号，便于直接询舱与排舱。</small></div>
-        <div class="metric"><strong>8 个站点不去</strong><small>ABQ / ANC / BGI / MTY / BZE / KIN / MOB / NAS（产品计划明列）。</small></div>
+        <div class="metric"><strong>372 条宽体班表</strong><small>官方 2027-01 时刻表 PDF 逐行解析，去重航班航段 370 个、262 对 O-D。</small></div>
+        <div class="metric"><strong>8,285 个计划航段</strong><small>国际 5,770 · 国内 2,515；欧非 35.9% / 北美 33.9% / 亚太 17.0% / 拉美 13.2%。</small></div>
+        <div class="metric"><strong>63 个覆盖航点</strong><small>零自有 Freighter，全为 A350 / A330 / B767 客机腹舱运力。</small></div>
+        <div class="metric"><strong>7 个接续门户</strong><small>ATL / DTW / JFK / LAX / MSP / SLC / SEA，86 条 HNL 出发签约链路。</small></div>
       </div>
     </div>
   </section>
+
+  <div class="wrap">
+    <section id="wb" class="opb-section">
+      <div class="opb-head">
+        <h2>全球宽体网络 · 2027 年 1 月官方时刻表口径</h2>
+        <p>基于 <b>deltacargo.com</b> 官方 <b>January2027 International / Domestic Flight Schedule</b> 两份月度时刻表 PDF
+        逐行解析：每条班表含机型（A350 / A330 / B767）、航班号、DOW 周频次与生效起止日，
+        按周频次 × 生效周数折算计划航段。<b>此为公开班期口径</b>，与下方我司签约口径独立——
+        公开班期未列出的航线我司仍可能有签约运力。</p>
+      </div>
+
+      <div class="four">
+        <div class="metric"><strong>372 条宽体班表</strong><small>国际 253 · 国内 119；去重航班航段 370 个。</small></div>
+        <div class="metric"><strong>262 对 O-D</strong><small>覆盖 63 个航点，含 HKG / PVG / HND / ICN / TPE / LAX / ATL / JFK / GRU / EZE。</small></div>
+        <div class="metric"><strong>8285 个计划航段</strong><small>国际 5770 · 国内 2515；总每周 2,343 班次。</small></div>
+        <div class="metric"><strong>中国出港零直飞</strong><small>DL 宽体无中国始飞航段，中国货物须经 LAX / SEA / ATL / DTW 门户中转。</small></div>
+      </div>
+
+      <div class="opb-hub-title" style="margin-top:18px">机型构成（按计划航段）</div>
+      <div class="four">
+        <div class="metric"><strong>A350 · 1,526 段</strong><small>跨太主力：HND / ICN / PVG / HKG / TPE 与南美长线。</small></div>
+        <div class="metric"><strong>A330 · 3,738 段</strong><small>欧美主干主力机型，ATL 双向密度最高。</small></div>
+        <div class="metric"><strong>B767 · 3,021 段</strong><small>美国国内与拉美短中程，含 HNL↔HND 每日班。</small></div>
+        <div class="metric"><strong>0 架自有货机</strong><small>DL 宽体全部为客机腹舱，运力随客班调整。</small></div>
+      </div>
+
+      <div class="opb-hub-title" style="margin-top:18px">完整宽体 O-D 目录（按始发站排序，含每周班次与航班号）</div>
+      <details class="dl-od-fold">
+        <summary>展开 / 收起完整 O-D 目录（262 对）</summary>
+      <div class="tscroll">
+        <table class="dl-od-table">
+          <thead><tr><th>O-D</th><th>机型</th><th>班次/周</th><th>航班号（节选）</th></tr></thead>
+          <tbody>
+          <tr class="dl-od-row"><td><code>ACC-ATL</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0179</td></tr>
+          <tr class="dl-od-row"><td><code>ACC-JFK</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0157</td></tr>
+          <tr class="dl-od-row"><td><code>AKL-LAX</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0064</td></tr>
+          <tr class="dl-od-row"><td><code>AMS-ATL</code></td><td>A330</td><td class="monoCell">14.0</td><td class="monoCell">DL0073 / DL0075</td></tr>
+          <tr class="dl-od-row"><td><code>AMS-BOS</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0257</td></tr>
+          <tr class="dl-od-row"><td><code>AMS-DTW</code></td><td>A330</td><td class="monoCell">17.0</td><td class="monoCell">DL0133 / DL0135 / DL0137</td></tr>
+          <tr class="dl-od-row"><td><code>AMS-JFK</code></td><td>A330</td><td class="monoCell">14.0</td><td class="monoCell">DL0047 / DL0049</td></tr>
+          <tr class="dl-od-row"><td><code>AMS-LAS</code></td><td>A330</td><td class="monoCell">14.0</td><td class="monoCell">DL0143 / DL0163</td></tr>
+          <tr class="dl-od-row"><td><code>AMS-MCO</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0091</td></tr>
+          <tr class="dl-od-row"><td><code>AMS-MSP</code></td><td>A330</td><td class="monoCell">14.0</td><td class="monoCell">DL0161 / DL0163</td></tr>
+          <tr class="dl-od-row"><td><code>AMS-SEA</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0143</td></tr>
+          <tr class="dl-od-row"><td><code>AMS-SLC</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0057</td></tr>
+          <tr class="dl-od-row"><td><code>AMS-TPA</code></td><td>A330</td><td class="monoCell">4.0</td><td class="monoCell">DL0237</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>ANC-ATL</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0416</td></tr>
+          <tr class="dl-od-row"><td><code>ATH-JFK</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0203</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-ACC</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0178</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-AMS</code></td><td>A330</td><td class="monoCell">14.0</td><td class="monoCell">DL0072 / DL0074</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>ATL-ANC</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0416</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-BCN</code></td><td>A330/B767</td><td class="monoCell">12.0</td><td class="monoCell">DL0194 / DL0270</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-BOG</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0981</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-BRU</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0140</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-CDG</code></td><td>A330/B767</td><td class="monoCell">14.0</td><td class="monoCell">DL0082 / DL0084</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-CPT</code></td><td>A350</td><td class="monoCell">5.0</td><td class="monoCell">DL0210</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-DUB</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0176</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-EZE</code></td><td>A330</td><td class="monoCell">14.0</td><td class="monoCell">DL0101 / DL0279</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-FCO</code></td><td>A330</td><td class="monoCell">13.0</td><td class="monoCell">DL0066 / DL0214</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-FRA</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0014</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-GIG</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0061</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-GRU</code></td><td>A330</td><td class="monoCell">14.0</td><td class="monoCell">DL0105 / DL0269</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-HND</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0295</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>ATL-HNL</code></td><td>A330</td><td class="monoCell">12.0</td><td class="monoCell">DL0438 / DL0837</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-ICN</code></td><td>A350</td><td class="monoCell">14.0</td><td class="monoCell">DL0027 / DL0189</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-JNB</code></td><td>A350</td><td class="monoCell">5.0</td><td class="monoCell">DL0200</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>ATL-LAS</code></td><td>A330/B767</td><td class="monoCell">21.0</td><td class="monoCell">DL0466 / DL0711 / DL0748</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>ATL-LAX</code></td><td>A330/A350</td><td class="monoCell">23.0</td><td class="monoCell">DL0326 / DL0500 / DL0763 / DL0898</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-LHR</code></td><td>A330/B767</td><td class="monoCell">21.0</td><td class="monoCell">DL0030 / DL0032 / DL0036</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-LIM</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0151</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-LOS</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0054</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-MAD</code></td><td>B767</td><td class="monoCell">5.0</td><td class="monoCell">DL0108</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>ATL-MIA</code></td><td>B767</td><td class="monoCell">11.0</td><td class="monoCell">DL1332 / DL3188</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>ATL-MSP</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL2668</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-MUC</code></td><td>B767</td><td class="monoCell">5.0</td><td class="monoCell">DL0130</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-MXP</code></td><td>A330</td><td class="monoCell">4.0</td><td class="monoCell">DL0174</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>ATL-OGG</code></td><td>A330</td><td class="monoCell">5.0</td><td class="monoCell">DL0368</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>ATL-PHX</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0842</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-RAK</code></td><td>B767</td><td class="monoCell">5.0</td><td class="monoCell">DL0186</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-SCL</code></td><td>A350/B767</td><td class="monoCell">14.0</td><td class="monoCell">DL0147 / DL0297</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>ATL-SFO</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0672</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-SJU</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL1882</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>ATL-SLC</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0830</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-TLV</code></td><td>A350</td><td class="monoCell">3.0</td><td class="monoCell">DL0270</td></tr>
+          <tr class="dl-od-row"><td><code>ATL-UIO</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0633</td></tr>
+          <tr class="dl-od-row"><td><code>BCN-ATL</code></td><td>A330/B767</td><td class="monoCell">12.0</td><td class="monoCell">DL0195 / DL0271</td></tr>
+          <tr class="dl-od-row"><td><code>BCN-JFK</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0169</td></tr>
+          <tr class="dl-od-row"><td><code>BNE-LAX</code></td><td>A350</td><td class="monoCell">3.0</td><td class="monoCell">DL0092</td></tr>
+          <tr class="dl-od-row"><td><code>BOG-ATL</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0980</td></tr>
+          <tr class="dl-od-row"><td><code>BOS-AMS</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0256</td></tr>
+          <tr class="dl-od-row"><td><code>BOS-CDG</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0224</td></tr>
+          <tr class="dl-od-row"><td><code>BOS-DUB</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0154</td></tr>
+          <tr class="dl-od-row"><td><code>BOS-FCO</code></td><td>A330</td><td class="monoCell">5.0</td><td class="monoCell">DL0112</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>BOS-HNL</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0527</td></tr>
+          <tr class="dl-od-row"><td><code>BOS-LHR</code></td><td>A330</td><td class="monoCell">5.0</td><td class="monoCell">DL0058</td></tr>
+          <tr class="dl-od-row"><td><code>BOS-LIS</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0124</td></tr>
+          <tr class="dl-od-row"><td><code>BRU-ATL</code></td><td>B767</td><td class="monoCell">3.0</td><td class="monoCell">DL0141</td></tr>
+          <tr class="dl-od-row"><td><code>CDG-ATL</code></td><td>A330/B767</td><td class="monoCell">14.0</td><td class="monoCell">DL0083 / DL0085</td></tr>
+          <tr class="dl-od-row"><td><code>CDG-BOS</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0225</td></tr>
+          <tr class="dl-od-row"><td><code>CDG-CVG</code></td><td>A330</td><td class="monoCell">3.0</td><td class="monoCell">DL0097</td></tr>
+          <tr class="dl-od-row"><td><code>CDG-DTW</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0229</td></tr>
+          <tr class="dl-od-row"><td><code>CDG-JFK</code></td><td>A330/B767</td><td class="monoCell">14.0</td><td class="monoCell">DL0263 / DL0267</td></tr>
+          <tr class="dl-od-row"><td><code>CDG-LAS</code></td><td>A330</td><td class="monoCell">9.0</td><td class="monoCell">DL0081 / DL0229</td></tr>
+          <tr class="dl-od-row"><td><code>CDG-LAX</code></td><td>A350</td><td class="monoCell">3.0</td><td class="monoCell">DL0291</td></tr>
+          <tr class="dl-od-row"><td><code>CDG-MSP</code></td><td>A330</td><td class="monoCell">5.0</td><td class="monoCell">DL0153</td></tr>
+          <tr class="dl-od-row"><td><code>CDG-SEA</code></td><td>A330</td><td class="monoCell">4.0</td><td class="monoCell">DL0081</td></tr>
+          <tr class="dl-od-row"><td><code>CDG-SLC</code></td><td>A330</td><td class="monoCell">6.0</td><td class="monoCell">DL0301</td></tr>
+          <tr class="dl-od-row"><td><code>CPT-ATL</code></td><td>A350</td><td class="monoCell">5.0</td><td class="monoCell">DL0211</td></tr>
+          <tr class="dl-od-row"><td><code>CTA-JFK</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0245</td></tr>
+          <tr class="dl-od-row"><td><code>CVG-CDG</code></td><td>A330</td><td class="monoCell">3.0</td><td class="monoCell">DL0098</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>DEN-JFK</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0532</td></tr>
+          <tr class="dl-od-row"><td><code>DSS-JFK</code></td><td>B767</td><td class="monoCell">4.0</td><td class="monoCell">DL0217</td></tr>
+          <tr class="dl-od-row"><td><code>DTW-AMS</code></td><td>A330</td><td class="monoCell">17.0</td><td class="monoCell">DL0132 / DL0134 / DL0136</td></tr>
+          <tr class="dl-od-row"><td><code>DTW-CDG</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0228</td></tr>
+          <tr class="dl-od-row"><td><code>DTW-FCO</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0206</td></tr>
+          <tr class="dl-od-row"><td><code>DTW-FRA</code></td><td>A330</td><td class="monoCell">4.0</td><td class="monoCell">DL0086</td></tr>
+          <tr class="dl-od-row"><td><code>DTW-HND</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0275</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>DTW-HNL</code></td><td>A330</td><td class="monoCell">5.0</td><td class="monoCell">DL0385</td></tr>
+          <tr class="dl-od-row"><td><code>DTW-ICN</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0159</td></tr>
+          <tr class="dl-od-row"><td><code>DTW-LHR</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0016</td></tr>
+          <tr class="dl-od-row"><td><code>DTW-PVG</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0389</td></tr>
+          <tr class="dl-od-row"><td><code>DUB-ATL</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0177</td></tr>
+          <tr class="dl-od-row"><td><code>DUB-BOS</code></td><td>A330</td><td class="monoCell">2.0</td><td class="monoCell">DL0155</td></tr>
+          <tr class="dl-od-row"><td><code>DUB-JFK</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0045</td></tr>
+          <tr class="dl-od-row"><td><code>DUB-MSP</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0259</td></tr>
+          <tr class="dl-od-row"><td><code>EDI-JFK</code></td><td>B767</td><td class="monoCell">5.0</td><td class="monoCell">DL0209</td></tr>
+          <tr class="dl-od-row"><td><code>EZE-ATL</code></td><td>A330</td><td class="monoCell">14.0</td><td class="monoCell">DL0110 / DL0278</td></tr>
+          <tr class="dl-od-row"><td><code>EZE-JFK</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0114</td></tr>
+          <tr class="dl-od-row"><td><code>FCO-ATL</code></td><td>A330</td><td class="monoCell">13.0</td><td class="monoCell">DL0067 / DL0215</td></tr>
+          <tr class="dl-od-row"><td><code>FCO-BOS</code></td><td>A330</td><td class="monoCell">5.0</td><td class="monoCell">DL0113</td></tr>
+          <tr class="dl-od-row"><td><code>FCO-DTW</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0207</td></tr>
+          <tr class="dl-od-row"><td><code>FCO-JFK</code></td><td>A330</td><td class="monoCell">14.0</td><td class="monoCell">DL0183 / DL0231</td></tr>
+          <tr class="dl-od-row"><td><code>FCO-MSP</code></td><td>A330</td><td class="monoCell">2.0</td><td class="monoCell">DL0303</td></tr>
+          <tr class="dl-od-row"><td><code>FRA-ATL</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0015</td></tr>
+          <tr class="dl-od-row"><td><code>FRA-DTW</code></td><td>A330</td><td class="monoCell">4.0</td><td class="monoCell">DL0089</td></tr>
+          <tr class="dl-od-row"><td><code>FRA-JFK</code></td><td>A330</td><td class="monoCell">3.0</td><td class="monoCell">DL0107</td></tr>
+          <tr class="dl-od-row"><td><code>GIG-ATL</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0060</td></tr>
+          <tr class="dl-od-row"><td><code>GIG-JFK</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0028</td></tr>
+          <tr class="dl-od-row"><td><code>GRU-ATL</code></td><td>A330</td><td class="monoCell">14.0</td><td class="monoCell">DL0104 / DL0268</td></tr>
+          <tr class="dl-od-row"><td><code>GRU-JFK</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0226</td></tr>
+          <tr class="dl-od-row"><td><code>HKG-LAS</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0022</td></tr>
+          <tr class="dl-od-row"><td><code>HKG-LAX</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0088</td></tr>
+          <tr class="dl-od-row"><td><code>HND-ATL</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0294</td></tr>
+          <tr class="dl-od-row"><td><code>HND-DTW</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0274</td></tr>
+          <tr class="dl-od-row"><td><code>HND-HNL</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0198</td></tr>
+          <tr class="dl-od-row"><td><code>HND-LAX</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0008</td></tr>
+          <tr class="dl-od-row"><td><code>HND-MSP</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0120</td></tr>
+          <tr class="dl-od-row"><td><code>HND-SEA</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0166</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>HNL-ATL</code></td><td>A330</td><td class="monoCell">12.0</td><td class="monoCell">DL0398 / DL0962</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>HNL-BOS</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0543</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>HNL-DTW</code></td><td>A330</td><td class="monoCell">5.0</td><td class="monoCell">DL0386</td></tr>
+          <tr class="dl-od-row"><td><code>HNL-HND</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0199</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>HNL-JFK</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0650</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>HNL-LAX</code></td><td>B767</td><td class="monoCell">21.0</td><td class="monoCell">DL0422 / DL0427 / DL0658</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>HNL-MSP</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0373</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>HNL-SLC</code></td><td>B767</td><td class="monoCell">12.0</td><td class="monoCell">DL0357 / DL0534</td></tr>
+          <tr class="dl-od-row"><td><code>ICN-ATL</code></td><td>A350</td><td class="monoCell">14.0</td><td class="monoCell">DL0026 / DL0188</td></tr>
+          <tr class="dl-od-row"><td><code>ICN-DTW</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0158</td></tr>
+          <tr class="dl-od-row"><td><code>ICN-LAS</code></td><td>A350</td><td class="monoCell">21.0</td><td class="monoCell">DL0026 / DL0170 / DL0172</td></tr>
+          <tr class="dl-od-row"><td><code>ICN-MSP</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0170</td></tr>
+          <tr class="dl-od-row"><td><code>ICN-SEA</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0196</td></tr>
+          <tr class="dl-od-row"><td><code>ICN-SLC</code></td><td>A350</td><td class="monoCell">3.0</td><td class="monoCell">DL0172</td></tr>
+          <tr class="dl-od-row"><td><code>JFK-ACC</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0156</td></tr>
+          <tr class="dl-od-row"><td><code>JFK-AMS</code></td><td>A330</td><td class="monoCell">14.0</td><td class="monoCell">DL0046 / DL0048</td></tr>
+          <tr class="dl-od-row"><td><code>JFK-ATH</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0202</td></tr>
+          <tr class="dl-od-row"><td><code>JFK-BCN</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0168</td></tr>
+          <tr class="dl-od-row"><td><code>JFK-CDG</code></td><td>A330/B767</td><td class="monoCell">14.0</td><td class="monoCell">DL0262 / DL0266</td></tr>
+          <tr class="dl-od-row"><td><code>JFK-CTA</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0244</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>JFK-DEN</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0532</td></tr>
+          <tr class="dl-od-row"><td><code>JFK-DSS</code></td><td>B767</td><td class="monoCell">4.0</td><td class="monoCell">DL0216</td></tr>
+          <tr class="dl-od-row"><td><code>JFK-DUB</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0044</td></tr>
+          <tr class="dl-od-row"><td><code>JFK-EDI</code></td><td>B767</td><td class="monoCell">4.0</td><td class="monoCell">DL0208</td></tr>
+          <tr class="dl-od-row"><td><code>JFK-EZE</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0115</td></tr>
+          <tr class="dl-od-row"><td><code>JFK-FCO</code></td><td>A330</td><td class="monoCell">14.0</td><td class="monoCell">DL0182 / DL0230</td></tr>
+          <tr class="dl-od-row"><td><code>JFK-FRA</code></td><td>A330</td><td class="monoCell">3.0</td><td class="monoCell">DL0106</td></tr>
+          <tr class="dl-od-row"><td><code>JFK-GIG</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0029</td></tr>
+          <tr class="dl-od-row"><td><code>JFK-GRU</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0227</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>JFK-HNL</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0636</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>JFK-LAX</code></td><td>A330/B767</td><td class="monoCell">96.0</td><td class="monoCell">DL0088 / DL0260 / DL0353 / DL0701…</td></tr>
+          <tr class="dl-od-row"><td><code>JFK-LHR</code></td><td>B767</td><td class="monoCell">14.0</td><td class="monoCell">DL0001 / DL0003</td></tr>
+          <tr class="dl-od-row"><td><code>JFK-LIS</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0272</td></tr>
+          <tr class="dl-od-row"><td><code>JFK-LOS</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0298</td></tr>
+          <tr class="dl-od-row"><td><code>JFK-MAD</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0126</td></tr>
+          <tr class="dl-od-row"><td><code>JFK-MXP</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0184</td></tr>
+          <tr class="dl-od-row"><td><code>JFK-OPO</code></td><td>B767</td><td class="monoCell">2.0</td><td class="monoCell">DL0138</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>JFK-PHX</code></td><td>A330</td><td class="monoCell">2.0</td><td class="monoCell">DL0791</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>JFK-SAN</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0683</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>JFK-SFO</code></td><td>B767</td><td class="monoCell">47.0</td><td class="monoCell">DL0363 / DL0365 / DL0667 / DL0668…</td></tr>
+          <tr class="dl-od-row"><td><code>JFK-SJU</code></td><td>B767</td><td class="monoCell">8.0</td><td class="monoCell">DL1877 / DL1966</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>JFK-SLC</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0917</td></tr>
+          <tr class="dl-od-row"><td><code>JFK-TLV</code></td><td>A330</td><td class="monoCell">14.0</td><td class="monoCell">DL0234 / DL0248</td></tr>
+          <tr class="dl-od-row"><td><code>JFK-VCE</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0288</td></tr>
+          <tr class="dl-od-row"><td><code>JFK-ZRH</code></td><td>B767</td><td class="monoCell">5.0</td><td class="monoCell">DL0052</td></tr>
+          <tr class="dl-od-row"><td><code>JNB-ATL</code></td><td>A350</td><td class="monoCell">5.0</td><td class="monoCell">DL0201</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>KOA-LAX</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0486</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>KOA-SLC</code></td><td>B767</td><td class="monoCell">5.0</td><td class="monoCell">DL1498</td></tr>
+          <tr class="dl-od-row"><td><code>LAS-AMS</code></td><td>A330</td><td class="monoCell">14.0</td><td class="monoCell">DL0074 / DL0142</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>LAS-ATL</code></td><td>A330/B767</td><td class="monoCell">21.0</td><td class="monoCell">DL0659 / DL0748 / DL0927</td></tr>
+          <tr class="dl-od-row"><td><code>LAS-CDG</code></td><td>A330/A350</td><td class="monoCell">14.0</td><td class="monoCell">DL0084 / DL0290</td></tr>
+          <tr class="dl-od-row"><td><code>LAS-HKG</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0023</td></tr>
+          <tr class="dl-od-row"><td><code>LAS-ICN</code></td><td>A350</td><td class="monoCell">14.0</td><td class="monoCell">DL0027 / DL0171</td></tr>
+          <tr class="dl-od-row"><td><code>LAS-LHR</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0032</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>LAS-MSP</code></td><td>A330/A350</td><td class="monoCell">21.0</td><td class="monoCell">DL0112 / DL0201 / DL2164</td></tr>
+          <tr class="dl-od-row"><td><code>LAS-PVG</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0389</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>LAS-SEA</code></td><td>A330</td><td class="monoCell">14.0</td><td class="monoCell">DL0210 / DL0217</td></tr>
+          <tr class="dl-od-row"><td><code>LAS-TPE</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0069</td></tr>
+          <tr class="dl-od-row"><td><code>LAX-AKL</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0065</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>LAX-ATL</code></td><td>A330/A350</td><td class="monoCell">14.0</td><td class="monoCell">DL0528 / DL0782</td></tr>
+          <tr class="dl-od-row"><td><code>LAX-BNE</code></td><td>A350</td><td class="monoCell">3.0</td><td class="monoCell">DL0093</td></tr>
+          <tr class="dl-od-row"><td><code>LAX-CDG</code></td><td>A350</td><td class="monoCell">3.0</td><td class="monoCell">DL0290</td></tr>
+          <tr class="dl-od-row"><td><code>LAX-HKG</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0087</td></tr>
+          <tr class="dl-od-row"><td><code>LAX-HND</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0007</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>LAX-HNL</code></td><td>B767</td><td class="monoCell">21.0</td><td class="monoCell">DL0443 / DL0465 / DL0480</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>LAX-JFK</code></td><td>A330/B767</td><td class="monoCell">75.0</td><td class="monoCell">DL0261 / DL0915 / DL0934 / DL0938…</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>LAX-KOA</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0989</td></tr>
+          <tr class="dl-od-row"><td><code>LAX-MEL</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0011</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>LAX-OGG</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0425</td></tr>
+          <tr class="dl-od-row"><td><code>LAX-PVG</code></td><td>A350</td><td class="monoCell">5.0</td><td class="monoCell">DL0039</td></tr>
+          <tr class="dl-od-row"><td><code>LAX-SYD</code></td><td>A350</td><td class="monoCell">9.0</td><td class="monoCell">DL0041 / DL0043</td></tr>
+          <tr class="dl-od-row"><td><code>LHR-ATL</code></td><td>A330/B767</td><td class="monoCell">21.0</td><td class="monoCell">DL0031 / DL0033 / DL0037</td></tr>
+          <tr class="dl-od-row"><td><code>LHR-BOS</code></td><td>A330</td><td class="monoCell">5.0</td><td class="monoCell">DL0059</td></tr>
+          <tr class="dl-od-row"><td><code>LHR-DTW</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0017</td></tr>
+          <tr class="dl-od-row"><td><code>LHR-JFK</code></td><td>B767</td><td class="monoCell">14.0</td><td class="monoCell">DL0002 / DL0004</td></tr>
+          <tr class="dl-od-row"><td><code>LHR-LAS</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0033</td></tr>
+          <tr class="dl-od-row"><td><code>LHR-MSP</code></td><td>A330</td><td class="monoCell">5.0</td><td class="monoCell">DL0009</td></tr>
+          <tr class="dl-od-row"><td><code>LHR-SEA</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0021</td></tr>
+          <tr class="dl-od-row"><td><code>LHR-SLC</code></td><td>A330</td><td class="monoCell">3.0</td><td class="monoCell">DL0051</td></tr>
+          <tr class="dl-od-row"><td><code>LIM-ATL</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0150</td></tr>
+          <tr class="dl-od-row"><td><code>LIM-SLC</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0192</td></tr>
+          <tr class="dl-od-row"><td><code>LIS-BOS</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0125</td></tr>
+          <tr class="dl-od-row"><td><code>LIS-JFK</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0273</td></tr>
+          <tr class="dl-od-row"><td><code>LOS-ATL</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0055</td></tr>
+          <tr class="dl-od-row"><td><code>LOS-JFK</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0299</td></tr>
+          <tr class="dl-od-row"><td><code>MAD-ATL</code></td><td>B767</td><td class="monoCell">6.0</td><td class="monoCell">DL0109</td></tr>
+          <tr class="dl-od-row"><td><code>MAD-JFK</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0127</td></tr>
+          <tr class="dl-od-row"><td><code>MCO-AMS</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0090</td></tr>
+          <tr class="dl-od-row"><td><code>MEL-LAX</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0012</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>MIA-ATL</code></td><td>B767</td><td class="monoCell">11.0</td><td class="monoCell">DL1332 / DL3188</td></tr>
+          <tr class="dl-od-row"><td><code>MSP-AMS</code></td><td>A330</td><td class="monoCell">14.0</td><td class="monoCell">DL0160 / DL0162</td></tr>
+          <tr class="dl-od-row"><td><code>MSP-CDG</code></td><td>A330</td><td class="monoCell">5.0</td><td class="monoCell">DL0152</td></tr>
+          <tr class="dl-od-row"><td><code>MSP-DUB</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0258</td></tr>
+          <tr class="dl-od-row"><td><code>MSP-FCO</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0302</td></tr>
+          <tr class="dl-od-row"><td><code>MSP-HND</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0121</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>MSP-HNL</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0372</td></tr>
+          <tr class="dl-od-row"><td><code>MSP-ICN</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0171</td></tr>
+          <tr class="dl-od-row"><td><code>MSP-LHR</code></td><td>A330</td><td class="monoCell">5.0</td><td class="monoCell">DL0010</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>MSP-OGG</code></td><td>A330</td><td class="monoCell">6.0</td><td class="monoCell">DL0726</td></tr>
+          <tr class="dl-od-row"><td><code>MUC-ATL</code></td><td>B767</td><td class="monoCell">5.0</td><td class="monoCell">DL0131</td></tr>
+          <tr class="dl-od-row"><td><code>MXP-ATL</code></td><td>A330</td><td class="monoCell">4.0</td><td class="monoCell">DL0175</td></tr>
+          <tr class="dl-od-row"><td><code>MXP-JFK</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0185</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>OGG-ATL</code></td><td>A330</td><td class="monoCell">5.0</td><td class="monoCell">DL0535</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>OGG-LAX</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0463</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>OGG-MSP</code></td><td>A330</td><td class="monoCell">6.0</td><td class="monoCell">DL0805</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>OGG-SLC</code></td><td>B767</td><td class="monoCell">14.0</td><td class="monoCell">DL0397 / DL1507</td></tr>
+          <tr class="dl-od-row"><td><code>OPO-JFK</code></td><td>B767</td><td class="monoCell">2.0</td><td class="monoCell">DL0139</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>PHX-ATL</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0901</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>PHX-JFK</code></td><td>A330</td><td class="monoCell">9.0</td><td class="monoCell">DL0791 / DL0884</td></tr>
+          <tr class="dl-od-row"><td><code>PVG-DTW</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0388</td></tr>
+          <tr class="dl-od-row"><td><code>PVG-LAS</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0280</td></tr>
+          <tr class="dl-od-row"><td><code>PVG-LAX</code></td><td>A350</td><td class="monoCell">5.0</td><td class="monoCell">DL0038</td></tr>
+          <tr class="dl-od-row"><td><code>PVG-SEA</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0280</td></tr>
+          <tr class="dl-od-row"><td><code>RAK-ATL</code></td><td>B767</td><td class="monoCell">6.0</td><td class="monoCell">DL0187</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>SAN-JFK</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0683</td></tr>
+          <tr class="dl-od-row"><td><code>SCL-ATL</code></td><td>A350/B767</td><td class="monoCell">14.0</td><td class="monoCell">DL0146 / DL0296</td></tr>
+          <tr class="dl-od-row"><td><code>SEA-AMS</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0142</td></tr>
+          <tr class="dl-od-row"><td><code>SEA-CDG</code></td><td>A330</td><td class="monoCell">4.0</td><td class="monoCell">DL0080</td></tr>
+          <tr class="dl-od-row"><td><code>SEA-HND</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0167</td></tr>
+          <tr class="dl-od-row"><td><code>SEA-ICN</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0197</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>SEA-LAS</code></td><td>A330/A350</td><td class="monoCell">14.0</td><td class="monoCell">DL0009 / DL0086</td></tr>
+          <tr class="dl-od-row"><td><code>SEA-LHR</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0020</td></tr>
+          <tr class="dl-od-row"><td><code>SEA-PVG</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0281</td></tr>
+          <tr class="dl-od-row"><td><code>SEA-TPE</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0069</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>SFO-ATL</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0531</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>SFO-JFK</code></td><td>A330/B767</td><td class="monoCell">45.0</td><td class="monoCell">DL0363 / DL0383 / DL0405 / DL0637…</td></tr>
+          <tr class="dl-od-row"><td><code>SJU-ATL</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL1882</td></tr>
+          <tr class="dl-od-row"><td><code>SJU-JFK</code></td><td>B767</td><td class="monoCell">8.0</td><td class="monoCell">DL1877 / DL2097</td></tr>
+          <tr class="dl-od-row"><td><code>SLC-AMS</code></td><td>A330</td><td class="monoCell">7.0</td><td class="monoCell">DL0056</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>SLC-ATL</code></td><td>B767</td><td class="monoCell">14.0</td><td class="monoCell">DL0897 / DL0907</td></tr>
+          <tr class="dl-od-row"><td><code>SLC-CDG</code></td><td>A330</td><td class="monoCell">5.0</td><td class="monoCell">DL0300</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>SLC-HNL</code></td><td>B767</td><td class="monoCell">12.0</td><td class="monoCell">DL0382 / DL0861</td></tr>
+          <tr class="dl-od-row"><td><code>SLC-ICN</code></td><td>A350</td><td class="monoCell">3.0</td><td class="monoCell">DL0173</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>SLC-JFK</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0671</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>SLC-KOA</code></td><td>B767</td><td class="monoCell">5.0</td><td class="monoCell">DL1539</td></tr>
+          <tr class="dl-od-row"><td><code>SLC-LHR</code></td><td>A330</td><td class="monoCell">3.0</td><td class="monoCell">DL0050</td></tr>
+          <tr class="dl-od-row"><td><code>SLC-LIM</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0193</td></tr>
+          <tr class="dl-od-row is-dom"><td><code>SLC-OGG</code></td><td>B767</td><td class="monoCell">21.0</td><td class="monoCell">DL0623 / DL1012 / DL1572</td></tr>
+          <tr class="dl-od-row"><td><code>SYD-LAX</code></td><td>A350</td><td class="monoCell">9.0</td><td class="monoCell">DL0040 / DL0042</td></tr>
+          <tr class="dl-od-row"><td><code>TLV-ATL</code></td><td>A350</td><td class="monoCell">3.0</td><td class="monoCell">DL0271</td></tr>
+          <tr class="dl-od-row"><td><code>TLV-JFK</code></td><td>A330</td><td class="monoCell">14.0</td><td class="monoCell">DL0235 / DL0249</td></tr>
+          <tr class="dl-od-row"><td><code>TPA-AMS</code></td><td>A330</td><td class="monoCell">4.0</td><td class="monoCell">DL0236</td></tr>
+          <tr class="dl-od-row"><td><code>TPE-LAS</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0068</td></tr>
+          <tr class="dl-od-row"><td><code>TPE-SEA</code></td><td>A350</td><td class="monoCell">7.0</td><td class="monoCell">DL0068</td></tr>
+          <tr class="dl-od-row"><td><code>UIO-ATL</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0632</td></tr>
+          <tr class="dl-od-row"><td><code>VCE-JFK</code></td><td>B767</td><td class="monoCell">7.0</td><td class="monoCell">DL0289</td></tr>
+          <tr class="dl-od-row"><td><code>ZRH-JFK</code></td><td>B767</td><td class="monoCell">5.0</td><td class="monoCell">DL0053</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </details>
+      <p class="opb-empty">国际 253 条为国际段（含双向），国内 119 条为美国国内宽体段；完整 262 对 O-D 见上表，
+      官方 PDF 原件可在 deltacargo.com → Our Network → Latest Flight Schedule 每月下载。</p>
+    </section>
+  </div>
 
   <div class="wrap">
     <section id="own" class="opb-section">

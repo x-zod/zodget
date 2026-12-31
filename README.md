@@ -36,9 +36,11 @@ carriers/*.html     46 家航司专馆
 data/daily-news/    每日新闻月度归档 JSON
 media/              图片资源
 style.css           全局样式（部分页面有各自内联样式）
-tools/update_data.py 数据更新脚本
+tools/update_data.py    数据更新脚本
+tools/parse_dl_schedule.py  DL 官方时刻表 PDF 解析器
 tools/push_github.ps1  PowerShell 提交推送脚本（Windows）
 tools/push_github.sh   同上，Bash 版
+data/dl/               DL 宽体解析结果（widebody-2027-01.json）
 ```
 
 ## 数据快照
@@ -49,6 +51,7 @@ tools/push_github.sh   同上，Bash 版
 | 航线库 | 2026-12-30 冬春航季 | 46 航司 / 574 机场 / 1443 直飞 / 2568 中转辐条 |
 | 我司签约产品 | AA 2026-12 / DL 2027-01 | 111 条经 HNL 链路 + 80 条经 HND 链路 |
 | 货机运力动态 | 2026-W51 | — |
+| DL 宽体网络 | 官方 2027-01 时刻表 PDF | 372 条班表 / 370 航班航段 / 262 对 O-D / 8,285 计划航段 / 63 航点 |
 
 **均为静态快照，不会自动更新。** 需要更新时跑下面的更新脚本。
 
@@ -68,11 +71,26 @@ python3 tools/update_data.py --backup    # 实际更新，更新前存快照到 
 | `data/daily-news/*.json` | 按主数据里的 `archiveMonths` 清单同步月度归档 |
 | `my-products-data.js` / `own-routes-data.js` / `own-routes-hnd-data.js` | 原站无同名文件，本地保留不动 |
 
+### DL 官方时刻表更新
+
+DL 宽体网络数据来自 deltacargo.com 官方月度时刻表 PDF（每月 15 日前后更新上月、次月版本）：
+
+```bash
+# 1) 下载官方 PDF 到本地（需浏览器 UA，站点有 Akamai 防护）
+#    https://www.deltacargo.com/Cargo/catalog/network 页面取当月链接
+#    文件名格式：January2027InternationalFlightSchedule.pdf / January2027DomesticFlightSchedule.pdf
+# 2) 解析
+python3 tools/parse_dl_schedule.py <PDF所在目录> January2027
+# 3) 把结果写入 data/dl/widebody-2027-01.json，并同步 carriers/dl.html 的统计数字
+```
+
+解析口径：只取 PDF 的 `WIDEBODY` 段；每行含机型、航班号、DOW 周频次、生效起止日；
+计划航段 = 周频次 × 生效周数。`NARROWBODY` 段不计入宽体统计。
+
 更新后建议跑一次全站回归（逐页加载检查 console error 与 404）。
 
 ## 已知限制
 
-- `flight-check.html`（航班动态核查）依赖后端 API `/api/flight-check`，静态部署下不可用。
 - `track.html`（主单起飞通知）依赖原站邮件服务，已禁用，仅保留页面作参考。
 - 每日新闻的「历史月归档」只包含当前月；更早月份需另行获取。
 - 存档按月归档，原站每月只保留当月 + 当前；跨月后旧月 JSON 会 404（页面有降级，会从活跃数据按月过滤）。

@@ -913,9 +913,10 @@ window.ROUTES_INDEX = {
     "SEA"
    ],
    "snapshot": "2027-01 冬春班表 + 我司签约产品",
+    "scope_note": "全机队 0 架自有 Freighter，宽体全为客机腹舱（A350 / A330 / B767 三机型族）；基于 deltacargo.com 官方 2027 年 1 月两份月度时刻表 PDF（International + Domestic，逐条含机型、航班号、DOW 频次与生效日）逐行解析：宽体班表 372 条、去重航班航段 370 个、262 对 O-D、覆盖 63 个航点，按周频次与生效期折算估算 8,285 个计划航段（国际 5,770 · 国内 2,515；欧非 35.9% / 北美 33.9% / 亚太 17.0% / 拉美加勒比 13.2%）。航线结构：欧非双向 1,762 + 1,769 段为最大板块，跨太主门 ATL / DTW / LAX / SEA / MSP / SLC 经 HND / ICN / PVG / HKG / TPE 接亚洲，LAX→PVG 5/W、SEA→PVG 与 TPE→SEA 每日、HKG↔LAX 每日、HNL↔HND 每日 B767；拉美南锥体 ATL→EZE 双 A330、ATL→GRU 双 A330、ATL→SCL A350 + B767 并行、JFK→EZE / GRU / GIG 单向承接。｜中国出港零直飞：DL 宽体无任何中国始飞航段，中国货物须经 LAX / SEA / ATL / DTW 四大门户中转；我司签约：DL 自 HNL 出发经 ATL / JFK / DTW / MSP / LAX / SLC / SEA 七门户接续至北美内陆与中南美，含卡班组合、INTERLINE 接续点与各门户接续站航班号（共 86 条签约链路）。",
    "verify": "TIMETABLE",
    "color": "#C8102E",
-   "global_outstations": 0
+   "global_outstations": 63
   }
  },
  "airports": {
