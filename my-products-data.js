@@ -1,4 +1,3 @@
-/* 我司签约产品数据 · 由两份 HNL 出发产品计划 PDF 结构化生成 */
 window.MY_PRODUCTS = {
  "meta": {
   "generatedAt": "2026-12-31",
@@ -6,7 +5,8 @@ window.MY_PRODUCTS = {
    "202612 AA HNL出发.pdf",
    "202701 DL HNL出发.pdf"
   ],
-  "note": "我司签约产品：HNL 出发，经美西/美东/美中门户接续至北美内陆与中南美"
+  "note": "我司签约产品：HNL 出发，经美西/美东/美中门户接续至北美内陆与中南美",
+  "scheduleNote": "二程承运方式分两类：AA 自营段班期对照 aacargo.com 官方宽体时刻表核定；INTERLINE 接续段由第三方航司承运，班期与舱位须待货物抵美后定舱。"
  },
  "products": [
   {
@@ -50,7 +50,31 @@ window.MY_PRODUCTS = {
      ],
      "daysets": [],
      "excluded": [],
-     "raw": "LAX-JFK: 12/1-12/31 每天2-4班宽体"
+     "raw": "LAX-JFK: 12/1-12/31 每天2-4班宽体",
+     "carrier": "AA",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "perWeek": 7,
+     "flights": [
+      "AA10",
+      "AA118",
+      "AA2",
+      "AA238",
+      "AA274",
+      "AA307",
+      "AA32",
+      "AA3237",
+      "AA4"
+     ],
+     "scheduleSrc": "AA官方宽体时刻表 2026-12（官方按 LAX-JFK 方向列示）",
+     "scheduleDir": "同向"
     },
     {
      "from": "LAX",
@@ -77,7 +101,25 @@ window.MY_PRODUCTS = {
      ],
      "daysets": [],
      "excluded": [],
-     "raw": "LAX-MIA: 12/1-12/17、12/21-12/23、12/28- 12/30 每天1班宽体"
+     "raw": "LAX-MIA: 12/1-12/17、12/21-12/23、12/28- 12/30 每天1班宽体",
+     "carrier": "AA",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "perWeek": 7,
+     "flights": [
+      "AA2502",
+      "AA3169",
+      "AA815"
+     ],
+     "scheduleSrc": "AA官方宽体时刻表 2026-12（官方按 LAX-MIA 方向列示）",
+     "scheduleDir": "同向"
     }
    ],
    "chains": [],
@@ -441,7 +483,23 @@ window.MY_PRODUCTS = {
      "excluded": [
       "12/24"
      ],
-     "raw": "DFW-EZE: 12/1-12/31 每天1班宽体(12/24无)"
+     "raw": "DFW-EZE: 12/1-12/31 每天1班宽体(12/24无)",
+     "carrier": "AA",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "perWeek": 7,
+     "flights": [
+      "AA997"
+     ],
+     "scheduleSrc": "AA官方宽体时刻表 2026-12（官方按 DFW-EZE 方向列示）",
+     "scheduleDir": "同向"
     },
     {
      "from": "DFW",
@@ -462,7 +520,23 @@ window.MY_PRODUCTS = {
      "excluded": [
       "12/24"
      ],
-     "raw": "DFW-GIG: 12/17-12/31 每天1班宽体(12/24无)"
+     "raw": "DFW-GIG: 12/17-12/31 每天1班宽体(12/24无)",
+     "carrier": "AA",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "perWeek": 7,
+     "flights": [
+      "AA937"
+     ],
+     "scheduleSrc": "AA官方宽体时刻表 2026-12（官方按 DFW-GIG 方向列示）",
+     "scheduleDir": "同向"
     },
     {
      "from": "DFW",
@@ -481,7 +555,23 @@ window.MY_PRODUCTS = {
      ],
      "daysets": [],
      "excluded": [],
-     "raw": "DFW-GRU: 12/1-12/31 每天1班宽体"
+     "raw": "DFW-GRU: 12/1-12/31 每天1班宽体",
+     "carrier": "AA",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "perWeek": 7,
+     "flights": [
+      "AA962"
+     ],
+     "scheduleDir": "反向",
+     "scheduleSrc": "AA官方宽体时刻表 2026-12（官方按 GRU-DFW 方向列示）"
     },
     {
      "from": "DFW",
@@ -502,7 +592,23 @@ window.MY_PRODUCTS = {
      "excluded": [
       "12/24"
      ],
-     "raw": "DFW-SCL: 12/2-12/31 每天1班宽体(12/24无)"
+     "raw": "DFW-SCL: 12/2-12/31 每天1班宽体(12/24无)",
+     "carrier": "AA",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "perWeek": 7,
+     "flights": [
+      "AA945"
+     ],
+     "scheduleSrc": "AA官方宽体时刻表 2026-12（官方按 DFW-SCL 方向列示）",
+     "scheduleDir": "同向"
     },
     {
      "from": "DFW",
@@ -521,7 +627,23 @@ window.MY_PRODUCTS = {
      ],
      "daysets": [],
      "excluded": [],
-     "raw": "DFW-KOA: 12/17-12/31 每天一班宽 体"
+     "raw": "DFW-KOA: 12/17-12/31 每天一班宽 体",
+     "carrier": "AA",
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "perWeek": 7,
+     "flights": [
+      "AA229"
+     ],
+     "scheduleSrc": "AA官方宽体时刻表 2026-12（官方按 DFW-KOA 方向列示）",
+     "scheduleDir": "同向"
     },
     {
      "from": "DFW",
@@ -536,7 +658,18 @@ window.MY_PRODUCTS = {
      "daysets": [],
      "excluded": [],
      "raw": "卡班首段",
-     "isCardHead": true
+     "isCardHead": true,
+     "carrier": "AA",
+     "days": [
+      3,
+      4
+     ],
+     "perWeek": 2,
+     "flights": [
+      "AA1668"
+     ],
+     "scheduleSrc": "AA官方宽体时刻表 2026-12（官方按 DFW-MIA 方向列示）",
+     "scheduleDir": "同向"
     }
    ],
    "chains": [
@@ -559,8 +692,20 @@ window.MY_PRODUCTS = {
      ],
      "freq": 3,
      "ac": "W",
-     "days": null,
-     "raw": "DFW-MIA: 卡班 MIA-EZE: 12/1-12/31 每天3班宽体"
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "raw": "DFW-MIA: 卡班 MIA-EZE: 12/1-12/31 每天3班宽体",
+     "carrier": "AA",
+     "perWeek": 7,
+     "scheduleSrc": "AA官方宽体时刻表 2026-12（官方按 MIA-EZE 方向列示）",
+     "scheduleDir": "同向"
     },
     {
      "path": [
@@ -581,8 +726,20 @@ window.MY_PRODUCTS = {
      ],
      "freq": 2,
      "ac": "W",
-     "days": null,
-     "raw": "DFW-MIA: 卡班 MIA-GIG: 12/1-12/31 每天2班宽体"
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "raw": "DFW-MIA: 卡班 MIA-GIG: 12/1-12/31 每天2班宽体",
+     "carrier": "AA",
+     "perWeek": 7,
+     "scheduleSrc": "AA官方宽体时刻表 2026-12（官方按 MIA-GIG 方向列示）",
+     "scheduleDir": "同向"
     },
     {
      "path": [
@@ -603,8 +760,20 @@ window.MY_PRODUCTS = {
      ],
      "freq": 3,
      "ac": "W",
-     "days": null,
-     "raw": "DFW-MIA: 卡班 MIA-GRU: 12/1-12/31 每天3班宽体"
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "raw": "DFW-MIA: 卡班 MIA-GRU: 12/1-12/31 每天3班宽体",
+     "carrier": "AA",
+     "perWeek": 7,
+     "scheduleSrc": "AA官方宽体时刻表 2026-12（官方按 MIA-GRU 方向列示）",
+     "scheduleDir": "同向"
     },
     {
      "path": [
@@ -625,8 +794,20 @@ window.MY_PRODUCTS = {
      ],
      "freq": 1,
      "ac": "W",
-     "days": null,
-     "raw": "DFW-MIA: 卡班 MIA-SCL: 12/1-12/31 每天1班宽体"
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "raw": "DFW-MIA: 卡班 MIA-SCL: 12/1-12/31 每天1班宽体",
+     "carrier": "AA",
+     "perWeek": 7,
+     "scheduleSrc": "AA官方宽体时刻表 2026-12（官方按 MIA-SCL 方向列示）",
+     "scheduleDir": "同向"
     },
     {
      "path": [
@@ -647,8 +828,20 @@ window.MY_PRODUCTS = {
      ],
      "freq": 1,
      "ac": "W",
-     "days": null,
-     "raw": "DFW-MIA: 卡班 MIA-MVD: 12/2-12/31 每天1班宽体"
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "raw": "DFW-MIA: 卡班 MIA-MVD: 12/2-12/31 每天1班宽体",
+     "carrier": "AA",
+     "perWeek": 7,
+     "scheduleSrc": "AA官方宽体时刻表 2026-12（官方按 MIA-MVD 方向列示）",
+     "scheduleDir": "同向"
     }
    ],
    "interline": [

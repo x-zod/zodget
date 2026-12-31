@@ -1,4 +1,3 @@
-/* AA 经 HND 中转产品链路 · 由 AA 20270105.xlsx 卡转分组表生成 */
 window.OWN_ROUTES_HND = {
  "note": "AA 经 HND 中转产品：SHA→HND→HNL→DFW 后接表内各卡转点。头程 FM815 + AA 一单到底（001）。",
  "generatedAt": "2026-12-31",
@@ -55,7 +54,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -101,7 +102,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -147,7 +150,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -193,7 +198,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -239,7 +246,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -285,7 +294,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -331,7 +342,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -377,7 +390,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -423,7 +438,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2026-12（DFW-EZE）",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "AA",
@@ -469,7 +486,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -515,7 +534,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2026-12（DFW-GIG）",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "AA",
@@ -561,7 +582,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "官方宽体表仅列 GRU-DFW 反向，DFW-GRU 方向须经中转或第三方，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -607,7 +630,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -653,7 +678,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -699,7 +726,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "官方宽体表仅列 JFK-DFW 反向，DFW-JFK 方向须经中转或第三方，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -745,7 +774,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -791,7 +822,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -837,7 +870,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -883,7 +918,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -929,7 +966,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -975,7 +1014,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -1021,7 +1062,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -1067,7 +1110,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -1099,21 +1144,18 @@ window.OWN_ROUTES_HND = {
     7
    ],
    "headRange": null,
-   "legFreq": null,
+   "legFreq": 2,
    "legAc": "W",
    "legDays": [
-    1,
-    2,
     3,
-    4,
-    5,
-    6,
-    7
+    4
    ],
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2026-12（DFW-MIA）",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "AA",
@@ -1159,7 +1201,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -1205,7 +1249,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -1237,7 +1283,7 @@ window.OWN_ROUTES_HND = {
     7
    ],
    "headRange": null,
-   "legFreq": 4,
+   "legFreq": 7,
    "legAc": "W",
    "legDays": [
     1,
@@ -1251,7 +1297,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2026-12（DFW-ORD）",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "AA",
@@ -1297,7 +1345,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -1343,7 +1393,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -1389,7 +1441,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -1435,7 +1489,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -1481,7 +1537,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2026-12（DFW-SCL）",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "AA",
@@ -1527,7 +1585,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -1573,7 +1633,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -1619,7 +1681,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -1665,7 +1729,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -1711,7 +1777,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -1757,7 +1825,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -1803,7 +1873,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 · 头程 FM815 + AA 一单到底（001）",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -1851,7 +1923,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -1899,7 +1973,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -1947,7 +2023,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -1995,7 +2073,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -2043,7 +2123,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -2091,7 +2173,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -2139,7 +2223,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -2187,7 +2273,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -2221,7 +2309,7 @@ window.OWN_ROUTES_HND = {
     7
    ],
    "headRange": null,
-   "legFreq": 11,
+   "legFreq": 7,
    "legAc": "W",
    "legDays": [
     1,
@@ -2235,7 +2323,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2026-12（MIA-CLT）",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "AA",
@@ -2283,7 +2373,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -2331,7 +2423,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -2365,7 +2459,7 @@ window.OWN_ROUTES_HND = {
     7
    ],
    "headRange": null,
-   "legFreq": 28,
+   "legFreq": 7,
    "legAc": "W",
    "legDays": [
     1,
@@ -2379,7 +2473,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2026-12（MIA-EZE）",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "AA",
@@ -2427,7 +2523,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -2461,7 +2559,7 @@ window.OWN_ROUTES_HND = {
     7
    ],
    "headRange": null,
-   "legFreq": 14,
+   "legFreq": 7,
    "legAc": "W",
    "legDays": [
     1,
@@ -2475,7 +2573,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2026-12（MIA-GIG）",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "AA",
@@ -2509,7 +2609,7 @@ window.OWN_ROUTES_HND = {
     7
    ],
    "headRange": null,
-   "legFreq": 21,
+   "legFreq": 7,
    "legAc": "W",
    "legDays": [
     1,
@@ -2523,7 +2623,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2026-12（MIA-GRU）",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "AA",
@@ -2571,7 +2673,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -2619,7 +2723,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -2667,7 +2773,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -2715,7 +2823,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -2763,7 +2873,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -2811,7 +2923,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -2859,7 +2973,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -2907,7 +3023,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -2955,7 +3073,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -3003,7 +3123,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2026-12（MIA-MVD）",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "AA",
@@ -3051,7 +3173,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -3099,7 +3223,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -3147,7 +3273,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -3195,7 +3323,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -3243,7 +3373,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -3291,7 +3423,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -3339,7 +3473,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2026-12（MIA-SCL）",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "AA",
@@ -3387,7 +3523,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -3435,7 +3573,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -3483,7 +3623,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -3531,7 +3673,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -3579,7 +3723,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -3627,7 +3773,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -3675,7 +3823,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -3723,7 +3873,9 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   },
   {
    "carrier": "AA",
@@ -3771,7 +3923,14 @@ window.OWN_ROUTES_HND = {
    "legRange": null,
    "excluded": [],
    "note": "AA 经 HND 中转 + DFW→MIA 卡班",
-   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）"
+   "headNote": "FM815 SHA→HND + AA HND→HNL（航班待补）",
+   "carrierType": "第三方接续",
+   "legDaysSrc": "第三方航司承运，班期待到美后定舱"
   }
- ]
+ ],
+ "scheduleSource": {
+  "widebody": "AA官方宽体时刻表 PDF（aacargo.com）2026-12 / 2027-01",
+  "applied": 80,
+  "note": "AA 自营段班期对照官方宽体时刻表核定；第三方接续段到美定舱。"
+ }
 };

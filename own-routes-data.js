@@ -1,4 +1,3 @@
-/* 我司签约链路数据 · 由 my-products-data.js 派生 */
 window.OWN_ROUTES = {
  "note": "我司签约产品链路：SHA→HNL 头程 + 各门户二程。头程航班信息待补。",
  "generatedAt": "2026-12-31",
@@ -45,10 +44,7 @@ window.OWN_ROUTES = {
      "12-31"
     ]
    ],
-   "legFreq": [
-    2,
-    4
-   ],
+   "legFreq": 7,
    "legAc": "W",
    "legDays": [
     1,
@@ -65,7 +61,9 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2026-12",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "AA",
@@ -100,7 +98,7 @@ window.OWN_ROUTES = {
      "12-31"
     ]
    ],
-   "legFreq": 1,
+   "legFreq": 7,
    "legAc": "W",
    "legDays": [
     1,
@@ -117,7 +115,9 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2026-12",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "AA",
@@ -155,7 +155,7 @@ window.OWN_ROUTES = {
      "12-31"
     ]
    ],
-   "legFreq": 1,
+   "legFreq": 7,
    "legAc": "W",
    "legDays": [
     1,
@@ -174,7 +174,9 @@ window.OWN_ROUTES = {
     "12/24"
    ],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2026-12",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "AA",
@@ -212,7 +214,7 @@ window.OWN_ROUTES = {
      "12-31"
     ]
    ],
-   "legFreq": 1,
+   "legFreq": 7,
    "legAc": "W",
    "legDays": [
     1,
@@ -231,7 +233,9 @@ window.OWN_ROUTES = {
     "12/24"
    ],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2026-12",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "AA",
@@ -286,7 +290,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "AA",
@@ -324,7 +329,7 @@ window.OWN_ROUTES = {
      "12-31"
     ]
    ],
-   "legFreq": 1,
+   "legFreq": 7,
    "legAc": "W",
    "legDays": [
     1,
@@ -343,7 +348,9 @@ window.OWN_ROUTES = {
     "12/24"
    ],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2026-12",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "AA",
@@ -381,7 +388,7 @@ window.OWN_ROUTES = {
      "12-31"
     ]
    ],
-   "legFreq": 1,
+   "legFreq": 7,
    "legAc": "W",
    "legDays": [
     1,
@@ -398,7 +405,9 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2026-12",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "AA",
@@ -436,21 +445,18 @@ window.OWN_ROUTES = {
      "12-31"
     ]
    ],
-   "legFreq": null,
+   "legFreq": 2,
    "legAc": "W",
    "legDays": [
-    1,
-    2,
     3,
-    4,
-    5,
-    6,
-    7
+    4
    ],
    "legRange": null,
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2026-12",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "AA",
@@ -489,7 +495,7 @@ window.OWN_ROUTES = {
      "12-31"
     ]
    ],
-   "legFreq": 3,
+   "legFreq": 7,
    "legAc": "W",
    "legDays": [
     1,
@@ -506,7 +512,9 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约卡班",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2026-12",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "AA",
@@ -545,7 +553,7 @@ window.OWN_ROUTES = {
      "12-31"
     ]
    ],
-   "legFreq": 2,
+   "legFreq": 7,
    "legAc": "W",
    "legDays": [
     1,
@@ -562,7 +570,9 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约卡班",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2026-12",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "AA",
@@ -601,7 +611,7 @@ window.OWN_ROUTES = {
      "12-31"
     ]
    ],
-   "legFreq": 3,
+   "legFreq": 7,
    "legAc": "W",
    "legDays": [
     1,
@@ -618,7 +628,9 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约卡班",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2026-12",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "AA",
@@ -657,7 +669,7 @@ window.OWN_ROUTES = {
      "12-31"
     ]
    ],
-   "legFreq": 1,
+   "legFreq": 7,
    "legAc": "W",
    "legDays": [
     1,
@@ -674,7 +686,9 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约卡班",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2026-12",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "AA",
@@ -713,7 +727,7 @@ window.OWN_ROUTES = {
      "12-31"
     ]
    ],
-   "legFreq": 1,
+   "legFreq": 7,
    "legAc": "W",
    "legDays": [
     1,
@@ -730,7 +744,9 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约卡班",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2026-12",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "AA",
@@ -783,7 +799,8 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "AA",
@@ -836,7 +853,8 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "AA",
@@ -874,7 +892,7 @@ window.OWN_ROUTES = {
      "12-31"
     ]
    ],
-   "legFreq": null,
+   "legFreq": 7,
    "legAc": null,
    "legDays": [
     1,
@@ -889,7 +907,9 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2026-12",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "AA",
@@ -942,7 +962,8 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "AA",
@@ -995,7 +1016,8 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "AA",
@@ -1048,7 +1070,8 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "AA",
@@ -1101,7 +1124,8 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "AA",
@@ -1154,7 +1178,8 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "AA",
@@ -1207,7 +1232,8 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "AA",
@@ -1260,7 +1286,8 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "AA",
@@ -1313,7 +1340,8 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "AA",
@@ -1366,7 +1394,8 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "AA",
@@ -1419,7 +1448,8 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "AA",
@@ -1472,7 +1502,8 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "AA",
@@ -1525,7 +1556,8 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "AA",
@@ -1578,7 +1610,8 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "AA",
@@ -1631,7 +1664,8 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "AA",
@@ -1684,7 +1718,8 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "AA",
@@ -1737,7 +1772,8 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "AA",
@@ -1790,7 +1826,8 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "AA",
@@ -1843,7 +1880,8 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "AA",
@@ -1896,7 +1934,8 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "AA",
@@ -1949,7 +1988,8 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "AA",
@@ -2002,7 +2042,8 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "AA",
@@ -2055,7 +2096,8 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "AA",
@@ -2108,7 +2150,8 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "AA",
@@ -2161,7 +2204,8 @@ window.OWN_ROUTES = {
    "interline": null,
    "excluded": [],
    "note": "我司签约 INTERLINE",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -2213,7 +2257,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -2265,7 +2310,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -2313,7 +2359,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -2363,7 +2410,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -2415,7 +2463,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -2467,7 +2516,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -2519,7 +2569,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -2571,7 +2622,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -2623,7 +2675,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -2675,7 +2728,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -2727,7 +2781,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -2779,7 +2834,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -2831,7 +2887,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -2886,7 +2943,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -2935,7 +2993,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -2987,7 +3046,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -3042,7 +3102,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -3094,7 +3155,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -3146,7 +3208,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -3198,7 +3261,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -3250,7 +3314,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -3302,7 +3367,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -3354,7 +3420,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -3406,7 +3473,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -3461,7 +3529,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -3513,7 +3582,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -3565,7 +3635,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -3617,7 +3688,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -3666,7 +3738,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -3718,7 +3791,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -3770,7 +3844,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -3805,10 +3880,7 @@ window.OWN_ROUTES = {
      "01-31"
     ]
    ],
-   "legFreq": [
-    10,
-    11
-   ],
+   "legFreq": 7,
    "legAc": "W",
    "legDays": [
     1,
@@ -3825,7 +3897,9 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2027-01",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "DL",
@@ -3860,9 +3934,11 @@ window.OWN_ROUTES = {
      "01-31"
     ]
    ],
-   "legFreq": 1,
+   "legFreq": 4,
    "legAc": "W",
    "legDays": [
+    1,
+    2,
     6,
     7
    ],
@@ -3872,7 +3948,9 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2027-01",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "DL",
@@ -3927,7 +4005,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -3979,7 +4058,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -4031,7 +4111,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -4066,7 +4147,7 @@ window.OWN_ROUTES = {
      "01-31"
     ]
    ],
-   "legFreq": 1,
+   "legFreq": 7,
    "legAc": "W",
    "legDays": [
     1,
@@ -4083,7 +4164,9 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2027-01",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "DL",
@@ -4118,7 +4201,7 @@ window.OWN_ROUTES = {
      "01-31"
     ]
    ],
-   "legFreq": 1,
+   "legFreq": 7,
    "legAc": "W",
    "legDays": [
     1,
@@ -4135,7 +4218,9 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "legDaysSrc": "AA官方宽体时刻表 2027-01",
+   "carrierType": "AA自营"
   },
   {
    "carrier": "DL",
@@ -4187,7 +4272,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -4239,7 +4325,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -4294,7 +4381,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -4346,7 +4434,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -4398,7 +4487,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -4450,7 +4540,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -4505,7 +4596,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -4557,7 +4649,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -4609,7 +4702,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -4661,7 +4755,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -4713,7 +4808,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -4765,7 +4861,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -4817,7 +4914,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -4868,7 +4966,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -4920,7 +5019,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -4972,7 +5072,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -5024,7 +5125,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -5076,7 +5178,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -5128,7 +5231,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -5180,7 +5284,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -5235,7 +5340,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -5287,7 +5393,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -5339,7 +5446,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -5391,7 +5499,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -5443,7 +5552,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -5498,7 +5608,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -5550,7 +5661,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -5602,7 +5714,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -5654,7 +5767,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -5706,7 +5820,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -5758,7 +5873,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -5810,7 +5926,8 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   },
   {
    "carrier": "DL",
@@ -5862,7 +5979,13 @@ window.OWN_ROUTES = {
    ],
    "excluded": [],
    "note": "我司签约产品",
-   "headNote": "SHA→HNL 头程（航班待补）"
+   "headNote": "SHA→HNL 头程（航班待补）",
+   "carrierType": "第三方接续"
   }
- ]
+ ],
+ "scheduleSource": {
+  "widebody": "AA官方宽体时刻表 PDF（aacargo.com）2026-12 / 2027-01",
+  "applied": 17,
+  "note": "AA 自营段班期对照官方宽体时刻表核定；其余为第三方接续或窄体支线，班期待到美后定舱。"
+ }
 };

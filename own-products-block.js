@@ -41,15 +41,17 @@
     var out = [];
     (p.segments || []).forEach(function (sg) {
       out.push({ kind: 'seg', od: sg.from + '→' + sg.to, ranges: sg.ranges,
-        freqs: sg.freqs, acs: sg.acs, days: sg.daysets, excluded: sg.excluded, interline: null });
+        freqs: sg.freqs, acs: sg.acs, days: sg.daysets, excluded: sg.excluded, interline: null,
+        carrier: sg.carrier, officialDays: sg.days, scheduleSrc: sg.scheduleSrc });
     });
     (p.chains || []).forEach(function (c) {
       out.push({ kind: 'card', od: c.path.join('→'), ranges: c.ranges,
-        freqs: [c.freq], acs: [c.ac], days: c.days ? [c.days] : [], excluded: [], interline: null });
+        freqs: [c.freq], acs: [c.ac], days: c.days ? [c.days] : [], excluded: [], interline: null,
+        carrier: c.carrier, officialDays: c.days, scheduleSrc: c.scheduleSrc });
     });
     (p.interline || []).forEach(function (i) {
       out.push({ kind: 'inter', od: i.from + '→' + i.to, ranges: [], freqs: [], acs: [],
-        days: [], excluded: [], interline: i.points });
+        days: [], excluded: [], interline: i.points, carrier: 'INTERLINE' });
     });
     return out;
   }
@@ -91,6 +93,11 @@
         if (fq.length) t.push('<span class="opb-meta">周 ' + esc(fq.map(freqText).join(' / ')) + '</span>');
         (ch.acs || []).forEach(function (a) { if (a) t.push(acTag(a)); });
         (ch.days || []).forEach(function (d) { if (d && d.length) t.push('<span class="opb-meta">' + esc(daysText(d)) + '</span>'); });
+        if (ch.carrier === 'AA' && ch.officialDays && ch.officialDays.length) {
+          t.push('<span class="opb-meta is-official" title="' + esc(ch.scheduleSrc || '') + '">官方 D' + esc(daysText(ch.officialDays)) + '</span>');
+        } else if (ch.carrier === 'INTERLINE') {
+          t.push('<span class="opb-meta is-il" title="' + esc(ch.scheduleSrc || '') + '">第三方接续 · 到美定舱</span>');
+        }
         if (ch.excluded && ch.excluded.length) t.push('<span class="opb-tag is-alert">' + ch.excluded.join('、') + ' 无班</span>');
         html += '<div class="opb-leg">' + t.join(' ') + '</div>';
         if (ch.interline && ch.interline.length) {
@@ -149,6 +156,13 @@
         if (r.legAc) t.push(acTag(r.legAc));
         var dl = (r.legDays || []).map(function (d) { return ['一','二','三','四','五','六','日'][d - 1]; }).join('');
         if (dl) t.push('<span class="opb-meta">D' + esc(dl) + '</span>');
+        if (r.carrierType === 'AA自营' || (!r.carrierType && r.legDaysSrc)) {
+          t.push('<span class="opb-meta is-official" title="' + esc(r.legDaysSrc || '') + '">官方班表已核</span>');
+        } else if (r.carrierType === '第三方接续') {
+          t.push('<span class="opb-meta is-il" title="' + esc(r.legDaysSrc || '') + '">第三方接续 · 到美定舱</span>');
+        } else {
+          t.push('<span class="opb-meta is-signed" title="该段未见于官方宽体时刻表（多为窄体支线），班期按我司签约产品计划">签约口径</span>');
+        }
         html += '<div class="opb-leg">' + t.join(' ') + '</div>';
       });
       html += '</article>';

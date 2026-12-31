@@ -648,6 +648,24 @@ footer b { color: var(--ink); }
   section { scroll-margin-top: 118px; }
   .searchInput { width: 100%; }
 }
+
+.aaob-summary{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 12px;font-size:12.5px;color:#5a6b7d}
+.aaob-summary b{color:#13283D}
+.aaob-hist{border:1px solid rgba(19,40,61,.14);border-radius:4px;padding:2px 7px;background:rgba(19,40,61,.03)}
+.aaob-hint{margin-left:auto;color:#8a97a6}
+.aaob-table{width:100%;border-collapse:collapse;min-width:720px;font-variant-numeric:tabular-nums}
+.aaob-scroll{max-height:70vh;overflow-y:auto}
+.aaob-table th{position:sticky;top:0;background:#14202E;color:#F2F6FB;text-align:left;padding:8px 10px;font-size:12.5px;z-index:2}
+.aaob-table td{padding:6px 10px;border-bottom:1px solid rgba(19,40,61,.10);font-size:13px}
+.aaob-table tr:hover td{background:rgba(11,95,165,.05)}
+.aaob-pw{display:inline-block;min-width:38px;text-align:center;border-radius:4px;padding:1px 6px;font-weight:700;font-size:12px}
+.aaob-pw.is-daily{background:rgba(11,95,165,.14);color:#0B5FA5}
+.aaob-pw.is-high{background:rgba(11,95,165,.09);color:#0B5FA5}
+.aaob-pw.is-mid{background:rgba(217,119,6,.12);color:#a15c07}
+.aaob-pw.is-low{background:rgba(190,24,93,.10);color:#a21caf}
+.aaob-dow{font-weight:700;letter-spacing:1px;color:#13283D;white-space:nowrap}
+.aaob-flt{color:#5a6b7d;font-size:12px}
+.aaob-empty{padding:14px;color:#8a97a6;font-size:13px}
 </style>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <meta name="description" content="ZodGet 航空货运实务：航线与运力检索、ULD 配载、口岸实操与合规工具。">
@@ -1028,6 +1046,8 @@ footer b { color: var(--ink); }
     }
     .opb-leg-od { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 600; }
     .opb-meta { color: #5a6b7d; font-size: 12.5px; }
+    .opb-meta.is-signed { color: #6b7a8c; border: 1px dashed rgba(107,122,140,.42); background: rgba(107,122,140,.05); border-radius: 4px; padding: 0 5px; }
+    .opb-meta.is-official { color: #0B5FA5; border: 1px solid rgba(11,95,165,.34); background: rgba(11,95,165,.07); border-radius: 4px; padding: 0 5px; }
     .opb-tag {
       display: inline-block; font-size: 11.5px; padding: 1px 7px; border-radius: 4px;
       border: 1px solid rgba(20,40,70,.18); color: #2c3e55; background: #f6f8fa; white-space: nowrap;
@@ -1101,6 +1121,7 @@ footer b { color: var(--ink); }
       <a href="#mech">跨月与分流机制</a>
       <a href="#board">亚太及南美周棋盘</a>
       <a href="#dir">全量宽体与卡班目录</a>
+<a href="#aaob">官方宽体班表逐段周频次</a>
       <a href="#cal">排舱行动日历</a>
       <a href="#ownHnd">AA 经 HND 中转</a>
       <a href="#own">我司签约产品</a>
@@ -1564,7 +1585,24 @@ footer b { color: var(--ink); }
       </div>
     </section>
 
-    <section id="cal">
+    <section id="aaob">
+  <div class="head">
+    <h2>官方宽体班表逐段周频次（2026-12 / 2027-01）</h2>
+    <p>逐段核对 <b>aacargo.com 官方月度宽体时刻表 PDF</b>：每个 O-D 的机型、航班号与每周实际有班的日子（DOW），
+    由 PDF 里的飞机图标逐个识别得出。<b>本表为公开班期口径</b>，与站内「86 对宽体 O-D 目录」的汇总口径及我司签约口径相互独立。</p>
+  </div>
+  <div class="panel">
+    <div class="tools">
+      <div class="tabs" id="aaobTabs">
+        <button type="button" data-month="2026-12" aria-pressed="true">2026 年 12 月</button>
+        <button type="button" data-month="2027-01" aria-pressed="false">2027 年 1 月</button>
+      </div>
+      <input id="aaobQ" class="searchInput" type="search" placeholder="搜 O-D / 航班号 / 机型 (如 DFW-EZE、AA997、787)" aria-label="检索官方宽体航段">
+    </div>
+    <div id="aaobPanel" data-aa-official="2026-12,2027-01" data-aa-month="2026-12" data-aa-q="" data-aa-min="0"></div>
+  </div>
+</section>
+<section id="cal">
       <div class="head">
         <h2>2026 年 12 月中旬至 2027 年 1 月下旬五步排舱行动日历</h2>
         <p>紧扣新开航线、圣诞/新年卡班大核减(1,706/1,881)、CES 9进9出专班、LIS 去1/5·返1/6改32X 及 1/23 直转 GIG 168h50m 五大排舱锚点</p>
@@ -1609,7 +1647,7 @@ footer b { color: var(--ink); }
     <section id="own" class="opb-section">
       <div class="opb-head">
         <h2>我司签约产品 · AA 自 HNL 出发（2026-12）</h2>
-        <p>按我司与 AA（主单 001）签约的产品计划整理：檀香山门户出发，经美西（LAX / PHX）、美中（ORD / DFW）门户接续至北美内陆与中南美。含卡班组合、INTERLINE 接续点与各门户接续站航班号。<b>此为签约口径，与上方公开时刻表口径独立</b>——公开时刻表未列出的航线我司可能仍有签约运力。</p>
+        <p>按我司与 AA（主单 001）签约的产品计划整理：檀香山门户出发，经美西（LAX / PHX）、美中（ORD / DFW）门户接续至北美内陆与中南美。含卡班组合、INTERLINE 接续点与各门户接续站航班号。<b>此为签约口径，与上方公开时刻表口径独立</b>——公开时刻表未列出的航线我司可能仍有签约运力。<br><b>二程承运分两类</b>：<b>AA 自营段</b>（标注「官方 D××」）的班期已对照 aacargo.com 官方宽体时刻表逐段核定；<b>INTERLINE 接续段</b>由第三方航司承运（标注「到美定舱」），班期与舱位须待货物抵美后定舱，不在此列明。</p>
       </div>
       <div id="ownProductsBlock" data-own-carrier="AA"></div>
     </section>
@@ -2876,5 +2914,6 @@ footer b { color: var(--ink); }
 })();
 </script>
 
+  <script src="../aa-official-schedule.js?v=20261231-1" defer></script>
 </body>
 </html>
